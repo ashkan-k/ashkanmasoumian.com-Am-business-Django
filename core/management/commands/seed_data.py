@@ -279,12 +279,12 @@ Outcome-Oriented Partnership: We focus on business value and meaningful outcomes
             "countdown": {
                 # No subheading: the block leads with its title. An editor can
                 # add an eyebrow line from the dashboard if they want one.
-                "title_en": "Event Countdown", "title_fa": "شمارش معکوس رویداد",
-                "title_ar": "العد التنازلي للحدث",
+                "title_en": "About AM Business", "title_fa": "درباره ای ام بیزینس",
+                "title_ar": "عن إي إم بيزنس",
             },
             "about_home": {
-                "subheading_en": "About Us", "subheading_fa": "درباره ما",
-                "subheading_ar": "من نحن",
+                "subheading_en": "", "subheading_fa": "",
+                "subheading_ar": "",
                 "title_en": "About AM Business", "title_fa": "درباره ای ام بیزینس",
                 "title_ar": "عن إي إم بيزنس",
                 "subtitle_en": about_en, "subtitle_ar": about_ar,

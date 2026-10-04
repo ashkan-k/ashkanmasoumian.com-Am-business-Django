@@ -1,11 +1,8 @@
 {% load static i18n_custom %}
 {% comment %}
-Promo / content block shared by the home and about pages (formerly a live
-countdown).  The timer UI is gone; editors still use the Event Countdown page
-for the side image + CTA, and Sections & Backgrounds for headings/background.
-
-Background images are applied on the section itself.  The overlay only renders
-when opacity is above zero — a seeded 92% purple overlay used to hide uploads.
+Home Intro block under the Hero (formerly Event Countdown). Timer UI is gone;
+editors use Home Intro for the side image + CTA, and Sections & Backgrounds
+→ Home Intro for headings/background.
 {% endcomment %}
 {% if countdown %}
 {% with s=sections.countdown %}

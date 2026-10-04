@@ -107,6 +107,18 @@
             <div class="form-group"><label class="form-label">{% tr "Subheading (FA)" "زیرعنوان (FA)" "العنوان الفرعي (FA)" %}</label><input type="text" name="subheading_fa" class="form-control" dir="rtl"></div>
         </div>
         <div class="form-group"><label class="form-label">{% tr "Subheading (AR)" "زیرعنوان (AR)" "العنوان الفرعي (AR)" %}</label><input type="text" name="subheading_ar" class="form-control" dir="rtl"></div>
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label">{% tr "Heading Font Size (px)" "اندازه فونت عنوان (px)" "حجم خط العنوان (px)" %}</label>
+                <input type="number" name="heading_font_size" class="form-control" min="12" max="200" value="85">
+                <small class="form-help">{% tr "Desktop size for the main heading (e.g. AM BUSINESS). Scales down on mobile." "اندازه دسکتاپ عنوان اصلی (مثل AM BUSINESS). در موبایل کوچک‌تر می‌شود." "حجم سطح المكتب للعنوان الرئيسي. يصغر على الجوال." %}</small>
+            </div>
+            <div class="form-group">
+                <label class="form-label">{% tr "Tagline Font Size (px)" "اندازه فونت تگ‌لاین (px)" "حجم خط الشعار الفرعي (px)" %}</label>
+                <input type="number" name="subheading_font_size" class="form-control" min="12" max="160" value="53">
+                <small class="form-help">{% tr "Desktop size for the line under the heading (e.g. Integrated Business Growth…)." "اندازه دسکتاپ خط زیر عنوان (مثل Integrated Business Growth…)." "حجم مستوى المكتب للسطر تحت العنوان." %}</small>
+            </div>
+        </div>
         <div class="form-group"><label class="form-label">{% tr "Background Image" "تصویر پس‌زمینه" "صورة الخلفية" %}</label><input type="file" name="background_image" class="form-control" accept="image/*"></div>
         <div class="form-row">
             <div class="form-group"><label class="form-label">{% tr "CTA Text (EN)" "متن دکمه (EN)" "نص الزر (EN)" %}</label><input type="text" name="cta_text_en" class="form-control"></div>
@@ -136,6 +148,18 @@
             <div class="form-group"><label class="form-label">{% tr "Subheading (FA)" "زیرعنوان (FA)" "العنوان الفرعي (FA)" %}</label><input type="text" name="subheading_fa" class="form-control" value="{{ item.subheading_fa }}" dir="rtl"></div>
         </div>
         <div class="form-group"><label class="form-label">{% tr "Subheading (AR)" "زیرعنوان (AR)" "العنوان الفرعي (AR)" %}</label><input type="text" name="subheading_ar" class="form-control" value="{{ item.subheading_ar }}" dir="rtl"></div>
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label">{% tr "Heading Font Size (px)" "اندازه فونت عنوان (px)" "حجم خط العنوان (px)" %}</label>
+                <input type="number" name="heading_font_size" class="form-control" min="12" max="200" value="{{ item.heading_font_size|default:85 }}">
+                <small class="form-help">{% tr "Desktop size for the main heading (e.g. AM BUSINESS). Scales down on mobile." "اندازه دسکتاپ عنوان اصلی (مثل AM BUSINESS). در موبایل کوچک‌تر می‌شود." "حجم سطح المكتب للعنوان الرئيسي. يصغر على الجوال." %}</small>
+            </div>
+            <div class="form-group">
+                <label class="form-label">{% tr "Tagline Font Size (px)" "اندازه فونت تگ‌لاین (px)" "حجم خط الشعار الفرعي (px)" %}</label>
+                <input type="number" name="subheading_font_size" class="form-control" min="12" max="160" value="{{ item.subheading_font_size|default:53 }}">
+                <small class="form-help">{% tr "Desktop size for the line under the heading (e.g. Integrated Business Growth…)." "اندازه دسکتاپ خط زیر عنوان (مثل Integrated Business Growth…)." "حجم مستوى المكتب للسطر تحت العنوان." %}</small>
+            </div>
+        </div>
         <div class="form-group"><label class="form-label">{% tr "Background Image" "تصویر پس‌زمینه" "صورة الخلفية" %}</label>{% if item.background_image %}<div style="margin-bottom:8px"><img src="{{ item.background_image.url }}" class="image-preview"></div>{% endif %}<input type="file" name="background_image" class="form-control" accept="image/*"></div>
         <div class="form-row">
             <div class="form-group"><label class="form-label">{% tr "CTA Text (EN)" "متن دکمه (EN)" "نص الزر (EN)" %}</label><input type="text" name="cta_text_en" class="form-control" value="{{ item.cta_text_en }}"></div>

@@ -9,7 +9,7 @@
         <div>
             <p style="margin:0 0 8px;font-weight:600;color:var(--text-primary,#333);">{% tr "Headings & Backgrounds of Every Section" "عنوان‌ها و پس‌زمینه همه بخش‌ها" "عناوين وخلفيات كل قسم" %}</p>
             <p style="margin:0 0 12px;color:var(--text-secondary,#666);line-height:1.7;">
-                {% tr "This is the only place where a section's Subheading, Title and Description are edited — including the Event Countdown and the two home blocks. Settings that belong to just one section (the countdown date, image and button, or a home block's picture) stay on that section's own page." "این تنها جایی است که زیرعنوان، عنوان و توضیح هر بخش ویرایش می‌شود — از جمله شمارش معکوس و دو بخش صفحه اصلی. تنظیماتی که فقط مخصوص یک بخش هستند (تاریخ، تصویر و دکمه شمارش معکوس، یا تصویر بخش‌های صفحه اصلی) در صفحه همان بخش می‌مانند." "هذا هو المكان الوحيد لتعديل العنوان الفرعي والعنوان والوصف لكل قسم — بما في ذلك العد التنازلي وقسمَي الصفحة الرئيسية. أما الإعدادات الخاصة بقسم واحد (تاريخ العد التنازلي وصورته وزرّه، أو صورة قسم الصفحة الرئيسية) فتبقى في صفحة ذلك القسم." %}
+                {% tr "This is the only place where a section's Subheading, Title and Description are edited — including Home Intro (purple About under the Hero) and Home About (second block). Side image/button for the intro live on the Home Intro page; the About picture lives under Home Sections." "این تنها جایی است که زیرعنوان، عنوان و توضیح هر بخش ویرایش می‌شود — از جمله Home Intro (بلاک بنفش About زیر هیرو) و Home About (بلاک دوم). تصویر/دکمه معرفی در صفحه Home Intro است؛ تصویر About در Home Sections." "هذا هو المكان الوحيد لتعديل العناوين — بما في ذلك Home Intro (About البنفسجي تحت البانر) وHome About (الكتلة الثانية). صورة/زر المقدمة في صفحة Home Intro؛ وصورة About في Home Sections." %}
             </p>
             <p style="margin:0 0 8px;color:var(--text-secondary,#666);line-height:1.7;">
                 {% tr "Choose a colour from the palette, pick one with the colour picker, or type a value such as <code>#530e69</code>, <code>rgba(83,14,105,0.9)</code> or <code>white</code>." "یک رنگ از پالت انتخاب کنید، یا با انتخابگر رنگ بردارید، یا مقداری مانند <code>#530e69</code> یا <code>rgba(83,14,105,0.9)</code> یا <code>white</code> تایپ کنید." "اختر لونًا من اللوحة، أو استخدم منتقي الألوان، أو اكتب قيمة مثل <code>#530e69</code> أو <code>rgba(83,14,105,0.9)</code> أو <code>white</code>." %}
@@ -134,9 +134,17 @@
         <div class="form-help" style="display:flex;gap:8px;align-items:flex-start;margin-bottom:14px;">
             <i class="ph ph-info" style="flex-shrink:0;margin-top:2px;"></i>
             <span>
-                {% tr "The countdown date, the image beside it, the end message and the button are edited on the" "تاریخ شمارش معکوس، تصویر کنار آن، پیام اتمام و دکمه در صفحه" "تاريخ العد التنازلي والصورة بجانبه ورسالة الانتهاء والزر تُعدَّل في" %}
-                <a href="{% url 'admin_event_countdown' %}" style="font-weight:600;">{% tr "Event Countdown" "شمارش معکوس رویداد" "العد التنازلي للحدث" %}</a>
-                {% tr "page." "ویرایش می‌شوند." "صفحة." %}
+                {% tr "This is the purple About / intro block directly under the Hero. Side image and button are edited on the" "این همان بلاک بنفش About / معرفی درست زیر هیرو است. تصویر کناری و دکمه در صفحه" "هذه كتلة المقدمة البنفسجية مباشرة تحت البانر. الصورة الجانبية والزر تُعدَّل في" %}
+                <a href="{% url 'admin_event_countdown' %}" style="font-weight:600;">{% tr "Home Intro" "معرفی زیر هیرو" "المقدمة أسفل البانر" %}</a>
+                {% tr "page. The white About block further down is «Home About (second block)»." "ویرایش می‌شود. بلاک سفید About پایین‌تر «Home About (second block)» است." "صفحة. كتلة About البيضاء أسفل الصفحة هي «Home About (second block)»." %}
+            </span>
+        </div>
+        {% endif %}
+        {% if item.section == 'about_home' %}
+        <div class="form-help" style="display:flex;gap:8px;align-items:flex-start;margin-bottom:14px;">
+            <i class="ph ph-info" style="flex-shrink:0;margin-top:2px;"></i>
+            <span>
+                {% tr "This is the second About block on the homepage (usually white). The purple block under the Hero is «Home Intro (below Hero)». Leave Subheading empty to hide the small eyebrow label (e.g. About Us)." "این دومین بلاک About صفحه اصلی است (معمولاً سفید). بلاک بنفش زیر هیرو «Home Intro (below Hero)» است. زیرعنوان را خالی بگذارید تا لیبل کوچک (مثل About Us) نمایش داده نشود." "هذه كتلة About الثانية في الصفحة الرئيسية (عادة بيضاء). الكتلة البنفسجية تحت البانر هي «Home Intro». اترك العنوان الفرعي فارغًا لإخفاء التسمية الصغيرة." %}
             </span>
         </div>
         {% endif %}
@@ -168,8 +176,8 @@
             </div>
         </div>
         <div class="form-group">
-            <label class="form-check"><input type="checkbox" name="show_pattern" {% if item.show_pattern %}checked{% endif %}><span>{% tr "Show the decorative pattern" "نمایش طرح تزئینی" "إظهار النقش الزخرفي" %}</span></label>
-            <small class="form-help">{% tr "Built-in geometric texture (pattern-footer). Uncheck to hide it on this section. On Pricing/Countdown it appears when there is no background image; on Why it can also sit lightly over a background image." "بافت هندسی داخلی سایت. برای مخفی کردنش تیک را بردارید. در Pricing/Countdown فقط وقتی تصویر پس‌زمینه نباشد دیده می‌شود؛ در Why می‌تواند روی تصویر هم نیمه‌شفاف بنشیند." "نقش هندسي مدمج. ألغِ التحديد لإخفائه. في التسعير/العد يظهر بدون صورة خلفية؛ وفي Why يمكن أن يظهر فوق الصورة بشفافية." %}</small>
+            <label class="form-check"><input type="checkbox" name="show_pattern" {% if item.show_pattern %}checked{% endif %}><span>{% tr "Show the decorative pattern" "نمایش طرح تزئینی (پترن)" "إظهار النقش الزخرفي" %}</span></label>
+            <small class="form-help">{% tr "This is the geometric mesh (pattern-footer) — separate from Background Colour and Background Image. If you remove the background image and the pattern is still there, uncheck this box. The pattern only appears when this is checked and there is no background image." "این همان بافت هندسی (پترن) است — جدا از «رنگ پس‌زمینه» و «تصویر پس‌زمینه». اگر تصویر را حذف کردید و پترن ماند، این تیک را بردارید. پترن فقط وقتی این تیک فعال باشد و تصویر پس‌زمینه نباشد دیده می‌شود." "هذا هو النقش الهندسي — منفصل عن لون/صورة الخلفية. إذا حذفت الصورة وبقي النقش، ألغِ هذا التحديد. يظهر النقش فقط عند تفعيله وبدون صورة خلفية." %}</small>
         </div>
 
         <div class="form-section-title"><i class="ph ph-eyedropper"></i> {% tr "Text & Cards" "متن و کارت‌ها" "النص والبطاقات" %}</div>

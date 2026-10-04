@@ -6,31 +6,31 @@
 {% include "admin_panel/partials/_sections_hint.html" %}
 
 <div class="card">
-    <div class="card-header"><h3>{% tr "Event Countdown" "شمارش معکوس رویداد" "العد التنازلي للحدث" %}</h3></div>
+    <div class="card-header"><h3>{% tr "Home Intro (below Hero)" "معرفی زیر هیرو" "المقدمة أسفل البانر" %}</h3></div>
     <div class="card-body">
         <form method="post" enctype="multipart/form-data">{% csrf_token %}<input type="hidden" name="action" value="edit">
         <div class="tabs" data-group="cd">
             <button type="button" class="tab-btn active" data-tab="cd-main">{% tr "Content" "محتوا" "المحتوى" %}</button>
             <button type="button" class="tab-btn" data-tab="cd-image">{% tr "Image" "تصویر" "الصورة" %}</button>
-            <button type="button" class="tab-btn" data-tab="cd-end">{% tr "End Message" "پیام اتمام" "رسالة الانتهاء" %}</button>
+            <button type="button" class="tab-btn" data-tab="cd-end">{% tr "Button" "دکمه" "الزر" %}</button>
         </div>
         <div class="tab-content active" id="cd-main" data-group="cd">
             <div class="form-group" style="display:flex;gap:10px;align-items:flex-start;padding:12px 16px;background:var(--bg-input);border-radius:var(--radius-md);margin-bottom:18px;">
                 <i class="ph ph-text-t" style="flex-shrink:0;margin-top:2px;font-size:20px;color:var(--accent,#6366f1);"></i>
                 <span style="color:var(--text-secondary,#666);line-height:1.6;">
-                    {% tr "The live timer has been removed. Use this page for the side image and button. The Subheading, Title, Description and background are edited on the" "تایمر زنده برداشته شده است. این صفحه برای تصویر کناری و دکمه است. زیرعنوان، عنوان، توضیح و پس‌زمینه در صفحه" "أُزيل المؤقت المباشر. استخدم هذه الصفحة للصورة الجانبية والزر. العنوان الفرعي والعنوان والوصف والخلفية تُعدَّل في" %}
-                    <a href="{% url 'admin_sections' %}" style="font-weight:600;text-decoration:underline;color:var(--accent,#6366f1);">{% tr "Sections & Backgrounds" "بخش‌ها و پس‌زمینه‌ها" "الأقسام والخلفيات" %}</a>
-                    {% tr "page — and lower Overlay Opacity if a background image looks washed out or missing." "ویرایش می‌شود — اگر تصویر پس‌زمینه دیده نشد، شفافیت پوشش (Overlay) را کم کنید." "صفحة — وخفّض شفافية التغطية إذا بدت صورة الخلفية باهتة أو غير مرئية." %}
+                    {% tr "This controls the purple About / intro block directly under the Hero on the homepage (not the white About block further down). Use this page for the side image and button. Subheading, Title, Description and background are edited on" "این صفحه بلاک بنفش About / معرفی درست زیر هیرو در صفحه اصلی را کنترل می‌کند (نه بلاک سفید About پایین‌تر). اینجا برای تصویر کناری و دکمه است. زیرعنوان، عنوان، توضیح و پس‌زمینه در" "تتحكم هذه الصفحة في كتلة About البنفسجية مباشرة تحت البانر (وليس كتلة About البيضاء أسفل الصفحة). استخدمها للصورة الجانبية والزر. العناوين والخلفية تُعدَّل في" %}
+                    <a href="{% url 'admin_sections' %}" style="font-weight:600;text-decoration:underline;color:var(--accent,#6366f1);">{% tr "Sections & Backgrounds → Home Intro (below Hero)" "بخش‌ها و پس‌زمینه‌ها → Home Intro (below Hero)" "الأقسام والخلفيات → Home Intro" %}</a>.
+                    {% tr "Lower Overlay Opacity if a background image looks washed out." "اگر تصویر پس‌زمینه دیده نشد، شفافیت پوشش (Overlay) را کم کنید." "خفّض شفافية التغطية إذا بدت صورة الخلفية باهتة." %}
                 </span>
             </div>
             <div class="form-row">
-                <div class="form-group"><label class="form-label">{% tr "Event Date" "تاریخ رویداد" "تاريخ الحدث" %}</label><input type="datetime-local" name="event_date" class="form-control" value="{% if obj %}{{ obj.event_date|date:'Y-m-d\TH:i' }}{% endif %}" required></div>
+                <div class="form-group"><label class="form-label">{% tr "Event Date (legacy)" "تاریخ رویداد (قدیمی)" "تاريخ الحدث (قديم)" %}</label><input type="datetime-local" name="event_date" class="form-control" value="{% if obj %}{{ obj.event_date|date:'Y-m-d\TH:i' }}{% endif %}" required><small class="form-help">{% tr "Kept for compatibility; the live timer was removed." "برای سازگاری نگه داشته شده؛ تایمر زنده حذف شده است." "مُبقى للتوافق؛ أُزيل المؤقت المباشر." %}</small></div>
                 <div class="form-group" style="display:flex;align-items:flex-end"><label class="form-check"><input type="checkbox" name="is_active" {% if obj and obj.is_active %}checked{% elif not obj %}checked{% endif %}><span>{% tr "Active" "فعال" "مفعّل" %}</span></label></div>
             </div>
         </div>
         <div class="tab-content" id="cd-image" data-group="cd">
             <p style="color:var(--text-secondary,#666);line-height:1.6;">
-                {% tr "Add a photo next to the countdown text — for example an image of the company, the team or the event. Leave it empty to keep the text centred on its own." "یک تصویر کنار متن شمارش معکوس اضافه کنید — مثلاً تصویری از شرکت، تیم یا رویداد. اگر خالی بماند، متن به‌تنهایی در وسط نمایش داده می‌شود." "أضف صورة بجانب نص العد التنازلي — مثل صورة الشركة أو الفريق أو الحدث. اتركه فارغًا ليبقى النص في الوسط وحده." %}
+                {% tr "Add a photo next to the intro text — for example a company or team image. Leave it empty to keep the text centred on its own." "یک تصویر کنار متن معرفی اضافه کنید — مثلاً تصویر شرکت یا تیم. اگر خالی بماند، متن به‌تنهایی در وسط نمایش داده می‌شود." "أضف صورة بجانب نص المقدمة — مثل صورة الشركة أو الفريق. اتركه فارغًا ليبقى النص في الوسط وحده." %}
             </p>
             <div class="form-group">
                 <label class="form-label">{% tr "Image" "تصویر" "الصورة" %}</label>
@@ -71,4 +71,3 @@
     </div>
 </div>
 {% endblock %}
-

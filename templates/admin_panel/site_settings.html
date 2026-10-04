@@ -104,6 +104,15 @@
 
             <div class="tab-content" id="tab-footer" data-group="settings">
                 <h4 style="margin-bottom:20px;">{% tr "Footer Settings" "تنظیمات فوتر" "إعدادات التذييل" %}</h4>
+                <div class="form-group">
+                    <label class="form-label">{% tr "Footer Background Colour" "رنگ پس‌زمینه فوتر" "لون خلفية التذييل" %}</label>
+                    {% tr "Background colour of the site footer." "رنگ پس‌زمینه فوتر سایت." "لون خلفية تذييل الموقع." as footer_bg_hint %}
+                    {% include "admin_panel/partials/_color_field.html" with name="footer_background_color" value=settings.footer_background_color palette=palette allow_empty=False hint=footer_bg_hint %}
+                </div>
+                <div class="form-group">
+                    <label class="form-check"><input type="checkbox" name="footer_show_pattern" {% if settings.footer_show_pattern %}checked{% endif %}><span>{% tr "Show the decorative footer pattern" "نمایش طرح تزئینی فوتر" "إظهار نقش التذييل الزخرفي" %}</span></label>
+                    <small class="form-help">{% tr "The light geometric texture on the footer. Uncheck to remove it." "بافت هندسی کم‌رنگ فوتر. برای حذف کامل تیک را بردارید." "النقش الهندسي الخفيف على التذييل. ألغِ التحديد لإزالته." %}</small>
+                </div>
                 <div class="form-row">
                     <div class="form-group">
                         <label class="form-label">{% tr "Footer Phone" "تلفن فوتر" "هاتف التذييل" %}</label>

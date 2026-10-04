@@ -3,7 +3,7 @@
 
 {% block content %}
 <!-- Hero -->
-<div class="hero v-h-full overlay" style="background-image: url('{% if hero and hero.background_image %}{{ hero.background_image.url }}{% else %}{% static 'frontend/images/hero-default.png' %}{% endif %}')">
+<div class="hero v-h-full overlay" style="background-image: url('{% if hero and hero.background_image %}{{ hero.background_image.url }}{% else %}{% static 'frontend/images/hero-default.png' %}{% endif %}');{% if hero %}--am-hero-heading-size:{{ hero.heading_font_size|default:85 }}px;--am-hero-tagline-size:{{ hero.subheading_font_size|default:53 }}px;{% endif %}">
     <div class="container">
         <div class="row align-items-center v-h-full">
             <div class="col-lg-10 col-xxl-6">
@@ -26,19 +26,22 @@
     </div>
 </div>
 
-<!-- Event Countdown (background, texts and image are editable in the dashboard) -->
+<!-- Home Intro / About (below Hero) — edit in Sections & Backgrounds → Home Intro, and Home Intro page for image/CTA -->
 {% include "frontend/partials/_countdown.html" %}
 
-<!-- About AM Business -->
+<!-- Home About (second block) -->
+{% if sections.about_home %}
 {% with s=sections.about_home %}
 <div class="section am-section am-about-section" style="background-color:{% if s.bg_color %}{{ s.bg_color }}{% else %}#fff{% endif %};{% if s.background_image %}background-image:url('{{ s.background_image.url }}');background-size:cover;background-position:center;{% endif %}--am-heading-default:#222222;--am-text-default:#555555;{% sec_bg_style s %}">
     {% if s.background_image %}<div class="am-section-bg" style="background-image:url('{{ s.background_image.url }}');"></div>{% endif %}
+    {% if s.show_pattern and not s.background_image %}<div class="am-section-pattern" style="background-image:url('{% static 'frontend/images/patterns/pattern-footer.svg' %}');background-size:300px;background-repeat:repeat;"></div>{% endif %}
     {% if s.overlay and s.overlay_opacity %}<div class="am-section-overlay"></div>{% endif %}
     <div class="container am-section-inner">
         <div class="row align-items-center">
             <div class="col-lg-6 mb-5 mb-lg-0">
                 <div class="text-wrap">
-                    <span class="subheading am-section-subheading">{% sec_text s "subheading" "About Us" "درباره ما" "من نحن" %}</span>
+                    {% sec_text s "subheading" "" as about_eyebrow %}
+                    {% if about_eyebrow %}<span class="subheading am-section-subheading">{{ about_eyebrow }}</span>{% endif %}
                     <h2 class="heading mb-4 am-section-title">{% sec_text s "title" "About AM Business" "درباره ای ام بیزینس" "عن إي إم بيزنس" %}</h2>
                     <p class="am-section-text" style="line-height:1.8;">
                         {% sec_text s "subtitle" "" as about_sub %}{% if about_sub %}{{ about_sub }}{% elif lang == 'ar' %}
@@ -74,6 +77,7 @@
     </div>
 </div>
 {% endwith %}
+{% endif %}
 
 <!-- Services (standalone — Why is no longer nested here so colours/backgrounds cannot bleed into Pricing) -->
 {% if services %}
@@ -126,7 +130,7 @@
 <div class="section am-section am-why-section"
      style="background-color:{% if s.bg_color %}{{ s.bg_color }}{% else %}#fff{% endif %};{% if s.background_image %}background-image:url('{{ s.background_image.url }}');background-size:cover;background-position:center;{% endif %}--am-heading-default:#222222;--am-text-default:#555555;{% sec_bg_style s %}">
     {% if s.background_image %}<div class="am-section-bg" style="background-image:url('{{ s.background_image.url }}');"></div>{% endif %}
-    {% if s.show_pattern %}<div class="am-section-pattern" style="background-image:url('{% static 'frontend/images/patterns/pattern-footer.svg' %}');background-size:300px;background-repeat:repeat;{% if s.background_image %}opacity:0.35;{% endif %}"></div>{% endif %}
+    {% if s.show_pattern and not s.background_image %}<div class="am-section-pattern" style="background-image:url('{% static 'frontend/images/patterns/pattern-footer.svg' %}');background-size:300px;background-repeat:repeat;"></div>{% endif %}
     {% if s.overlay and s.overlay_opacity %}<div class="am-section-overlay"></div>{% endif %}
     <div class="container am-section-inner">
         <div class="row align-items-center">
@@ -204,13 +208,13 @@
                 <div class="row align-items-baseline">
                     {% for plan in pricing_plans %}
                     <div class="col-md-6 col-lg-{{ plan_columns }}">
-                        <div class="pricing mb-4 am-section-card{% if plan.is_popular %} is-popular{% endif %}" style="background-color:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.15);">
+                        <div class="pricing mb-4 am-section-card{% if plan.is_popular %} is-popular{% endif %}" style="border:1px solid rgba(255,255,255,0.15);">
                             <h3 class="mb-4">{% get_name plan %}</h3>
                             <p class="mb-4">{% get_description plan %}</p>
                             <div class="line"></div>
                             {% get_price_text plan as plan_price %}
                             {% if plan_price %}
-                            <div class="price-text mb-4" style="font-size:22px;font-weight:600;line-height:1.45;white-space:pre-line;color:var(--am-card-text, #fff);">{{ plan_price }}</div>
+                            <div class="price-text mb-4" style="font-size:22px;font-weight:600;line-height:1.45;white-space:pre-line;">{{ plan_price }}</div>
                             {% endif %}
                             <p><a href="{{ plan.button_url }}" class="btn btn-primary-outline white px-5">{% get_button_text plan %}</a></p>
                         </div>

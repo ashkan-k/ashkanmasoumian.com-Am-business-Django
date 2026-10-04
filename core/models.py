@@ -147,6 +147,15 @@ class SiteSettings(TimestampedModel):
     footer_whatsapp = models.CharField(max_length=50, blank=True, default="+968 94 749 749", verbose_name="WhatsApp Number")
     footer_instagram = models.CharField(max_length=200, blank=True, default="ambusinessintl", verbose_name="Instagram Username")
     footer_email = models.EmailField(blank=True, default="info@ambusinessintl.com", verbose_name="Footer Email")
+    footer_background_color = models.CharField(
+        max_length=50, blank=True, default="#f7f4ef",
+        verbose_name="Footer Background Colour",
+        help_text="Background colour of the site footer",
+    )
+    footer_show_pattern = models.BooleanField(
+        default=True, verbose_name="Show Footer Pattern",
+        help_text="Decorative geometric texture on the footer",
+    )
 
     class Meta:
         verbose_name = "Site Settings"
@@ -176,6 +185,10 @@ class SiteSettings(TimestampedModel):
         """Footer location is a single field, but Arabic/Persian locales may
         prefer a localized label. Kept for template symmetry."""
         return self.footer_location
+
+    @property
+    def footer_bg_color(self):
+        return safe_css_color(self.footer_background_color) or "#f7f4ef"
 
 
 class SocialLink(TimestampedModel):
@@ -305,6 +318,14 @@ class HeroSection(TimestampedModel):
     cta_text_fa = models.CharField(max_length=100, blank=True, default="", verbose_name="CTA Text (FA)")
     cta_text_ar = models.CharField(max_length=100, blank=True, default="", verbose_name="CTA Text (AR)")
     cta_url = models.CharField(max_length=500, blank=True, default="#", verbose_name="CTA URL")
+    heading_font_size = models.PositiveIntegerField(
+        default=85, verbose_name="Heading Font Size (px)",
+        help_text="Desktop size for the main hero heading (e.g. AM BUSINESS). Mobile scales down automatically.",
+    )
+    subheading_font_size = models.PositiveIntegerField(
+        default=53, verbose_name="Subheading Font Size (px)",
+        help_text="Desktop size for the hero tagline under the heading. Mobile scales down automatically.",
+    )
     is_active = models.BooleanField(default=True, verbose_name="Is Active")
 
     class Meta:
@@ -735,11 +756,11 @@ class EventCountdown(TimestampedModel):
     is_active = models.BooleanField(default=True, verbose_name="Is Active")
 
     class Meta:
-        verbose_name = "Event Countdown"
-        verbose_name_plural = "Event Countdowns"
+        verbose_name = "Home Intro (below Hero)"
+        verbose_name_plural = "Home Intro (below Hero)"
 
     def __str__(self):
-        return f"Event Countdown - {self.event_date}"
+        return f"Home Intro - {self.event_date}"
 
     def get_ended_message(self, lang='en'):
         return pick_lang(self, "ended_message", lang)
@@ -844,14 +865,14 @@ class SectionStyle(TimestampedModel):
     """
 
     SECTION_CHOICES = [
-        ("countdown", "Event Countdown"),
+        ("countdown", "Home Intro (below Hero)"),
         ("pricing", "Pricing"),
         ("features", "More Features"),
         ("testimonials", "Testimonials"),
         ("why", "Why AM Business"),
         ("team", "Team"),
         ("services", "Services"),
-        ("about_home", "Home About"),
+        ("about_home", "Home About (second block)"),
         ("newsletter", "Newsletter"),
     ]
 

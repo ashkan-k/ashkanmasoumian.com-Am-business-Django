@@ -495,6 +495,9 @@ def site_settings_view(request):
         obj.footer_whatsapp = request.POST.get("footer_whatsapp", obj.footer_whatsapp)
         obj.footer_instagram = request.POST.get("footer_instagram", obj.footer_instagram)
         obj.footer_email = request.POST.get("footer_email", obj.footer_email)
+        obj.footer_background_color = safe_css_color(
+            request.POST.get("footer_background_color")) or "#f7f4ef"
+        obj.footer_show_pattern = "footer_show_pattern" in request.POST
         if request.FILES.get("logo"):
             obj.logo = request.FILES["logo"]
         if request.FILES.get("favicon"):
@@ -503,7 +506,10 @@ def site_settings_view(request):
         messages.success(request, say(
             request, "Settings saved successfully!", "تنظیمات با موفقیت ذخیره شد!", "تم حفظ الإعدادات بنجاح!"))
         return redirect("admin_site_settings")
-    return render(request, "admin_panel/site_settings.html", {"lang": lang, "settings": obj, "page_title": "Site Settings"})
+    return render(request, "admin_panel/site_settings.html", {
+        "lang": lang, "settings": obj, "page_title": "Site Settings",
+        "palette": COLOR_PALETTE,
+    })
 
 
 # ──────────────────────── SOCIAL LINKS ────────────────────────
@@ -644,6 +650,10 @@ def hero_sections_view(request):
             obj.cta_text_fa = request.POST.get("cta_text_fa", obj.cta_text_fa)
             obj.cta_text_ar = request.POST.get("cta_text_ar", obj.cta_text_ar)
             obj.cta_url = request.POST.get("cta_url", obj.cta_url)
+            obj.heading_font_size = max(12, min(200, safe_int(
+                request.POST.get("heading_font_size"), obj.heading_font_size or 85)))
+            obj.subheading_font_size = max(12, min(160, safe_int(
+                request.POST.get("subheading_font_size"), obj.subheading_font_size or 53)))
             obj.is_active = "is_active" in request.POST
             if request.FILES.get("background_image"):
                 obj.background_image = request.FILES["background_image"]
@@ -692,6 +702,10 @@ def hero_sections_view(request):
                 cta_text_fa=request.POST.get("cta_text_fa", ""),
                 cta_text_ar=request.POST.get("cta_text_ar", ""),
                 cta_url=request.POST.get("cta_url", "#"),
+                heading_font_size=max(12, min(200, safe_int(
+                    request.POST.get("heading_font_size"), 85))),
+                subheading_font_size=max(12, min(160, safe_int(
+                    request.POST.get("subheading_font_size"), 53))),
                 is_active="is_active" in request.POST,
             )
             if request.FILES.get("background_image"):
@@ -1139,10 +1153,15 @@ def event_countdown_view(request):
             obj.image = None
         obj.is_active = "is_active" in request.POST
         obj.save()
-        messages.success(request, say(request, "Event countdown saved!", "شمارش معکوس ذخیره شد!", "تم حفظ العد التنازلي!"))
+        messages.success(request, say(
+            request,
+            "Home intro block saved!",
+            "بلاک معرفی زیر هیرو ذخیره شد!",
+            "تم حفظ كتلة المقدمة أسفل البانر!",
+        ))
         return redirect("admin_event_countdown")
     return render(request, "admin_panel/event_countdown.html", {
-        "lang": lang, "obj": obj, "page_title": "Event Countdown",
+        "lang": lang, "obj": obj, "page_title": "Home Intro",
         "palette": COLOR_PALETTE,
         "section_style": get_sections(create_missing=True).get("countdown"),
     })
@@ -1213,7 +1232,7 @@ ALL_SECTION_TEXT_FIELDS = SECTION_TEXT_FIELDS
 #: Description; settings that only one section has (the countdown date, image
 #: and CTA, or a home block's picture) stay on that section's own page.
 SECTION_FEATURES = {
-    "countdown": {"headings": True, "cards": False, "background": True, "icon": "ph-timer",
+    "countdown": {"headings": True, "cards": False, "background": True, "icon": "ph-buildings",
                   "text_fields": SECTION_TEXT_FIELDS},
     "pricing": {"headings": True, "cards": True, "background": True, "icon": "ph-currency-dollar",
                 "text_fields": SECTION_TEXT_FIELDS},

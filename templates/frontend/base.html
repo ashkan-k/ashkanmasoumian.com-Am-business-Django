@@ -119,6 +119,21 @@
             background-color: var(--am-card-bg, rgba(255, 255, 255, 0.1));
             color: var(--am-card-text, inherit);
         }
+        /* Beat theme `.section-pricing .pricing { background:#e2a83e }` so panel colours win */
+        .am-section.am-pricing-section .pricing.am-section-card {
+            background-color: var(--am-card-bg, rgba(255, 255, 255, 0.1)) !important;
+            color: var(--am-card-text, #fff);
+        }
+        .am-section.am-pricing-section .pricing.am-section-card h3,
+        .am-section.am-pricing-section .pricing.am-section-card p,
+        .am-section.am-pricing-section .pricing.am-section-card .price-text {
+            color: var(--am-card-text, #fff);
+        }
+        .am-section .am-section-card h3,
+        .am-section .am-section-card p,
+        .am-section .am-section-card .price-text {
+            color: var(--am-card-text, inherit);
+        }
         /* "Mark as popular" plans get a brand-gold outline */
         .pricing.is-popular {
             border: 2px solid var(--am-gold, #e2a83e) !important;
@@ -192,13 +207,13 @@
 
         /* ── Hero typography ─────────────────────────────────────────── */
         .am-hero-title {
-            font-size: 85px;
+            font-size: var(--am-hero-heading-size, 85px);
             font-weight: 655;
             line-height: 1;
             margin-bottom: 0.5rem;
         }
         .am-hero-tagline {
-            font-size: 53px;
+            font-size: var(--am-hero-tagline-size, 53px);
             font-weight: 100;
             color: #fff !important;
             text-transform: none;
@@ -210,12 +225,12 @@
             padding: 12px 28px !important;
         }
         @media (max-width: 991.98px) {
-            .am-hero-title { font-size: 56px; }
-            .am-hero-tagline { font-size: 32px; }
+            .am-hero-title { font-size: calc(var(--am-hero-heading-size, 85px) * 0.66); }
+            .am-hero-tagline { font-size: calc(var(--am-hero-tagline-size, 53px) * 0.6); }
         }
         @media (max-width: 575.98px) {
-            .am-hero-title { font-size: 40px; }
-            .am-hero-tagline { font-size: 24px; }
+            .am-hero-title { font-size: calc(var(--am-hero-heading-size, 85px) * 0.47); }
+            .am-hero-tagline { font-size: calc(var(--am-hero-tagline-size, 53px) * 0.45); }
         }
 
         /* About Read More — solid brand fill */
@@ -286,7 +301,7 @@
         /* Footer — three-column layout */
         .am-footer {
             position: relative;
-            background-color: #f7f4ef;
+            background-color: {% if site_settings %}{{ site_settings.footer_bg_color }}{% else %}#f7f4ef{% endif %};
             padding: 4.5rem 0 2rem;
             font-size: 15px;
             color: #4a4a4a;
@@ -625,7 +640,7 @@
 
     <!-- Footer -->
     <div class="am-footer">
-        <div class="am-footer-pattern" aria-hidden="true"></div>
+        {% if site_settings.footer_show_pattern %}<div class="am-footer-pattern" aria-hidden="true"></div>{% endif %}
         <div class="container am-footer-inner">
             <div class="am-footer-grid">
                 <div class="am-footer-brand">
