@@ -1425,6 +1425,28 @@ tbody tr.row-selected td {
     color: var(--text-muted, #94a3b8);
 }
 
+.color-field-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.color-field-top .color-text {
+    flex: 1 1 140px;
+    min-width: 120px;
+}
+
+.color-clear-btn {
+    white-space: nowrap;
+    font-size: 0.75rem;
+    padding: 6px 10px;
+}
+
+.color-field-transparent .color-text {
+    background-image: repeating-linear-gradient(45deg, #eee 0, #eee 5px, #fff 5px, #fff 10px);
+}
+
 /* Preview strip showing how a section background will look */
 .section-preview {
     display: flex;

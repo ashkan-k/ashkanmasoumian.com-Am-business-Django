@@ -275,31 +275,51 @@ document.addEventListener('DOMContentLoaded', function() {
         var native = field.querySelector('input[type="color"]');
         if (!text) return;
         var value = (text.value || '').trim();
+        var lower = value.toLowerCase();
+        var isTransparent = lower === 'transparent' || lower === 'none';
 
         if (native && /^#[0-9a-fA-F]{6}$/.test(value)) {
             native.value = value;
         }
 
         field.querySelectorAll('.color-swatch').forEach(function(swatch) {
-            swatch.classList.toggle('active', swatch.dataset.color.toLowerCase() === value.toLowerCase());
+            swatch.classList.toggle('active', swatch.dataset.color.toLowerCase() === lower);
         });
 
         field.classList.toggle('color-field-empty', value === '');
+        field.classList.toggle('color-field-transparent', isTransparent);
 
         // Live preview strip, when the form provides one
         var preview = field.closest('.form-group');
         preview = preview ? preview.parentElement.querySelector('[data-color-preview]') : null;
         if (preview) {
-            if (value) {
+            if (isTransparent) {
+                preview.style.backgroundColor = 'transparent';
+                preview.style.backgroundImage = 'repeating-linear-gradient(45deg,#eee 0,#eee 6px,#fff 6px,#fff 12px)';
+            } else if (value) {
                 preview.style.backgroundColor = value;
                 preview.style.backgroundImage = '';
             } else {
                 preview.style.backgroundColor = '';
+                preview.style.backgroundImage = '';
             }
         }
     }
 
     document.addEventListener('click', function(e) {
+        var actionBtn = e.target.closest('[data-color-action]');
+        if (actionBtn) {
+            e.preventDefault();
+            var actionField = actionBtn.closest('.color-field');
+            if (!actionField) return;
+            var actionText = actionField.querySelector('.color-text');
+            if (!actionText) return;
+            var action = actionBtn.getAttribute('data-color-action');
+            actionText.value = action === 'transparent' ? 'transparent' : '';
+            syncColorField(actionField);
+            return;
+        }
+
         var swatch = e.target.closest('.color-swatch');
         if (!swatch) return;
         e.preventDefault();

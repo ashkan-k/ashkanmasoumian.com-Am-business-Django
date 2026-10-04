@@ -152,7 +152,7 @@
         <div class="form-section-title"><i class="ph ph-paint-bucket"></i> {% tr "Background" "پس‌زمینه" "الخلفية" %}</div>
         <div class="form-group">
             <label class="form-label">{% tr "Background Colour" "رنگ پس‌زمینه" "لون الخلفية" %}</label>
-            {% tr "Leave empty to keep the theme default." "خالی بگذارید تا پیش‌فرض قالب استفاده شود." "اتركه فارغًا للإبقاء على الافتراضي." as bg_hint %}
+            {% tr "Empty = theme default. «No colour» removes the fill completely (transparent). «Default» goes back to the theme colour." "خالی = پیش‌فرض قالب. «بدون رنگ» رنگ را کامل برمی‌دارد (شفاف). «پیش‌فرض» برمی‌گردد به رنگ قالب." "فارغ = الافتراضي. «بدون لون» يزيل اللون بالكامل (شفاف). «افتراضي» يعيد لون القالب." as bg_hint %}
             {% include "admin_panel/partials/_color_field.html" with name="background_color" value=item.background_color palette=palette allow_empty=True hint=bg_hint %}
         </div>
         <div class="form-group">

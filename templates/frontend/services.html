@@ -20,7 +20,7 @@
 {% if services %}
 {% with s=sections.services %}
 <div class="section section-3 am-section am-services-section"
-     style="background-color:{% if s.bg_color %}{{ s.bg_color }}{% else %}#efefef{% endif %};{% if s.background_image %}background-image:url('{{ s.background_image.url }}');background-size:cover;background-position:center;{% endif %}--am-heading-default:#222222;--am-text-default:#e2a83e;{% sec_bg_style s %}">
+     style="background-color:{% sec_bg_color s '#efefef' %};{% if s.background_image %}background-image:url('{{ s.background_image.url }}');background-size:cover;background-position:center;{% endif %}--am-heading-default:#222222;--am-text-default:#e2a83e;{% sec_bg_style s %}">
     {% if s.background_image %}<div class="am-section-bg" style="background-image:url('{{ s.background_image.url }}');"></div>{% endif %}
     {% if s.show_pattern and not s.background_image %}<div class="am-section-pattern" style="background-image:url('{% static 'frontend/images/patterns/pattern-footer.svg' %}');background-size:300px;background-repeat:repeat;"></div>{% endif %}
     {% if s.overlay and s.overlay_opacity %}<div class="am-section-overlay"></div>{% endif %}
@@ -61,7 +61,7 @@
 {% if about or sections.why %}
 {% with s=sections.why %}
 <div class="section am-section am-why-section"
-     style="background-color:{% if s.bg_color %}{{ s.bg_color }}{% else %}#fff{% endif %};{% if s.background_image %}background-image:url('{{ s.background_image.url }}');background-size:cover;background-position:center;{% endif %}--am-heading-default:#222222;--am-text-default:#555555;{% sec_bg_style s %}">
+     style="background-color:{% sec_bg_color s '#fff' %};{% if s.background_image %}background-image:url('{{ s.background_image.url }}');background-size:cover;background-position:center;{% endif %}--am-heading-default:#222222;--am-text-default:#555555;{% sec_bg_style s %}">
     {% if s.background_image %}<div class="am-section-bg" style="background-image:url('{{ s.background_image.url }}');"></div>{% endif %}
     {% if s.show_pattern %}<div class="am-section-pattern" style="background-image:url('{% static 'frontend/images/patterns/pattern-footer.svg' %}');background-size:300px;background-repeat:repeat;{% if s.background_image %}opacity:0.35;{% endif %}"></div>{% endif %}
     {% if s.overlay and s.overlay_opacity %}<div class="am-section-overlay"></div>{% endif %}

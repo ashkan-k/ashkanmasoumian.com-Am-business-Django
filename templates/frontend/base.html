@@ -609,7 +609,7 @@
     <!-- Newsletter -->
     {% block newsletter %}
     {% with s=sections.newsletter %}
-    <div class="section section-contact m-md-5 px-md-5 am-section am-newsletter-section" style="background-color:{% if s.bg_color %}{{ s.bg_color }}{% else %}#efefef{% endif %};{% if s.background_image %}background-image:url('{{ s.background_image.url }}');background-size:cover;background-position:center;{% endif %}--am-heading-default:#222222;--am-text-default:#666666;{% sec_bg_style s %}">
+    <div class="section section-contact m-md-5 px-md-5 am-section am-newsletter-section" style="background-color:{% sec_bg_color s '#efefef' %};{% if s.background_image %}background-image:url('{{ s.background_image.url }}');background-size:cover;background-position:center;{% endif %}--am-heading-default:#222222;--am-text-default:#666666;{% sec_bg_style s %}">
         {% if s.background_image %}<div class="am-section-bg" style="background-image:url('{{ s.background_image.url }}');"></div>{% endif %}
         {% if s.overlay and s.overlay_opacity %}<div class="am-section-overlay"></div>{% endif %}
         <div class="container am-section-inner">

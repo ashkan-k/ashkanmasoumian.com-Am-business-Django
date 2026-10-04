@@ -8,16 +8,26 @@ Parameters (pass with {% include "..." with name=... value=... %}):
   value       – current value (may be empty)
   palette     – list of preset colours (the views provide `color_palette`)
   hint        – optional help text shown under the swatches
-  allow_empty – when true an empty value means "keep the theme default"
+  allow_empty – when true: empty = theme default; also shows «no colour» (transparent)
   input_id    – optional id for the text input
 {% endcomment %}
-<div class="color-field{% if not value %} color-field-empty{% endif %}" data-color-field>
+<div class="color-field{% if not value %} color-field-empty{% endif %}{% if value|lower == 'transparent' or value|lower == 'none' %} color-field-transparent{% endif %}" data-color-field{% if allow_empty %} data-allow-empty="1"{% endif %}>
     <div class="color-field-top">
-        <input type="color" value="{% if value %}{{ value }}{% else %}#530e69{% endif %}"
+        <input type="color" value="{% if value and value|lower != 'transparent' and value|lower != 'none' %}{{ value }}{% else %}#530e69{% endif %}"
                aria-label="{{ name }}" tabindex="-1">
         <input type="text" name="{{ name }}" id="{{ input_id|default:name }}"
                class="form-control color-text" value="{{ value }}"
                placeholder="{% if allow_empty %}{% tr 'Empty = theme default' 'خالی = پیش‌فرض قالب' 'فارغ = الافتراضي' %}{% else %}#530e69{% endif %}">
+        {% if allow_empty %}
+        <button type="button" class="btn btn-outline btn-sm color-clear-btn" data-color-action="transparent"
+                title="{% tr 'Remove colour completely (transparent)' 'حذف کامل رنگ (شفاف)' 'إزالة اللون بالكامل (شفاف)' %}">
+            {% tr "No colour" "بدون رنگ" "بدون لون" %}
+        </button>
+        <button type="button" class="btn btn-outline btn-sm color-clear-btn" data-color-action="empty"
+                title="{% tr 'Reset to theme default' 'بازگشت به پیش‌فرض قالب' 'إعادة للافتراضي' %}">
+            {% tr "Default" "پیش‌فرض" "افتراضي" %}
+        </button>
+        {% endif %}
     </div>
     <div class="color-swatches">
         {% for color in palette %}

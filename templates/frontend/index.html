@@ -32,7 +32,7 @@
 <!-- Home About (second block) -->
 {% if sections.about_home %}
 {% with s=sections.about_home %}
-<div class="section am-section am-about-section" style="background-color:{% if s.bg_color %}{{ s.bg_color }}{% else %}#fff{% endif %};{% if s.background_image %}background-image:url('{{ s.background_image.url }}');background-size:cover;background-position:center;{% endif %}--am-heading-default:#222222;--am-text-default:#555555;{% sec_bg_style s %}">
+<div class="section am-section am-about-section" style="background-color:{% sec_bg_color s '#fff' %};{% if s.background_image %}background-image:url('{{ s.background_image.url }}');background-size:cover;background-position:center;{% endif %}--am-heading-default:#222222;--am-text-default:#555555;{% sec_bg_style s %}">
     {% if s.background_image %}<div class="am-section-bg" style="background-image:url('{{ s.background_image.url }}');"></div>{% endif %}
     {% if s.show_pattern and not s.background_image %}<div class="am-section-pattern" style="background-image:url('{% static 'frontend/images/patterns/pattern-footer.svg' %}');background-size:300px;background-repeat:repeat;"></div>{% endif %}
     {% if s.overlay and s.overlay_opacity %}<div class="am-section-overlay"></div>{% endif %}
@@ -83,7 +83,7 @@
 {% if services %}
 {% with s=sections.services %}
 <div class="section section-3 am-section am-services-section"
-     style="background-color:{% if s.bg_color %}{{ s.bg_color }}{% else %}#efefef{% endif %};{% if s.background_image %}background-image:url('{{ s.background_image.url }}');background-size:cover;background-position:center;{% endif %}--am-heading-default:#222222;--am-text-default:#e2a83e;{% sec_bg_style s %}">
+     style="background-color:{% sec_bg_color s '#efefef' %};{% if s.background_image %}background-image:url('{{ s.background_image.url }}');background-size:cover;background-position:center;{% endif %}--am-heading-default:#222222;--am-text-default:#e2a83e;{% sec_bg_style s %}">
     {% if s.background_image %}<div class="am-section-bg" style="background-image:url('{{ s.background_image.url }}');"></div>{% endif %}
     {% if s.show_pattern and not s.background_image %}<div class="am-section-pattern" style="background-image:url('{% static 'frontend/images/patterns/pattern-footer.svg' %}');background-size:300px;background-repeat:repeat;"></div>{% endif %}
     {% if s.overlay and s.overlay_opacity %}<div class="am-section-overlay"></div>{% endif %}
@@ -128,7 +128,7 @@
 {% if sections.why or about %}
 {% with s=sections.why %}
 <div class="section am-section am-why-section"
-     style="background-color:{% if s.bg_color %}{{ s.bg_color }}{% else %}#fff{% endif %};{% if s.background_image %}background-image:url('{{ s.background_image.url }}');background-size:cover;background-position:center;{% endif %}--am-heading-default:#222222;--am-text-default:#555555;{% sec_bg_style s %}">
+     style="background-color:{% sec_bg_color s '#fff' %};{% if s.background_image %}background-image:url('{{ s.background_image.url }}');background-size:cover;background-position:center;{% endif %}--am-heading-default:#222222;--am-text-default:#555555;{% sec_bg_style s %}">
     {% if s.background_image %}<div class="am-section-bg" style="background-image:url('{{ s.background_image.url }}');"></div>{% endif %}
     {% if s.show_pattern and not s.background_image %}<div class="am-section-pattern" style="background-image:url('{% static 'frontend/images/patterns/pattern-footer.svg' %}');background-size:300px;background-repeat:repeat;"></div>{% endif %}
     {% if s.overlay and s.overlay_opacity %}<div class="am-section-overlay"></div>{% endif %}
@@ -187,7 +187,7 @@
 {% if pricing_plans %}
 {% with s=sections.pricing %}
 <div class="section section-pricing am-section am-pricing-section"
-     style="background-color:{% if s.bg_color %}{{ s.bg_color }}{% else %}#530e69{% endif %};{% if s.background_image %}background-image:url('{{ s.background_image.url }}');background-size:cover;background-position:center;{% endif %}--am-heading-default:#e2a83e;--am-text-default:rgba(255,255,255,0.8);{% sec_bg_style s %}">
+     style="background-color:{% sec_bg_color s '#530e69' %};{% if s.background_image %}background-image:url('{{ s.background_image.url }}');background-size:cover;background-position:center;{% endif %}--am-heading-default:#e2a83e;--am-text-default:rgba(255,255,255,0.8);{% sec_bg_style s %}">
     {% if s.background_image %}
     <div class="am-section-bg" style="background-image:url('{{ s.background_image.url }}');"></div>
     {% elif s.show_pattern %}
@@ -273,7 +273,7 @@
     {% if testimonials %}
     {% with s=sections.testimonials %}
     <div class="container">
-        <div class="box-white am-section am-testimonials-section" style="background-color:{% if s.bg_color %}{{ s.bg_color }}{% else %}#fff{% endif %};--am-heading-default:#222222;--am-text-default:#666666;{% sec_bg_style s %}">
+        <div class="box-white am-section am-testimonials-section" style="background-color:{% sec_bg_color s '#fff' %};--am-heading-default:#222222;--am-text-default:#666666;{% sec_bg_style s %}">
             {% if s.background_image %}<div class="am-section-bg" style="background-image:url('{{ s.background_image.url }}');"></div>{% endif %}
             {% if s.overlay %}<div class="am-section-overlay"></div>{% endif %}
             <div class="row am-section-inner"><div class="col-lg-7 mx-auto text-center">
@@ -299,8 +299,9 @@
 
     {% if team_members %}
     {% with s=sections.team %}
+    {% sec_bg_color s '' as team_bg %}
     <div class="container am-section am-team-section"
-         style="padding-top:5rem;{% if s.bg_color %}background-color:{{ s.bg_color }};{% endif %}{% if s.background_image %}background-image:url('{{ s.background_image.url }}');background-size:cover;background-position:center;{% endif %}--am-heading-default:#ffffff;--am-text-default:rgba(255,255,255,0.85);{% sec_bg_style s %}">
+         style="padding-top:5rem;{% if team_bg %}background-color:{{ team_bg }};{% endif %}{% if s.background_image %}background-image:url('{{ s.background_image.url }}');background-size:cover;background-position:center;{% endif %}--am-heading-default:#ffffff;--am-text-default:rgba(255,255,255,0.85);{% sec_bg_style s %}">
         {% if s.background_image %}<div class="am-section-bg" style="background-image:url('{{ s.background_image.url }}');"></div>{% endif %}
         {% if s.overlay and s.overlay_opacity %}<div class="am-section-overlay"></div>{% endif %}
         <div class="row mb-5 am-section-inner"><div class="col-lg-8">

@@ -227,6 +227,27 @@ def sec_bg_style(context, style):
     return style.style_attribute()
 
 
+@register.simple_tag
+def sec_bg_color(style, default=""):
+    """Resolved background-color for a section.
+
+    * ``transparent`` / ``none`` → fully removed (no solid fill)
+    * any other set colour → that colour
+    * empty → *default* (theme fallback for that section)
+    """
+    if not style:
+        return default or ""
+    raw = (getattr(style, "background_color", None) or "").strip().lower()
+    if raw in ("transparent", "none"):
+        return "transparent"
+    color = getattr(style, "bg_color", None) or ""
+    if color:
+        if str(color).strip().lower() in ("transparent", "none"):
+            return "transparent"
+        return color
+    return default or ""
+
+
 @register.simple_tag(takes_context=True)
 def get_cta_text(context, obj):
     """CTA text for the active language (hero, countdown, about, …)."""
