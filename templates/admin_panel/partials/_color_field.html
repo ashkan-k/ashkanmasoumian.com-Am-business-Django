@@ -20,10 +20,12 @@ Parameters (pass with {% include "..." with name=... value=... %}):
                placeholder="{% if allow_empty %}{% tr 'Empty = theme default' 'خالی = پیش‌فرض قالب' 'فارغ = الافتراضي' %}{% else %}#530e69{% endif %}">
         {% if allow_empty %}
         <button type="button" class="btn btn-outline btn-sm color-clear-btn" data-color-action="transparent"
+                onclick="return window.setColorFieldValue(this, 'transparent');"
                 title="{% tr 'Remove colour completely (transparent)' 'حذف کامل رنگ (شفاف)' 'إزالة اللون بالكامل (شفاف)' %}">
             {% tr "No colour" "بدون رنگ" "بدون لون" %}
         </button>
         <button type="button" class="btn btn-outline btn-sm color-clear-btn" data-color-action="empty"
+                onclick="return window.setColorFieldValue(this, '');"
                 title="{% tr 'Reset to theme default' 'بازگشت به پیش‌فرض قالب' 'إعادة للافتراضي' %}">
             {% tr "Default" "پیش‌فرض" "افتراضي" %}
         </button>

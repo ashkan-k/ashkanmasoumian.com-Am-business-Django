@@ -2,7 +2,7 @@
    AM Business Admin Panel – JavaScript
    ══════════════════════════════════════════════════════════════ */
 
-document.addEventListener('DOMContentLoaded', function() {
+function amAdminInit() {
 
     // ─── Sidebar Toggle ───
     const sidebarToggle = document.getElementById('sidebarToggle');
@@ -271,6 +271,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // ─── Colour fields (palette + free text) ───
     // Works in page forms and in modal-injected forms, hence delegation.
     function syncColorField(field) {
+        if (!field) return;
         var text = field.querySelector('.color-text');
         var native = field.querySelector('input[type="color"]');
         if (!text) return;
@@ -278,12 +279,22 @@ document.addEventListener('DOMContentLoaded', function() {
         var lower = value.toLowerCase();
         var isTransparent = lower === 'transparent' || lower === 'none';
 
-        if (native && /^#[0-9a-fA-F]{6}$/.test(value)) {
-            native.value = value;
+        if (native) {
+            if (/^#[0-9a-fA-F]{6}$/.test(value)) {
+                native.value = value;
+                native.style.opacity = '1';
+                native.style.backgroundImage = '';
+            } else if (isTransparent) {
+                native.style.opacity = '0.45';
+                native.style.backgroundImage = 'repeating-linear-gradient(45deg,#ccc 0,#ccc 4px,#fff 4px,#fff 8px)';
+            } else {
+                native.style.opacity = value ? '1' : '0.55';
+                native.style.backgroundImage = '';
+            }
         }
 
         field.querySelectorAll('.color-swatch').forEach(function(swatch) {
-            swatch.classList.toggle('active', swatch.dataset.color.toLowerCase() === lower);
+            swatch.classList.toggle('active', (swatch.dataset.color || '').toLowerCase() === lower);
         });
 
         field.classList.toggle('color-field-empty', value === '');
@@ -306,21 +317,38 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
+    // Used by inline onclick on No colour / Default buttons (cache-safe).
+    window.setColorFieldValue = function(el, value) {
+        try {
+            var field = el && el.closest ? el.closest('.color-field') : null;
+            if (!field) return false;
+            var text = field.querySelector('.color-text');
+            if (!text) return false;
+            text.value = value == null ? '' : String(value);
+            // Notify anything listening for input/change
+            try {
+                text.dispatchEvent(new Event('input', { bubbles: true }));
+                text.dispatchEvent(new Event('change', { bubbles: true }));
+            } catch (err) { /* older browsers */ }
+            syncColorField(field);
+            text.focus();
+        } catch (err2) {
+            console.error('setColorFieldValue failed', err2);
+        }
+        return false;
+    };
+
     document.addEventListener('click', function(e) {
-        var actionBtn = e.target.closest('[data-color-action]');
+        var actionBtn = e.target.closest ? e.target.closest('[data-color-action]') : null;
         if (actionBtn) {
             e.preventDefault();
-            var actionField = actionBtn.closest('.color-field');
-            if (!actionField) return;
-            var actionText = actionField.querySelector('.color-text');
-            if (!actionText) return;
+            e.stopPropagation();
             var action = actionBtn.getAttribute('data-color-action');
-            actionText.value = action === 'transparent' ? 'transparent' : '';
-            syncColorField(actionField);
+            window.setColorFieldValue(actionBtn, action === 'transparent' ? 'transparent' : '');
             return;
         }
 
-        var swatch = e.target.closest('.color-swatch');
+        var swatch = e.target.closest ? e.target.closest('.color-swatch') : null;
         if (!swatch) return;
         e.preventDefault();
         var field = swatch.closest('.color-field');
@@ -333,7 +361,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     document.addEventListener('input', function(e) {
-        var field = e.target.closest('.color-field');
+        var field = e.target.closest ? e.target.closest('.color-field') : null;
         if (!field) return;
         var native = field.querySelector('input[type="color"]');
         var text = field.querySelector('.color-text');
@@ -344,12 +372,34 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     document.addEventListener('change', function(e) {
-        var field = e.target.closest('.color-field');
+        var field = e.target.closest ? e.target.closest('.color-field') : null;
         if (field) syncColorField(field);
     });
 
     // Prime every colour field that is already on the page
     document.querySelectorAll('.color-field').forEach(syncColorField);
     window.syncColorField = syncColorField;
+}
 
-});
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', amAdminInit);
+} else {
+    amAdminInit();
+}
+
+// Tiny fallback before init finishes (inline onclick on colour buttons)
+if (typeof window.setColorFieldValue !== 'function') {
+    window.setColorFieldValue = function(el, value) {
+        var field = el && el.closest ? el.closest('.color-field') : null;
+        if (!field) return false;
+        var text = field.querySelector('.color-text');
+        if (!text) return false;
+        text.value = value == null ? '' : String(value);
+        field.classList.toggle('color-field-empty', !text.value);
+        field.classList.toggle(
+            'color-field-transparent',
+            String(text.value).toLowerCase() === 'transparent'
+        );
+        return false;
+    };
+}
