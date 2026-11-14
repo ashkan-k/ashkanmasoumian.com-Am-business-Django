@@ -173,7 +173,7 @@ def frontend_home(request):
         "feature_columns": grid_columns(len(features), 4),
         "countdown": EventCountdown.objects.filter(is_active=True).first(),
         "meta_title": _meta_title(lang, ctx, "Home", "خانه", "الرئيسية"),
-        "meta_description": ctx.get("site_settings").meta_description if ctx.get("site_settings") else "",
+        "meta_description": ctx.get("site_settings").get_meta_description(lang) if ctx.get("site_settings") else "",
     })
     return render(request, "frontend/index.html", ctx)
 
