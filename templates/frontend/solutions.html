@@ -1,0 +1,188 @@
+{% extends "frontend/base.html" %}
+{% load static i18n_custom %}
+
+{% block body_class %}am-page-solutions{% endblock %}
+
+{% block content %}
+{% txt "solutions.situations" as situations %}
+{% txt "solutions.compare_service_examples" as service_examples %}
+{% txt "solutions.compare_solution_examples" as solution_examples %}
+{% txt "solutions.recommend_steps" as recommend_steps %}
+{% txt "solutions.guide_rows" as guide_rows %}
+{% txt "common.btn_find_solution" as btn_find_solution %}
+{% txt "common.btn_discuss" as btn_discuss %}
+{% txt "common.label_you_may_need" as label_signals %}
+{% txt "common.label_why_solution" as label_why %}
+{% txt "common.label_risk" as label_without %}
+{% txt "common.label_approach" as label_approach %}
+{% txt "common.label_potential_capabilities" as label_caps %}
+{% txt "common.scope_disclaimer" as scope_disclaimer %}
+
+<!-- ══════════════ 01 — HERO ══════════════ -->
+<section class="am-hero am-hero--compact">
+    <div class="container am-section-inner">
+        <div class="am-hero__inner">
+            <span class="am-hero__eyebrow">{% txt "solutions.hero_eyebrow" %}</span>
+            <h1 class="am-hero__title">{% txt "solutions.hero_title" %}</h1>
+            <p class="am-lead" style="max-width:900px;margin-top:1.5rem;">{% txt "solutions.hero_p1" %}</p>
+            <p class="am-lead" style="max-width:900px;">{% txt "solutions.hero_p2" %}</p>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ 02 — WHICH SITUATION SOUNDS LIKE YOURS? ══════════════ -->
+<section class="am-section am-surface-deep am-section--ruled" id="situations">
+    <div class="container am-section-inner">
+        <div class="am-section-head">
+            <span class="am-eyebrow">{% tr "Four Situations" "چهار موقعیت" "أربع حالات" %}</span>
+            <h2 class="am-section-title am-section-title--wide">{% txt "solutions.situations_title" %}</h2>
+        </div>
+        <div class="am-steps">
+            {% for situation in situations %}
+            <article class="am-step">
+                <span class="am-card__index">{{ situation.solution }}</span>
+                <h3 class="am-step__title">{{ situation.line }}</h3>
+                <p class="am-step__text">{{ situation.detail }}</p>
+                <a href="#{{ situation.anchor }}" class="am-textlink">{% tr "Explore" "مشاهده" "استكشف" %} &rarr;</a>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ 03–06 — THE FOUR SOLUTIONS ══════════════ -->
+{% for solution in solutions %}
+<section class="am-section {% cycle 'am-surface-darker' 'am-surface-deep am-section--ruled' %}" id="solution-{{ solution.key }}">
+    <div class="container am-section-inner">
+        <div class="am-section-head">
+            <span class="am-eyebrow">{{ solution.num }} — {{ solution.name }}</span>
+            <h2 class="am-section-title am-section-title--wide">{{ solution.tagline }}</h2>
+            <p class="am-section-subtitle">{{ solution.intro }}</p>
+        </div>
+
+        <!-- You may need this if -->
+        <div class="am-card am-card--purple">
+            <p class="am-section-subheading">{{ label_signals }}</p>
+            <ul class="am-checks">
+                {% for signal in solution.signals %}<li>{{ signal }}</li>{% endfor %}
+            </ul>
+        </div>
+
+        <!-- Why / Without a clear approach -->
+        <div class="am-compare am-mt-3">
+            <div class="am-compare__col">
+                <p class="am-compare__label">{{ label_why }}</p>
+                <p class="am-card__text">{{ solution.why }}</p>
+            </div>
+            <div class="am-compare__col">
+                <p class="am-compare__label">{{ label_without }}</p>
+                <p class="am-card__text">{{ solution.without }}</p>
+            </div>
+        </div>
+
+        <!-- Approach flow -->
+        <div class="am-mt-3">
+            <p class="am-section-subheading">{{ label_approach }}</p>
+            <div class="am-flow">
+                {% for step in solution.flow %}
+                <span class="am-flow__step">{{ step }}</span>{% if not forloop.last %}<span class="am-flow__arrow">&#8594;</span>{% endif %}
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Potential capabilities -->
+        <div class="am-mt-3">
+            <p class="am-section-subheading">{{ label_caps }}</p>
+            <ul class="am-tags">
+                {% for cap in solution.caps %}<li class="am-tag">{{ cap }}</li>{% endfor %}
+            </ul>
+        </div>
+
+        <div class="am-note am-mt-3">
+            <div class="am-note__icon">i</div>
+            <div>
+                <p class="am-note__text">{{ scope_disclaimer }}</p>
+            </div>
+        </div>
+
+        <div class="am-mt-3">
+            <a href="{% url 'frontend_contact' %}#project-discussion" class="am-btn am-btn--outline">{{ btn_discuss }}</a>
+        </div>
+    </div>
+</section>
+{% endfor %}
+
+<!-- ══════════════ 07 — SERVICE VS SOLUTION ══════════════ -->
+<section class="am-section am-surface-darker" id="service-vs-solution">
+    <div class="container am-section-inner">
+        <div class="am-section-head">
+            <span class="am-eyebrow">{% tr "Service vs Solution" "خدمت یا راهکار" "الخدمة أم الحل" %}</span>
+            <h2 class="am-section-title am-section-title--wide">{% txt "solutions.compare_title" %}</h2>
+        </div>
+        <div class="am-compare">
+            <div class="am-compare__col">
+                <p class="am-compare__label">{% txt "solutions.compare_service_label" %}</p>
+                <ul class="am-quotes">
+                    {% for quote in service_examples %}<li>{{ quote }}</li>{% endfor %}
+                </ul>
+            </div>
+            <div class="am-compare__col am-compare__col--accent">
+                <p class="am-compare__label">{% txt "solutions.compare_solution_label" %}</p>
+                <ul class="am-quotes">
+                    {% for quote in solution_examples %}<li>{{ quote }}</li>{% endfor %}
+                </ul>
+            </div>
+        </div>
+        <p class="am-lead am-mt-3" style="max-width:900px;">{% txt "solutions.compare_note" %}</p>
+    </div>
+</section>
+
+<!-- ══════════════ 08 — HOW WE RECOMMEND (Discovery) ══════════════ -->
+<section class="am-section am-surface-deep am-section--ruled" id="discovery">
+    <div class="container am-section-inner">
+        <div class="am-section-head">
+            <span class="am-eyebrow">{% tr "How We Recommend" "چگونه توصیه میکنیم" "كيف نوصي" %}</span>
+            <h2 class="am-section-title am-section-title--wide">{% txt "solutions.recommend_title" %}</h2>
+            <p class="am-section-subtitle">{% txt "solutions.recommend_intro" %}</p>
+        </div>
+        <p class="am-lead" style="max-width:980px;">{% txt "solutions.recommend_p2" %}</p>
+        <div class="am-steps am-steps--5 am-mt-3">
+            {% for step in recommend_steps %}
+            <article class="am-step">
+                <span class="am-card__index">{{ step.num }}</span>
+                <h3 class="am-step__title">{{ step.name }}</h3>
+                <p class="am-step__text">{{ step.text }}</p>
+            </article>
+            {% endfor %}
+        </div>
+        <div class="am-mt-3">
+            <a href="{% url 'frontend_contact' %}#project-discussion" class="am-btn am-btn--gold">{{ btn_find_solution }}</a>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ 09 — QUICK SOLUTION GUIDE ══════════════ -->
+<section class="am-section am-surface-darker" id="quick-guide">
+    <div class="container am-section-inner">
+        <div class="am-section-head">
+            <span class="am-eyebrow">{% tr "Quick Guide" "راهنمای سریع" "دليل سريع" %}</span>
+            <h2 class="am-section-title am-section-title--wide">{% txt "solutions.guide_title" %}</h2>
+        </div>
+        <div class="am-guide">
+            {% for row in guide_rows %}
+            <div class="am-guide__row">
+                <span class="am-guide__from">{{ row.from_text }}</span>
+                <span class="am-guide__to">{{ row.to }} &rarr;</span>
+            </div>
+            {% endfor %}
+        </div>
+        <p class="am-section-subheading am-mt-3">{% txt "solutions.guide_note" %}</p>
+    </div>
+</section>
+
+<!-- ══════════════ 11 — FINAL CTA (section 10 is internal-only) ══════════════ -->
+{% txt "solutions.cta_title" as sol_cta_title %}
+{% txt "solutions.cta_text" as sol_cta_text %}
+{% include "frontend/partials/_cta.html" with cta_title=sol_cta_title cta_text=sol_cta_text cta_button=btn_find_solution %}
+
+{% endblock %}

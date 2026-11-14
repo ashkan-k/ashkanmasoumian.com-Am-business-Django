@@ -1,72 +1,66 @@
 {% extends "frontend/base.html" %}
 {% load static i18n_custom %}
+
+{% block body_class %}am-page-cms{% endblock %}
+
 {% block content %}
-
-<!-- Hero (uses the hero section assigned to this page, or the «Custom Page» one) -->
-<div class="hero v-h-full overlay" style="background-image: url('{% if hero and hero.background_image %}{{ hero.background_image.url }}{% else %}{% static 'frontend/images/bg_hero.jpg' %}{% endif %}')">
-    <div class="container">
-        <div class="row align-items-center v-h-full">
-            <div class="col-lg-10 col-xxl-6 mx-auto text-center">
-                <h1 class="heading-2 text-white mb-4" data-aos="fade-up" style="color:#e2a83e !important;">
-                    {% if hero %}{% get_heading hero %}{% else %}{% get_title page %}{% endif %}
-                </h1>
-                {% if hero %}
-                {% get_subheading hero as sub %}{% if sub %}
-                <p class="subheading text-white mb-5" data-aos="fade-up" data-aos-delay="100">{{ sub }}</p>{% endif %}
-                {% get_cta_text hero as hero_cta %}{% if hero_cta %}
-                <p data-aos="fade-up" data-aos-delay="200"><a href="{{ hero.cta_url }}" class="btn btn-primary-gradient">{{ hero_cta }}</a></p>{% endif %}
-                {% endif %}
-            </div>
+{% if legal %}
+<section class="am-hero am-hero--compact">
+    <div class="container am-section-inner">
+        <div class="am-hero__inner">
+            <span class="am-hero__eyebrow">{% tr "Legal" "حقوقی" "قانوني" %}</span>
+            <h1 class="am-hero__title">{{ legal.title }}</h1>
+            <p class="am-hero__tagline">{{ legal.version }}</p>
         </div>
     </div>
-</div>
+</section>
 
-<div class="section" style="background-color:#fff;">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-9 mx-auto">
-                <div class="page-content" style="color:#555; line-height:1.9;">
-                    {% get_content page as page_body %}
-                    {% if page_body %}{{ page_body|linebreaks }}{% endif %}
-                </div>
-            </div>
+<section class="am-section am-surface-deep am-section--ruled">
+    <div class="container am-section-inner" style="max-width:900px;">
+        {% if legal_draft_notice %}
+        <div class="am-note am-mb-3">
+            <div class="am-note__icon">i</div>
+            <div><p class="am-note__text">{{ legal_draft_notice }}</p></div>
+        </div>
+        {% endif %}
+
+        {% if page_body %}
+        <div class="am-card am-card--flat">
+            <div class="am-card__text" style="line-height:1.9;">{{ page_body|linebreaks }}</div>
+        </div>
+        {% else %}
+        {% for section in legal.sections %}
+        <article class="am-card am-card--flat am-mb-2">
+            <h2 class="am-card__title">{{ section.heading }}</h2>
+            <p class="am-card__text" style="line-height:1.9;">{{ section.body }}</p>
+        </article>
+        {% endfor %}
+        {% endif %}
+
+        <div class="am-mt-3">
+            <a href="{% url 'frontend_contact' %}#general-contact" class="am-textlink">{% tr "Questions? Contact AM Business" "پرسشی دارید؟ با ای ام بیزینس تماس بگیرید" "لديك سؤال؟ تواصل مع إي إم بيزنس" %} &rarr;</a>
         </div>
     </div>
-</div>
+</section>
 
-{% if services %}
-<div class="section section-3">
-    <div class="container">
-        <div class="row mb-5"><div class="col-lg-6">
-            {% with s=sections.services %}
-            {% sec_text s "subheading" "" as services_eyebrow %}
-            {% if services_eyebrow %}<span class="subheading" style="color:#e2a83e;">{{ services_eyebrow }}</span>{% endif %}
-            <h2 class="heading">{% sec_text s "title" "Our Services" "خدمات ما" "خدماتنا" %}</h2>
-            {% endwith %}
-        </div></div>
-        <div class="row features-wrap">
-            {% for service in services %}
-            <div class="col-md-6 col-lg-4 col-xl-3">
-            {% if service.url %}<a class="feature-link" href="{{ service.url }}"{% if service.url|slice:":4" == "http" %} target="_blank" rel="noopener"{% endif %}>{% endif %}
-            <div class="feature"><div>
-                <div class="svg-wrap">
-                    {% if service.custom_icon %}
-                    <img src="{{ service.custom_icon.url }}" alt="{{ service.title_en }}" class="am-icon-raster" style="width:44px;height:44px;object-fit:contain;">
-                    {% elif service.image %}
-                    <img src="{{ service.image.url }}" alt="{{ service.title_en }}" class="am-icon-raster" style="width:44px;height:44px;object-fit:contain;">
-                    {% elif service.has_custom_svg %}
-                    {{ service.custom_svg|safe }}
-                    {% else %}
-                    <span class="{{ service.icon_class }}" aria-hidden="true"></span>
-                    {% endif %}
-                </div>
-                <h3>{% get_title service %}</h3><p>{% get_description service %}</p>
-            </div></div>
-            {% if service.url %}</a>{% endif %}
-            </div>
-            {% endfor %}
+{% else %}
+<section class="am-hero am-hero--compact" {% if hero and hero.background_image %}style="background-image:url('{{ hero.background_image.url }}')"{% endif %}>
+    <div class="container am-section-inner">
+        <div class="am-hero__inner">
+            {% if hero %}{% get_heading hero as heading %}{% else %}{% get_title page as heading %}{% endif %}
+            <h1 class="am-hero__title">{{ heading }}</h1>
+            {% if hero %}{% get_subheading hero as sub %}{% if sub %}<p class="am-hero__tagline">{{ sub }}</p>{% endif %}{% endif %}
         </div>
     </div>
-</div>
+</section>
+
+<section class="am-section am-surface-deep am-section--ruled">
+    <div class="container am-section-inner" style="max-width:900px;">
+        <div class="am-card am-card--flat">
+            <div class="am-card__text" style="line-height:1.9;">{{ page_body|linebreaks }}</div>
+        </div>
+    </div>
+</section>
 {% endif %}
+
 {% endblock %}

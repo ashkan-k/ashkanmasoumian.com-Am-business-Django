@@ -3,7 +3,8 @@ from .models import (
     SiteSettings, SocialLink, Navigation, HeroSection, Service,
     AboutSection, StatCounter, Feature, PricingPlan, Testimonial,
     TeamMember, ContactMessage, NewsletterSubscriber, EventCountdown,
-    Page, HomeSection
+    Page, HomeSection, Solution, WorkItem, EngagementSnapshot,
+    Industry, LeadershipRole, InquirySubmission
 )
 
 
@@ -114,3 +115,43 @@ class HomeSectionSerializer(serializers.ModelSerializer):
     class Meta:
         model = HomeSection
         fields = "__all__"
+
+
+class SolutionSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Solution
+        fields = "__all__"
+
+
+class WorkItemSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = WorkItem
+        fields = "__all__"
+
+
+class EngagementSnapshotSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = EngagementSnapshot
+        fields = "__all__"
+
+
+class IndustrySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Industry
+        fields = "__all__"
+
+
+class LeadershipRoleSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = LeadershipRole
+        fields = "__all__"
+
+
+class InquirySubmissionSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = InquirySubmission
+        fields = "__all__"
+        read_only_fields = [
+            "submission_id", "created_at", "updated_at",
+            "status", "owner", "is_read", "is_replied",
+        ]

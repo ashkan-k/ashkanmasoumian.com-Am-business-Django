@@ -3,7 +3,8 @@ from .models import (
     SiteSettings, SocialLink, Navigation, HeroSection, Service,
     AboutSection, StatCounter, Feature, PricingPlan, Testimonial,
     TeamMember, ContactMessage, NewsletterSubscriber, EventCountdown,
-    Page, HomeSection
+    Page, HomeSection, Solution, WorkItem, EngagementSnapshot,
+    Industry, LeadershipRole, InquirySubmission
 )
 
 
@@ -132,3 +133,59 @@ class HomeSectionAdmin(admin.ModelAdmin):
     list_display = ["section_type", "image", "is_active"]
     list_filter = ["section_type", "is_active"]
     list_editable = ["is_active"]
+
+
+@admin.register(Solution)
+class SolutionAdmin(admin.ModelAdmin):
+    list_display = ["name_en", "key", "order", "is_active"]
+    list_filter = ["is_active", "key"]
+    list_editable = ["order", "is_active"]
+    search_fields = ["name_en", "name_fa", "name_ar", "tagline_en"]
+
+
+@admin.register(WorkItem)
+class WorkItemAdmin(admin.ModelAdmin):
+    list_display = ["title_en", "category", "is_active", "order"]
+    list_filter = ["is_active", "category"]
+    list_editable = ["is_active", "order"]
+    search_fields = ["title_en", "title_fa", "title_ar", "category_label_en"]
+
+
+@admin.register(EngagementSnapshot)
+class EngagementSnapshotAdmin(admin.ModelAdmin):
+    list_display = ["industry_en", "is_active", "order"]
+    list_filter = ["is_active"]
+    list_editable = ["is_active", "order"]
+    search_fields = ["industry_en", "industry_fa", "industry_ar"]
+
+
+@admin.register(Industry)
+class IndustryAdmin(admin.ModelAdmin):
+    list_display = ["name_en", "is_active", "order"]
+    list_filter = ["is_active"]
+    list_editable = ["is_active", "order"]
+    search_fields = ["name_en", "name_fa", "name_ar"]
+
+
+@admin.register(LeadershipRole)
+class LeadershipRoleAdmin(admin.ModelAdmin):
+    list_display = ["title_en", "role", "is_active", "order"]
+    list_filter = ["is_active", "role"]
+    list_editable = ["is_active", "order"]
+    search_fields = ["title_en", "title_fa", "title_ar"]
+
+
+@admin.register(InquirySubmission)
+class InquirySubmissionAdmin(admin.ModelAdmin):
+    list_display = [
+        "submission_id", "form_type", "name", "email", "country",
+        "status", "owner", "created_at",
+    ]
+    list_filter = ["form_type", "status", "is_read", "is_replied"]
+    list_editable = ["status", "owner"]
+    search_fields = [
+        "submission_id", "name", "email", "company", "goal",
+        "services", "scope", "message",
+    ]
+    readonly_fields = ["submission_id", "created_at", "updated_at"]
+    date_hierarchy = "created_at"

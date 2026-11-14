@@ -1,106 +1,256 @@
 {% extends "frontend/base.html" %}
 {% load static i18n_custom %}
 
+{% block body_class %}am-page-about{% endblock %}
+
 {% block content %}
-{% if hero %}
-<div class="hero v-h-full overlay" style="background-image: url('{% if hero.background_image %}{{ hero.background_image.url }}{% else %}{% static 'frontend/images/bg_hero.jpg' %}{% endif %}')">
-    <div class="container">
-        <div class="row align-items-center v-h-full">
-            <div class="col-lg-10 col-xxl-6 text-center mx-auto">
-                <h1 class="heading-2 text-white mb-4" data-aos="fade-up" style="color:#e2a83e !important;">{% get_heading hero %}</h1>
-                {% get_subheading hero as sub %}{% if sub %}
-                <p class="subheading text-white mb-5" data-aos="fade-up" data-aos-delay="100">{{ sub }}</p>{% endif %}
+{% txt "about.org_divisions" as org_divisions %}
+{% txt "about.industries_items" as industry_items %}
+{% txt "about.leadership_roles" as fallback_roles %}
+{% txt "about.standards_items" as standard_items %}
+
+<!-- ══════════════ 01 — HERO ══════════════ -->
+<section class="am-hero am-hero--compact" {% if hero and hero.background_image %}style="background-image:url('{{ hero.background_image.url }}')"{% endif %}>
+    <div class="container am-section-inner">
+        <div class="am-hero__inner">
+            <span class="am-hero__eyebrow">{% txt "about.hero_eyebrow" %}</span>
+            <h1 class="am-hero__title">{% txt "about.hero_title" %}</h1>
+            <p class="am-hero__tagline">{% txt "common.brand_signature" %}</p>
+            <div class="am-hero__meta">
+                <span class="am-hero__meta-item"><span class="am-hero__meta-dot"></span>{% tr "Oman-Based" "مستقر در عمان" "قاعدة في عُمان" %}</span>
+                <span class="am-hero__meta-item"><span class="am-hero__meta-dot"></span>{% tr "GCC-Focused" "با تمرکز بر خلیج فارس" "تركيز على دول الخليج" %}</span>
             </div>
         </div>
     </div>
-</div>
-{% endif %}
+</section>
 
-<!-- Event Countdown (background, texts and image are editable in the dashboard) -->
-{% include "frontend/partials/_countdown.html" %}
+<!-- ══════════════ 02 — WHO WE ARE ══════════════ -->
+<section class="am-section am-surface-deep am-section--ruled" id="who-we-are">
+    <div class="container am-section-inner">
+        <div class="am-split">
+            <div class="am-split__body">
+                <span class="am-eyebrow">{% txt "about.who_title" %}</span>
+                <h2 class="am-section-title">{% tr "A Strategic Growth Partner for the GCC." "شریک رشد استراتژیک برای خلیج فارس." "شريك نمو استراتيجي لدول الخليج." %}</h2>
+                <p class="am-lead">{% txt "about.hero_p1" %}</p>
+                <p class="am-lead">{% txt "about.hero_p2" %}</p>
+            </div>
+            <div class="am-split__body">
+                <span class="am-eyebrow">{% txt "about.who_title" %}</span>
+                <h2 class="am-section-title">{% tr "Connected Around One Business Model." "پیوسته حول یک مدل کسبوکار." "مترابطة حول نموذج أعمال واحد." %}</h2>
+                <p class="am-lead">{% txt "about.who_p1" %}</p>
+                <p class="am-lead">{% txt "about.who_p2" %}</p>
+                <p class="am-lead">{% txt "about.who_p3" %}</p>
+            </div>
+        </div>
+    </div>
+</section>
 
-{% if about %}
-<div class="section">
-    <div class="container-lg">
-        <div class="row">
-            {% if about.image %}<div class="col-xl-5 mb-5 mb-xl-0"><img src="{{ about.image.url }}" alt="About" class="img-fluid"></div>{% endif %}
-            <div class="col-xl-7 ps-md-5 align-self-center">
-                <div class="row mb-4"><div class="col-lg-12">
-                    <h2 class="heading">{% get_title about %}</h2>
-                    <p class="lead">{% get_content about %}</p>
-                </div></div>
-                <div class="row">
-                    {% get_who_we_are about as wwr %}{% if wwr %}
-                    <div class="col-lg-6"><h3 class="font-weight-bold">{% tr "Who we are" "ما کیستیم" "من نحن" %}</h3><p>{{ wwr }}</p></div>{% endif %}
-                    {% get_we_are_expert about as wae %}{% if wae %}
-                    <div class="col-lg-6"><h3 class="font-weight-bold">{% tr "We are expert" "ما متخصصیم" "خبراؤنا" %}</h3><p>{{ wae }}</p></div>{% endif %}
+<!-- ══════════════ 03 — OUR BUSINESS ROLE ══════════════ -->
+<section class="am-section am-surface-darker" id="our-role">
+    <div class="container am-section-inner">
+        <div class="am-section-head">
+            <span class="am-eyebrow">{% txt "about.role_eyebrow" %}</span>
+            <h2 class="am-section-title am-section-title--wide">{% txt "about.role_title" %}</h2>
+        </div>
+        <div class="am-pillars">
+            <article class="am-pillar"><p class="am-pillar__text">{% txt "about.role_p1" %}</p></article>
+            <article class="am-pillar"><p class="am-pillar__text">{% txt "about.role_p2" %}</p></article>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ 04 — VISION & MISSION ══════════════ -->
+<section class="am-section am-surface-deep am-section--ruled" id="vision-mission">
+    <div class="container am-section-inner">
+        <div class="am-section-head">
+            <span class="am-eyebrow">{% tr "Vision & Mission" "چشمانداز و مأموریت" "الرؤية والمهمة" %}</span>
+            <h2 class="am-section-title">{% tr "The Direction That Guides Us." "جهتی که ما را هدایت میکند." "الاتجاه الذي يقودنا." %}</h2>
+        </div>
+        <div class="am-vm">
+            <article class="am-vm__card">
+                <p class="am-vm__label">{% txt "about.vm_vision_label" %}</p>
+                <p class="am-vm__text">{% txt "about.vm_vision" %}</p>
+            </article>
+            <article class="am-vm__card">
+                <p class="am-vm__label">{% txt "about.vm_mission_label" %}</p>
+                <p class="am-vm__text">{% txt "about.vm_mission" %}</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ 05 — OUR ORGANIZATION & CORE FUNCTIONS ══════════════ -->
+<section class="am-section am-surface-darker" id="organization">
+    <div class="container am-section-inner">
+        <div class="am-section-head">
+            <span class="am-eyebrow">{% tr "Our Organization" "ساختار سازمانی ما" "هيكلنا التنظيمي" %}</span>
+            <h2 class="am-section-title am-section-title--wide">{% txt "about.org_title" %}</h2>
+            <p class="am-section-subtitle">{% txt "about.org_intro" %}</p>
+        </div>
+
+        <div class="am-org">
+            <div class="am-org__row">
+                <div class="am-org__head">
+                    <h3 class="am-org__title">{% txt "about.org_head_label" %}</h3>
+                </div>
+                <div class="am-org__body">
+                    <p class="am-card__text">{% txt "about.org_head_desc" %}</p>
                 </div>
             </div>
-        </div>
-        {% if counters %}
-        <div class="row section-counter pb-0 counter-section">
-            {% for counter in counters %}
-            <div class="col-lg-3"><div class="counter-wrap">
-                <span class="d-block number-wrap"><span class="number countup">{{ counter.value }}</span></span>
-                <span class="caption">{% get_label counter %}</span>
-            </div></div>
+            {% for division in org_divisions %}
+            <div class="am-org__row">
+                <div class="am-org__head am-org__head--plain">
+                    <h3 class="am-org__title">{{ division.name }}</h3>
+                </div>
+                <div class="am-org__body">
+                    <ul class="am-org__list">
+                        {% for item in division.items %}<li>{{ item }}</li>{% endfor %}
+                    </ul>
+                </div>
+            </div>
             {% endfor %}
         </div>
-        {% endif %}
     </div>
-</div>
-{% endif %}
+</section>
 
-{% if team_members %}
-<div class="section pt-0"><div class="container"><div class="container">
-    <div class="row mb-5"><div class="col-lg-7"><h2 class="heading text-black">{% tr "Meet our team" "تیم ما" "تعرّف على فريقنا" %}</h2></div></div>
-    <div class="row justify-content-center"><div class="col-lg-9"><div class="row justify-content-between">
-        {% for member in team_members %}
-        <div class="col-lg-6 mb-5 mb-lg-0"><div class="team">
-            {% if member.image %}<img src="{{ member.image.url }}" alt="{{ member.name }}" class="img-fluid mb-4">{% endif %}
-            <h3>{{ member.name }}</h3><p class="position">{% get_position member %}</p><p class="mb-4">{% get_bio member %}</p>
-        </div></div>
-        {% endfor %}
-    </div></div></div>
-</div></div></div>
-{% endif %}
+<!-- ══════════════ 06 — HOW WE DELIVER ══════════════ -->
+<section class="am-section am-surface-deep am-section--ruled" id="delivery">
+    <div class="container am-section-inner">
+        <div class="am-section-head">
+            <span class="am-eyebrow">{% tr "How We Deliver" "چگونه اجرا میکنیم" "كيف نُنفّذ" %}</span>
+            <h2 class="am-section-title am-section-title--wide">{% txt "about.delivery_title" %}</h2>
+        </div>
+        <div class="am-pillars">
+            <article class="am-pillar"><p class="am-pillar__text">{% txt "about.delivery_p1" %}</p></article>
+            <article class="am-pillar"><p class="am-pillar__text">{% txt "about.delivery_p2" %}</p></article>
+        </div>
+        {% txt "about.delivery_flow" as delivery_flow %}
+        <div class="am-flow am-mt-3">
+            {% for step in delivery_flow %}
+            <span class="am-flow__step">{{ step }}</span>{% if not forloop.last %}<span class="am-flow__arrow">&#8594;</span>{% endif %}
+            {% endfor %}
+        </div>
+        <p class="am-section-subheading am-mt-2">{% txt "about.delivery_note" %}</p>
+    </div>
+</section>
 
-{% if services %}
-<div class="section section-3 am-section am-services-section"><div class="container am-section-inner">
-    <div class="row"><div class="col-lg-6 mb-5">
-        <h2 class="heading am-section-title">{% tr "Our Services" "خدمات ما" "خدماتنا" %}</h2>
-    </div></div>
-    <div class="row features-wrap">
-        {% for service in services %}
-        <div class="col-md-6 col-lg-4 col-xl-3"><div class="feature"><div>
-            <div class="svg-wrap">
-                {% if service.custom_icon %}
-                <img src="{{ service.custom_icon.url }}" alt="{{ service.title_en }}" style="width:50px;height:50px;object-fit:contain;">
-                {% elif service.image %}
-                <img src="{{ service.image.url }}" alt="{{ service.title_en }}" style="width:50px;height:50px;object-fit:contain;">
-                {% else %}
-                <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-gear" fill="currentColor"><path fill-rule="evenodd" d="M8 5.754a2.246 2.246 0 1 0 0 4.492 2.246 2.246 0 0 0 0-4.492zM4.754 8a3.246 3.246 0 1 1 6.492 0 3.246 3.246 0 0 1-6.492 0z"/></svg>
+<!-- ══════════════ 07 — SELECTED INDUSTRY FOCUS ══════════════ -->
+<section class="am-section am-surface-darker" id="industries">
+    <div class="container am-section-inner">
+        <div class="am-section-head">
+            <span class="am-eyebrow">{% tr "Industry Focus" "تمرکز صنعتی" "التركيز القطاعي" %}</span>
+            <h2 class="am-section-title am-section-title--wide">{% txt "about.industries_title" %}</h2>
+        </div>
+        <div class="am-industries">
+            {% for industry in industries %}
+            <article class="am-industry">
+                {% if industry.image %}
+                {% tget industry "alt" as industry_alt %}{% tget industry "name" as industry_name %}
+                <img src="{{ industry.image.url }}" alt="{{ industry_alt|default:industry_name }}" loading="lazy" style="width:100%;height:150px;object-fit:cover;border-radius:8px;margin-bottom:1rem;">
                 {% endif %}
-            </div>
-            <h3>{% get_title service %}</h3><p>{% get_description service %}</p>
-        </div></div></div>
-        {% endfor %}
+                <h3 class="am-industry__name">{% tget industry "name" %}</h3>
+                {% tget industry "description" as industry_desc %}
+                {% if industry_desc %}<p class="am-industry__text">{{ industry_desc }}</p>{% endif %}
+            </article>
+            {% empty %}
+            {% for industry in industry_items %}
+            <article class="am-industry">
+                <h3 class="am-industry__name">{{ industry.name }}</h3>
+            </article>
+            {% endfor %}
+            {% endfor %}
+        </div>
+        <p class="am-lead am-mt-3" style="max-width:860px;">{% txt "about.industries_note" %}</p>
     </div>
-</div></div>
-{% endif %}
+</section>
 
-{% get_why_title about as why_t %}{% if why_t %}
-<div class="section am-section am-why-section"><div class="container am-section-inner"><div class="row align-items-center">
-    <div class="col-lg-6 align-self-center mb-5 mb-lg-0"><div class="am-why-copy">
-        <h2 class="heading mb-4 am-section-title">{{ why_t }}</h2>
-        <p class="am-why-custom">{% get_why_content about %}</p>
-        {% trans_field about "cta_text" as cta %}{% if cta %}
-        <p class="mt-5"><a href="{{ about.cta_url }}" class="btn btn-primary-gradient-white-bg">{{ cta }}</a></p>{% endif %}
-    </div></div>
-    <div class="col-lg-6">
-        {% if about.why_choose_us_image %}<img src="{{ about.why_choose_us_image.url }}" alt="Why AM Business" class="img-fluid am-why-image" style="border-radius:8px;">
-        {% else %}<img src="{% static 'frontend/images/why-am-business.jpg' %}" alt="Why AM Business" class="img-fluid am-why-image" style="border-radius:8px;">{% endif %}
+<!-- ══════════════ 08 — OMAN-BASED, GCC-FOCUSED ══════════════ -->
+<section class="am-section am-surface-deep am-section--ruled" id="gcc">
+    <div class="container am-section-inner">
+        <div class="am-split am-split--reverse">
+            <div class="am-split__media">
+                <div class="am-split__media--placeholder">{% txt "contact.direct_location" %}</div>
+            </div>
+            <div class="am-split__body">
+                <span class="am-eyebrow">{% tr "Regional Perspective" "نگاه منطقهای" "منظور إقليمي" %}</span>
+                <h2 class="am-section-title">{% txt "about.gcc_title" %}</h2>
+                <p class="am-lead">{% txt "about.gcc_p1" %}</p>
+                <p class="am-lead">{% txt "about.gcc_p2" %}</p>
+            </div>
+        </div>
     </div>
-</div></div></div>
-{% endif %}
+</section>
+
+<!-- ══════════════ 09 — LEADERSHIP & MANAGEMENT STRUCTURE ══════════════ -->
+<section class="am-section am-surface-darker" id="leadership">
+    <div class="container am-section-inner">
+        <div class="am-section-head">
+            <span class="am-eyebrow">{% tr "Leadership" "رهبری" "القيادة" %}</span>
+            <h2 class="am-section-title am-section-title--wide">{% txt "about.leadership_title" %}</h2>
+            <p class="am-section-subtitle">{% txt "about.leadership_note" %}</p>
+        </div>
+        <div class="am-pillars">
+            {% for role in leadership_roles %}
+            <article class="am-pillar">
+                <h3 class="am-pillar__title">{% tget role "title" %}</h3>
+                <p class="am-pillar__text">{% tget role "responsibilities" %}</p>
+            </article>
+            {% empty %}
+            {% for role in fallback_roles %}
+            <article class="am-pillar">
+                <h3 class="am-pillar__title">{{ role.name }}</h3>
+                <p class="am-pillar__text">{{ role.text }}</p>
+            </article>
+            {% endfor %}
+            {% endfor %}
+        </div>
+        <div class="am-scope am-mt-3">
+            <div>
+                <h3 class="am-scope__title">{% txt "about.leadership_functional_label" %}</h3>
+                <p class="am-scope__text">{% txt "about.leadership_functional" %}</p>
+            </div>
+            <div>
+                <ul class="am-tags">
+                    <li class="am-tag am-tag--gold">{% tr "Roles, not named individuals" "نقشها، نه افراد نامبرده" "أدوار لا أفراد بعينهم" %}</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ 10 — OUR STANDARD ══════════════ -->
+<section class="am-section am-surface-deep am-section--ruled" id="standards">
+    <div class="container am-section-inner">
+        <div class="am-section-head">
+            <span class="am-eyebrow">{% tr "Our Standard" "استاندارد ما" "معيارنا" %}</span>
+            <h2 class="am-section-title am-section-title--wide">{% txt "about.standards_title" %}</h2>
+        </div>
+        <div class="am-standards">
+            {% for item in standard_items %}
+            <div class="am-standard">
+                <span class="am-standard__num">{% if forloop.counter < 10 %}0{% endif %}{{ forloop.counter }}</span>
+                <span>{{ item }}</span>
+            </div>
+            {% endfor %}
+        </div>
+        <p class="am-lead am-mt-3" style="max-width:860px;">{% txt "about.standards_note" %}</p>
+    </div>
+</section>
+
+<!-- ══════════════ 11 — CLOSING STATEMENT ══════════════ -->
+<section class="am-section am-surface-darker" id="closing">
+    <div class="container am-section-inner">
+        <div class="am-section-head am-section-head--center">
+            <h2 class="am-section-title am-section-title--wide" style="margin-left:auto;margin-right:auto;">{% txt "about.closing_p1" %}</h2>
+            <p class="am-section-subtitle" style="margin-left:auto;margin-right:auto;">{% txt "about.closing_p2" %}</p>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ 12 — FINAL CTA ══════════════ -->
+{% txt "about.cta_title" as about_cta_title %}
+{% txt "about.cta_text" as about_cta_text %}
+{% txt "common.btn_discuss" as about_cta_button %}
+{% include "frontend/partials/_cta.html" with cta_title=about_cta_title cta_text=about_cta_text cta_button=about_cta_button %}
+
 {% endblock %}

@@ -1,0 +1,82 @@
+{% extends "admin_panel/base.html" %}
+{% load i18n_custom %}
+{% block content %}
+<style>
+    .hub-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+    .hub-tabs a { padding:7px 14px; border:1px solid var(--border-color); border-radius:999px; font-size:13px; }
+    .hub-tabs a.active { border-color:var(--accent); color:var(--accent); background:rgba(226,168,62,.1); }
+    .hub-form p { margin-bottom:12px; }
+    .hub-form label { display:block; font-size:12px; font-weight:600; margin-bottom:4px; }
+    .hub-form input[type="text"], .hub-form input[type="number"], .hub-form input[type="url"],
+    .hub-form input[type="email"], .hub-form input[type="file"], .hub-form select, .hub-form textarea {
+        width:100%; padding:9px 12px; border:1px solid var(--border-color); border-radius:8px;
+        background:var(--bg-input); color:inherit; font:inherit; font-size:13px;
+    }
+    .hub-form textarea { min-height:76px; }
+    .hub-form .helptext { display:block; font-size:11px; opacity:.7; margin-top:3px; }
+    .hub-form ul.errorlist { color:#e05a5a; font-size:12px; margin:3px 0 0; padding-left:18px; }
+</style>
+
+<div class="hub-tabs">
+    {% for k, label in hub_menu %}
+    <a href="{% url 'admin_content_hub' k %}" class="{% if k == key %}active{% endif %}">{{ label }}</a>
+    {% endfor %}
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h3>{{ hub_title }}</h3>
+        <button class="btn btn-primary" onclick="openModal('{% tr "Add" "افزودن" "إضافة" %} — {{ hub_title }}', document.getElementById('hubAddForm').innerHTML)"><i class="ph ph-plus"></i> {% tr "Add" "افزودن" "إضافة" %}</button>
+    </div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>{% tr "Record" "رکورد" "السجل" %}</th>
+                    <th>{% tr "Order" "ترتیب" "الترتيب" %}</th>
+                    <th>{% tr "Status" "وضعیت" "الحالة" %}</th>
+                    <th>{% tr "Actions" "عملیات" "الإجراءات" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td>{{ item.pk }}</td>
+                    <td><strong>{{ item }}</strong></td>
+                    <td>{{ item.order }}</td>
+                    <td>{% if item.is_active %}<span class="badge badge-success">{% tr "Active" "فعال" "مفعّل" %}</span>{% else %}<span class="badge badge-danger">{% tr "Inactive" "غیرفعال" "غير مفعّل" %}</span>{% endif %}</td>
+                    <td>
+                        <div class="btn-group">
+                            <button class="btn btn-outline btn-sm btn-icon" onclick="openModal('{% tr "Edit" "ویرایش" "تعديل" %} — {{ item }}', document.getElementById('hubEdit-{{ item.pk }}').innerHTML)" title="{% tr 'Edit' 'ویرایش' 'تعديل' %}"><i class="ph ph-pencil-simple"></i></button>
+                            <form id="hubDel-{{ item.pk }}" method="post" style="display:inline">{% csrf_token %}<input type="hidden" name="action" value="delete"><input type="hidden" name="pk" value="{{ item.pk }}"></form>
+                            <button class="btn btn-danger btn-sm btn-icon" onclick="confirmDelete('hubDel-{{ item.pk }}')" title="{% tr 'Delete' 'حذف' 'حذف' %}"><i class="ph ph-trash"></i></button>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" class="empty-state"><p>{% tr "No records yet" "هنوز رکوردی ثبت نشده" "لا توجد سجلات بعد" %}</p></td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div id="hubAddForm" style="display:none">
+    <form method="post" enctype="multipart/form-data" class="hub-form">
+        {% csrf_token %}<input type="hidden" name="action" value="add">
+        {{ add_form.as_p }}
+        <div class="form-actions"><button type="submit" class="btn btn-primary"><i class="ph ph-floppy-disk"></i> {% tr "Save" "ذخیره" "حفظ" %}</button></div>
+    </form>
+</div>
+
+{% for item, form in edit_forms %}
+<div id="hubEdit-{{ item.pk }}" style="display:none">
+    <form method="post" enctype="multipart/form-data" class="hub-form">
+        {% csrf_token %}<input type="hidden" name="action" value="edit"><input type="hidden" name="pk" value="{{ item.pk }}">
+        {{ form.as_p }}
+        <div class="form-actions"><button type="submit" class="btn btn-primary"><i class="ph ph-floppy-disk"></i> {% tr "Save" "ذخیره" "حفظ" %}</button></div>
+    </form>
+</div>
+{% endfor %}
+{% endblock %}

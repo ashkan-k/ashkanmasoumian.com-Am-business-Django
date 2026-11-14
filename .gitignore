@@ -100,3 +100,11 @@ dist/
 # =========================
 # Usually migrations SHOULD be committed.
 # Do NOT ignore them.
+
+# =========================
+# Local-only QA / tool artifacts
+# =========================
+# WorkBuddy cache and the extracted client handoff text (confidential source
+# material, used only to transcribe approved copy into core/content.py).
+.freebuff/
+pdf_handoff_text.txt

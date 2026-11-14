@@ -21,6 +21,12 @@ router.register(r"newsletter", api.NewsletterViewSet, basename="api-newsletter")
 router.register(r"event-countdown", api.EventCountdownViewSet, basename="api-event-countdown")
 router.register(r"pages", api.PageViewSet, basename="api-pages")
 router.register(r"home-sections", api.HomeSectionViewSet, basename="api-home-sections")
+router.register(r"solutions", api.SolutionViewSet, basename="api-solutions")
+router.register(r"work-items", api.WorkItemViewSet, basename="api-work-items")
+router.register(r"engagement-snapshots", api.EngagementSnapshotViewSet, basename="api-engagement-snapshots")
+router.register(r"industries", api.IndustryViewSet, basename="api-industries")
+router.register(r"leadership-roles", api.LeadershipRoleViewSet, basename="api-leadership-roles")
+router.register(r"inquiry-submissions", api.InquirySubmissionViewSet, basename="api-inquiry-submissions")
 
 urlpatterns = [
     # API
@@ -47,12 +53,25 @@ urlpatterns = [
     path("admin-panel/messages/<int:pk>/", views.message_detail_view, name="admin_message_detail"),
     path("admin-panel/newsletter/", views.newsletter_view, name="admin_newsletter"),
     path("admin-panel/pages/", views.pages_view, name="admin_pages"),
+    path("admin-panel/inquiries/", views.inquiries_view, name="admin_inquiries"),
+    path("admin-panel/inquiries/<int:pk>/", views.inquiry_detail_view, name="admin_inquiry_detail"),
+    path("admin-panel/content/<str:key>/", views.content_hub_view, name="admin_content_hub"),
 
     # Frontend Pages
     path("", views_frontend.frontend_home, name="frontend_home"),
     path("about/", views_frontend.frontend_about, name="frontend_about"),
     path("services/", views_frontend.frontend_services, name="frontend_services"),
+    path("solutions/", views_frontend.frontend_solutions, name="frontend_solutions"),
+    path("work/", views_frontend.frontend_work, name="frontend_work"),
     path("contact/", views_frontend.frontend_contact, name="frontend_contact"),
     path("page/<slug:slug>/", views_frontend.frontend_page, name="frontend_page"),
     path("newsletter/subscribe/", views_frontend.frontend_newsletter_subscribe, name="frontend_newsletter_subscribe"),
+
+    # Inquiry submissions — one endpoint per contact route
+    path("contact/submit/project-discussion/", views_frontend.frontend_submit_inquiry,
+         {"form_type": "project_discussion"}, name="frontend_submit_project_discussion"),
+    path("contact/submit/build-request/", views_frontend.frontend_submit_inquiry,
+         {"form_type": "build_request"}, name="frontend_submit_build_request"),
+    path("contact/submit/general-contact/", views_frontend.frontend_submit_inquiry,
+         {"form_type": "general_contact"}, name="frontend_submit_general_contact"),
 ]

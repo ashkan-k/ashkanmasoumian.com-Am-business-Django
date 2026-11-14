@@ -1,330 +1,374 @@
 {% extends "frontend/base.html" %}
 {% load static i18n_custom %}
 
+{% block body_class %}am-page-home{% endblock %}
+
 {% block content %}
-<!-- Hero -->
-<div class="hero v-h-full overlay" style="background-image: url('{% if hero and hero.background_image %}{{ hero.background_image.url }}{% else %}{% static 'frontend/images/hero-default.png' %}{% endif %}');{% if hero %}--am-hero-heading-size:{{ hero.heading_font_size|default:85 }}px;--am-hero-tagline-size:{{ hero.subheading_font_size|default:53 }}px;{% endif %}">
-    <div class="container">
-        <div class="row align-items-center v-h-full">
-            <div class="col-lg-10 col-xxl-6">
-                <h1 class="heading-2 text-white am-hero-title" data-aos="fade-up" style="color:#e2a83e !important;">
-                    {% if hero %}{% get_heading hero %}{% else %}AM BUSINESS{% endif %}
-                </h1>
-                <p class="subheading text-white am-hero-tagline" data-aos="fade-up" data-aos-delay="100">
-                    {% if hero %}{% get_subheading hero %}{% else %}{% tr "From Vision To Success" "از بینش تا موفقیت" "من الرؤية إلى النجاح" %}{% endif %}
+
+<!-- ══════════════ 01 — HERO ══════════════ -->
+<section class="am-hero" {% if hero and hero.background_image %}style="background-image:url('{{ hero.background_image.url }}')"{% endif %}>
+    {% if hero and hero.background_image %}
+    <div class="am-section-bg" style="background-image:url('{{ hero.background_image.url }}');"></div>
+    {% endif %}
+    <div class="container am-section-inner">
+        <div class="am-hero__inner">
+            <span class="am-hero__eyebrow">{% tr "Integrated Business Growth & Transformation" "رشد و تحول یکپارچه کسب‌وکار" "نمو الأعمال وتحويلها المتكامل" %}</span>
+            <h1 class="am-hero__title">
+                {% tr "AM BUSINESS" "ای ام بیزینس" "إي إم بيزنس" %}
+                <span class="am-hero__accent">{% tr "From Vision to Success." "از چشم‌انداز تا موفقیت." "من الرؤية إلى النجاح." %}</span>
+            </h1>
+            <p class="am-hero__tagline">
+                {% tr "Strategy • Creative • Marketing & Growth • Digital & AI" "استراتژی • خلاقیت • بازاریابی و رشد • دیجیتال و هوش مصنوعی" "الاستراتيجية • الإبداع • التسويق والنمو • الرقمنة والذكاء الاصطناعي" %}
+            </p>
+            <div class="am-hero__actions">
+                <a href="{% url 'frontend_contact' %}#project-discussion" class="am-btn am-btn--gold">{% tr "Discuss Your Project" "گفتگوی پروژه" "ناقش مشروعك" %}</a>
+                <a href="{% url 'frontend_solutions' %}" class="am-btn am-btn--outline">{% tr "Explore Solutions" "مشاهده راهکارها" "استكشف الحلول" %}</a>
+            </div>
+            <div class="am-hero__meta">
+                <span class="am-hero__meta-item"><span class="am-hero__meta-dot"></span>{% tr "Oman-Based" "مستقر در عمان" "قاعدة في عُمان" %}</span>
+                <span class="am-hero__meta-item"><span class="am-hero__meta-dot"></span>{% tr "GCC-Focused" "با تمرکز بر خلیج فارس" "تركيز على دول الخليج" %}</span>
+                <span class="am-hero__meta-item"><span class="am-hero__meta-dot"></span>{% tr "Four Integrated Divisions" "چهار بخش یکپارچه" "أربعة أقسام متكاملة" %}</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ 02 — ABOUT PREVIEW ══════════════ -->
+<section class="am-section am-surface-deep am-section--ruled" id="about">
+    <div class="container am-section-inner">
+        <div class="am-split">
+            <div class="am-split__body">
+                <span class="am-eyebrow">{% tr "About AM Business" "درباره ای ام بیزینس" "عن إي إم بيزنس" %}</span>
+                <h2 class="am-section-title am-section-title--wide">
+                    {% tr "A Strategic Growth Partner for the GCC" "شریک رشد استراتژیک برای خلیج فارس" "شريك نمو استراتيجي لدول الخليج" %}
+                </h2>
+                <p class="am-lead">
+                    {% tr "AM Business is an integrated business growth and transformation company based in the Sultanate of Oman, serving businesses, founders, organizations, and institutions across the GCC." "ای ام بیزینس یک شرکت یکپارچه رشد و تحول کسب‌وکار در سلطنت عمان است که به کسب‌وکارها، بنیان‌گذاران، سازمان‌ها و نهادها در سراسخ کشورهای خلیج فارس خدمات ارائه می‌دهد." "إي إم بيزنس شركة متكاملة لنمو الأعمال وتحويلها في سلطنة عُمان، تخدم الشركات والمؤسسين والمؤسسات في دول مجلس التعاون الخليجي." %}
                 </p>
-                {% if hero %}
-                {% get_cta_text hero as cta %}
-                {% if cta %}
-                <p data-aos="fade-up" data-aos-delay="200"><a href="{{ hero.cta_url }}" class="btn btn-primary-gradient am-hero-btn">{{ cta }}</a></p>
-                {% endif %}
-                {% else %}
-                <p data-aos="fade-up" data-aos-delay="200"><a href="/contact/" class="btn btn-primary-gradient am-hero-btn">{% tr "GET IN TOUCH" "تماس بگیرید" "تواصل معنا" %}</a></p>
-                {% endif %}
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Home Intro / About (below Hero) — edit in Sections & Backgrounds → Home Intro, and Home Intro page for image/CTA -->
-{% include "frontend/partials/_countdown.html" %}
-
-<!-- Home About (second block) -->
-{% if sections.about_home %}
-{% with s=sections.about_home %}
-<div class="section am-section am-about-section" style="background-color:{% sec_bg_color s '#fff' %};{% if s.background_image %}background-image:url('{{ s.background_image.url }}');background-size:cover;background-position:center;{% endif %}--am-heading-default:#222222;--am-text-default:#555555;{% sec_bg_style s %}">
-    {% if s.background_image %}<div class="am-section-bg" style="background-image:url('{{ s.background_image.url }}');"></div>{% endif %}
-    {% if s.show_pattern and not s.background_image %}<div class="am-section-pattern" style="background-image:url('{% static 'frontend/images/patterns/pattern-footer.svg' %}');background-size:300px;background-repeat:repeat;"></div>{% endif %}
-    {% if s.overlay and s.overlay_opacity %}<div class="am-section-overlay"></div>{% endif %}
-    <div class="container am-section-inner">
-        <div class="row align-items-center">
-            <div class="col-lg-6 mb-5 mb-lg-0">
-                <div class="text-wrap">
-                    {% sec_text s "subheading" "" as about_eyebrow %}
-                    {% if about_eyebrow %}<span class="subheading am-section-subheading">{{ about_eyebrow }}</span>{% endif %}
-                    <h2 class="heading mb-4 am-section-title">{% sec_text s "title" "About AM Business" "درباره ای ام بیزینس" "عن إي إم بيزنس" %}</h2>
-                    <p class="am-section-text" style="line-height:1.8;">
-                        {% sec_text s "subtitle" "" as about_sub %}{% if about_sub %}{{ about_sub }}{% elif lang == 'ar' %}
-                        إي إم بيزنس شركة متكاملة لنمو الأعمال والتحول مقرها مسقط، عُمان، وتخدم الشركات الطموحة والمؤسسين والمنظمات والمؤسسات في دول مجلس التعاون الخليجي.
-                        <br><br>
-                        نجمع بين البحث والاستراتيجية والإبداع والتسويق والقدرات الرقمية والذكاء الاصطناعي لمساعدة عملائنا على اتخاذ قرارات أفضل وبناء علامات أقوى وتعزيز موقعهم في السوق وتطوير قدرات أكثر ذكاءً وتحقيق نمو مستدام.
-                        {% elif lang == 'fa' %}
-                        ای ام بیزینس یک شرکت یکپارچه رشد و تحول کسب و کار مستقر در مسقط، عمان است که به کسب و کارهای بلندپرواز، بنیان‌گذاران، سازمان‌ها و نهادهای سراسر GCC خدمت رسانی می‌کند.
-                        <br><br>
-                        ما تحقیق، استراتژی، خلاقیت، بازاریابی، توانمندی‌های دیجیتال و هوش مصنوعی را گرد هم می‌آوریم تا به مشتریان کمک کنیم تصمیم‌های بهتر بگیرند، برندهای قوی‌تری بسازند و رشد پایدار داشته باشند.
-                        {% else %}
-                        AM Business is an integrated business growth and transformation company based in Muscat, Oman, serving ambitious businesses, founders, organizations, and institutions across the GCC.
-                        <br><br>
-                        We bring together research, strategy, creativity, marketing, digital capabilities, and AI to help clients make better decisions, build stronger brands, strengthen their market position, develop smarter capabilities, and pursue sustainable growth.
-                        {% endif %}
-                    </p>
-                    <p class="mt-5">
-                        {% get_cta_text home_about as about_cta %}
-                        <a href="{% if home_about and home_about.cta_url and home_about.cta_url != '#' %}{{ home_about.cta_url }}{% else %}/about/{% endif %}" class="btn btn-primary-gradient am-about-btn">
-                            {% if about_cta %}{{ about_cta }}{% else %}{% tr "Read More" "بیشتر بخوانید" "اقرأ المزيد" %}{% endif %}
-                        </a>
-                    </p>
+                <p class="am-lead">
+                    {% tr "We bring together research, strategy, creativity, marketing, digital capabilities, and AI to help businesses make better decisions, strengthen their market position, and pursue sustainable growth." "ما پژوهش، استراتژی، خلاقیت، بازاریابی، قابلیت‌های دیجیتال و هوش مصنوعی را کنار هم قرار می‌دهیم تا کسب‌وکارها تصمیمات بهتری بگیرند، جایگاه بازار خود را تقویت کنند و رشد پایدار را دنبال کنند." "نجمع بين البحث والاستراتيجية والإبداع والتسويق والقدرات الرقمية والذكاء الاصطناعي لمساعدة الشركات على اتخاذ قرارات أفضل وتقوية موقعها في السوق والسعي نحو نمو مستدام." %}
+                </p>
+                <div class="am-mt-2">
+                    <a href="{% url 'frontend_about' %}" class="am-textlink">{% tr "Learn More" "بیشتر بدانید" "اعرف المزيد" %}</a>
                 </div>
             </div>
-            <div class="col-lg-6">
+            <div class="am-split__media">
                 {% if home_about and home_about.image %}
-                <img src="{{ home_about.image.url }}" alt="About AM Business" class="img-fluid" style="border-radius:8px;">
+                <img src="{{ home_about.image.url }}" alt="{% tr 'AM Business at work' 'ای ام بیزینس در حال کار' 'إي إم بيزنس أثناء العمل' %}" loading="lazy">
                 {% else %}
-                <img src="{% static 'frontend/images/why-am-business.jpg' %}" alt="About AM Business" class="img-fluid" style="border-radius:8px;">
+                <div class="am-split__media--placeholder">{% tr "Muscat, Sultanate of Oman" "مسقط، سلطنت عمان" "مسقط، سلطنة عُمان" %}</div>
                 {% endif %}
             </div>
         </div>
     </div>
-</div>
-{% endwith %}
-{% endif %}
+</section>
 
-<!-- Services (standalone — Why is no longer nested here so colours/backgrounds cannot bleed into Pricing) -->
-{% if services %}
-{% with s=sections.services %}
-<div class="section section-3 am-section am-services-section"
-     style="background-color:{% sec_bg_color s '#efefef' %};{% if s.background_image %}background-image:url('{{ s.background_image.url }}');background-size:cover;background-position:center;{% endif %}--am-heading-default:#222222;--am-text-default:#e2a83e;{% sec_bg_style s %}">
-    {% if s.background_image %}<div class="am-section-bg" style="background-image:url('{{ s.background_image.url }}');"></div>{% endif %}
-    {% if s.show_pattern and not s.background_image %}<div class="am-section-pattern" style="background-image:url('{% static 'frontend/images/patterns/pattern-footer.svg' %}');background-size:300px;background-repeat:repeat;"></div>{% endif %}
-    {% if s.overlay and s.overlay_opacity %}<div class="am-section-overlay"></div>{% endif %}
+<!-- ══════════════ 03 — FOUR INTEGRATED DIVISIONS ══════════════ -->
+<section class="am-section am-surface-darker" id="divisions">
     <div class="container am-section-inner">
-        <div class="row">
-            <div class="col-lg-6 mb-5">
-                {% sec_text s "subheading" "" as services_eyebrow %}
-                {% if services_eyebrow %}<span class="subheading am-section-subheading">{{ services_eyebrow }}</span>{% endif %}
-                <h2 class="heading am-section-title">{% sec_text s "title" "Our Services" "خدمات ما" "خدماتنا" %}</h2>
-                {% sec_text s "subtitle" "" as services_sub %}{% if services_sub %}<p class="am-section-subtitle" style="--am-text-default:#555555;color:var(--am-text, var(--am-text-default, #555));">{{ services_sub }}</p>{% endif %}
-            </div>
+        <div class="am-section-head am-section-head--center">
+            <span class="am-eyebrow">{% tr "One Partner" "یک شریک" "شريك واحد" %}</span>
+            <h2 class="am-section-title am-section-title--wide" style="margin-left:auto;margin-right:auto;">
+                {% tr "One Partner. Four Integrated Divisions." "یک شریک. چهار بخش یکپارچه." "شريك واحد. أربعة أقسام متكاملة." %}
+            </h2>
+            <p class="am-section-subtitle" style="margin-left:auto;margin-right:auto;">
+                {% tr "Strategy, creativity, growth, and technology — connected around one business objective." "استراتژی، خلاقیت، رشد و فناوری — متصل حول یک هدف کسب‌وکاری واحد." "الاستراتيجية والإبداع والنمو والتقنية — متصلة حول هدف أعمال واحد." %}
+            </p>
         </div>
-        <div class="row features-wrap">
-            {% for service in services %}
-            <div class="col-md-6 col-lg-4 col-xl-{{ service_columns|default:3 }}">
-                {% if service.url %}<a class="feature-link" href="{{ service.url }}"{% if service.url|slice:":4" == "http" %} target="_blank" rel="noopener"{% endif %}>{% endif %}
-                <div class="feature"><div>
-                    <div class="svg-wrap">
-                        {% if service.custom_icon %}
-                        <img src="{{ service.custom_icon.url }}" alt="{{ service.title_en }}" class="am-icon-raster" style="width:44px;height:44px;object-fit:contain;">
-                        {% elif service.image %}
-                        <img src="{{ service.image.url }}" alt="{{ service.title_en }}" class="am-icon-raster" style="width:44px;height:44px;object-fit:contain;">
-                        {% elif service.has_custom_svg %}
-                        {{ service.custom_svg|safe }}
-                        {% else %}
-                        <span class="{{ service.icon_class }}" aria-hidden="true"></span>
-                        {% endif %}
-                    </div>
-                    <h3>{% get_title service %}</h3>
-                    <p>{% get_description service %}</p>
-                </div></div>
-                {% if service.url %}</a>{% endif %}
-            </div>
-            {% endfor %}
+
+        <div class="am-divisions">
+            <!-- 01 AM Strategy & Advisory -->
+            <article class="am-division">
+                <span class="am-division__num">01</span>
+                <h3 class="am-division__name">{% tr "AM Strategy & Advisory" "استراتژی و مشاوره ای ام" "إي إم للاستراتيجية والاستشارات" %}</h3>
+                <ul class="am-division__list">
+                    <li>{% tr "Research" "پژوهش" "البحث" %}</li>
+                    <li>{% tr "Strategy" "استراتژی" "الاستراتيجية" %}</li>
+                    <li>{% tr "Market Entry" "ورود به بازار" "دخول السوق" %}</li>
+                    <li>{% tr "Advisory" "مشاوره" "الاستشارات" %}</li>
+                </ul>
+                <a href="{% url 'frontend_services' %}#strategy" class="am-textlink">{% tr "Explore" "مشاهده" "استكشف" %}</a>
+            </article>
+
+            <!-- 02 AM Creative Studio -->
+            <article class="am-division">
+                <span class="am-division__num">02</span>
+                <h3 class="am-division__name">{% tr "AM Creative Studio" "استودیو خلاقیت ای ام" "إي إم للاستوديو الإبداعي" %}</h3>
+                <ul class="am-division__list">
+                    <li>{% tr "Brand" "برند" "العلامة التجارية" %}</li>
+                    <li>{% tr "Design" "طراحی" "التصميم" %}</li>
+                    <li>{% tr "Content" "محتوا" "المحتوى" %}</li>
+                    <li>{% tr "Production" "تولید" "الإنتاج" %}</li>
+                </ul>
+                <a href="{% url 'frontend_services' %}#creative" class="am-textlink">{% tr "Explore" "مشاهده" "استكشف" %}</a>
+            </article>
+
+            <!-- 03 AM Marketing & Growth -->
+            <article class="am-division">
+                <span class="am-division__num">03</span>
+                <h3 class="am-division__name">{% tr "AM Marketing & Growth" "بازاریابی و رشد ای ام" "إي إم للتسويق والنمو" %}</h3>
+                <ul class="am-division__list">
+                    <li>{% tr "Marketing" "بازاریابی" "التسويق" %}</li>
+                    <li>{% tr "Acquisition" "جذب مشتری" "اكتساب العملاء" %}</li>
+                    <li>{% tr "Communications" "ارتباطات" "الاتصالات" %}</li>
+                    <li>{% tr "Growth" "رشد" "النمو" %}</li>
+                </ul>
+                <a href="{% url 'frontend_services' %}#marketing" class="am-textlink">{% tr "Explore" "مشاهده" "استكشف" %}</a>
+            </article>
+
+            <!-- 04 AM Digital & AI Solutions -->
+            <article class="am-division">
+                <span class="am-division__num">04</span>
+                <h3 class="am-division__name">{% tr "AM Digital & AI Solutions" "راهکارهای دیجیتال و هوش مصنوعی ای ام" "إي إم للحلول الرقمية والذكاء الاصطناعي" %}</h3>
+                <ul class="am-division__list">
+                    <li>{% tr "Digital" "دیجیتال" "الرقمنة" %}</li>
+                    <li>{% tr "CRM" "مدیریت ارتباط با مشتری" "إدارة علاقات العملاء" %}</li>
+                    <li>{% tr "Automation" "اتوماسیون" "الأتمتة" %}</li>
+                    <li>{% tr "AI" "هوش مصنوعی" "الذكاء الاصطناعي" %}</li>
+                </ul>
+                <a href="{% url 'frontend_services' %}#digital" class="am-textlink">{% tr "Explore" "مشاهده" "استكشف" %}</a>
+            </article>
         </div>
     </div>
-</div>
-{% endwith %}
-{% endif %}
+</section>
 
-<!-- Why AM Business (own section — heading/background controlled only from Sections & Backgrounds → Why) -->
-{% if sections.why or about %}
-{% with s=sections.why %}
-<div class="section am-section am-why-section"
-     style="background-color:{% sec_bg_color s '#fff' %};{% if s.background_image %}background-image:url('{{ s.background_image.url }}');background-size:cover;background-position:center;{% endif %}--am-heading-default:#222222;--am-text-default:#555555;{% sec_bg_style s %}">
-    {% if s.background_image %}<div class="am-section-bg" style="background-image:url('{{ s.background_image.url }}');"></div>{% endif %}
-    {% if s.show_pattern and not s.background_image %}<div class="am-section-pattern" style="background-image:url('{% static 'frontend/images/patterns/pattern-footer.svg' %}');background-size:300px;background-repeat:repeat;"></div>{% endif %}
-    {% if s.overlay and s.overlay_opacity %}<div class="am-section-overlay"></div>{% endif %}
+<!-- ══════════════ 04 — BUSINESS SOLUTIONS + BUILD YOUR OWN SCOPE ══════════════ -->
+<section class="am-section am-surface-deep am-section--ruled" id="solutions">
     <div class="container am-section-inner">
-        <div class="row align-items-center">
-            <div class="col-lg-6 align-self-center mb-5 mb-lg-0">
-                <div class="am-why-copy">
-                    {% sec_text s "subheading" "" as why_eyebrow %}
-                    {% if why_eyebrow %}<span class="subheading am-section-subheading">{{ why_eyebrow }}</span>{% endif %}
-                    <h2 class="heading mb-4 am-section-title">
-                        {% sec_text s "title" "" as why_custom_title %}{% if why_custom_title %}{{ why_custom_title }}{% else %}{% tr "Why AM Business?" "چرا ای ام بیزینس؟" "لماذا إي إم بيزنس؟" %}{% endif %}
-                    </h2>
-                    <div class="am-section-text am-why-points">
-                        {% sec_text s "subtitle" "" as why_custom_text %}
-                        {% if why_custom_text %}
-                        {% with points=why_custom_text|why_points %}
-                        {% if points|length > 1 %}
-                        <div class="row g-4">
-                            {% for point in points %}
-                            <div class="col-md-6"><p class="am-why-item">{{ point }}</p></div>
-                            {% endfor %}
-                        </div>
-                        {% else %}
-                        <div class="am-why-custom">{{ why_custom_text|linebreaks }}</div>
-                        {% endif %}
-                        {% endwith %}
-                        {% else %}
-                        <div class="row g-4">
-                            <div class="col-md-6"><p class="am-why-item"><strong>{% tr "Research Before Recommendation" "تحقیق قبل از توصیه" "البحث قبل التوصية" %}:</strong> {% tr "We understand the business, market, and challenge before recommending a solution." "ما کسب و کار، بازار و چالش را قبل از ارائه راهکار درک می‌کنیم." "نفهم النشاط والسوق والتحدي قبل أن نقترح حلًا." %}</p></div>
-                            <div class="col-md-6"><p class="am-why-item"><strong>{% tr "Strategy Before Execution" "استراتژی قبل از اجرا" "الاستراتيجية قبل التنفيذ" %}:</strong> {% tr "Execution follows a clear direction and business logic." "اجرا از مسیر منطقی و منطق کسب و کار پیروی می‌کند." "التنفيذ يتبع اتجاهًا واضحًا ومنطقًا تجاريًا." %}</p></div>
-                            <div class="col-md-6"><p class="am-why-item"><strong>{% tr "Integrated Capabilities" "قابلیت‌های یکپارچه" "قدرات متكاملة" %}:</strong> {% tr "Strategy, creative, marketing, digital, and AI capabilities work together as one coordinated solution." "استراتژی، خلاقیت، بازاریابی، دیجیتال و هوش مصنوعی به صورت یکپارچه کار می‌کنند." "الاستراتيجية والإبداع والتسويق والرقمي والذكاء الاصطناعي تعمل كحل واحد منسّق." %}</p></div>
-                            <div class="col-md-6"><p class="am-why-item"><strong>{% tr "Business-First Creativity" "خلاقیت اول کسب و کار" "إبداع يخدم الأعمال أولًا" %}:</strong> {% tr "Creative work is designed to serve a business purpose." "طراحی خلاقانه برای خدمت به هدف کسب و کار است." "العمل الإبداعي مصمم لخدمة هدف تجاري." %}</p></div>
-                            <div class="col-md-6"><p class="am-why-item"><strong>{% tr "Practical Digital & AI" "دیجیتال و هوش مصنوعی کاربردی" "الرقمي والذكاء الاصطناعي العملي" %}:</strong> {% tr "Technology and AI are applied where they can improve efficiency, decision-making, customer experience, or scalability." "فناوری و هوش مصنوعی در جایی استفاده می‌شوند که بهره‌وری را بهبود دهند." "تُستخدم التقنية والذكاء الاصطناعي حيث تحسّن الكفاءة أو اتخاذ القرار أو تجربة العميل أو قابلية التوسع." %}</p></div>
-                            <div class="col-md-6"><p class="am-why-item"><strong>{% tr "Outcome-Oriented Partnership" "مشارکت نتیجه‌محور" "شراكة موجّهة بالنتائج" %}:</strong> {% tr "We focus on business value and meaningful outcomes with a long-term perspective." "ما بر ارزش کسب و کار و نتایج معنادار تمرکز داریم." "نركّز على قيمة الأعمال والنتائج الملموسة بمنظور طويل الأمد." %}</p></div>
-                        </div>
-                        {% endif %}
-                    </div>
-                </div>
+        <div class="am-section-head">
+            <span class="am-eyebrow">{% tr "Business Solutions" "راهکارهای کسب‌وکار" "حلول الأعمال" %}</span>
+            <h2 class="am-section-title am-section-title--wide">
+                {% tr "Business Solutions" "راهکارهای کسب‌وکار" "حلول الأعمال" %}
+            </h2>
+            <p class="am-section-subtitle">
+                {% tr "Integrated solutions designed around specific business challenges, growth objectives, and transformation needs." "راهکارهای یکپارچه طراحی‌شده حول چالش‌های مشخص کسب‌وکار، اهداف رشد و نیازهای تحول." "حلول متكاملة مصممة حول تحديات الأعمال المحددة وأهداف النمو واحتياجات التحول." %}
+            </p>
+        </div>
+
+        <div class="am-steps am-steps--2">
+            {% for solution in solutions %}
+            <article class="am-solution-card">
+                <span class="am-solution-card__num">{% if forloop.counter < 10 %}0{% endif %}{{ forloop.counter }}</span>
+                <h3 class="am-solution-card__name">{% tget solution "name" %}</h3>
+                {% tget solution "tagline" as sol_tagline %}
+                {% if sol_tagline %}<p class="am-solution-card__tagline">{{ sol_tagline }}</p>{% endif %}
+                {% tget solution "intro" as sol_situation %}
+                <p class="am-solution-card__text">{{ sol_situation }}</p>
+                <a href="{% url 'frontend_solutions' %}#solution-{{ solution.key }}" class="am-textlink">{% tr "Explore" "مشاهده" "استكشف" %}</a>
+            </article>
+            {% empty %}
+            <article class="am-solution-card">
+                <span class="am-solution-card__num">01</span>
+                <h3 class="am-solution-card__name">AM Launch</h3>
+                <p class="am-solution-card__tagline">{% tr "Launch & Market Entry" "راه‌اندازی و ورود به بازار" "الإطلاق ودخول السوق" %}</p>
+                <p class="am-solution-card__text">{% tr "For businesses preparing to launch something new — or enter a new market with greater clarity and stronger direction." "برای کسب‌وکارهایی که آماده راه‌اندازی چیزی جدید هستند — یا با وضوح و جهت‌گیری قوی‌تر وارد بازاری تازه می‌شوند." "للشركات التي تستعد لإطلاق شيء جديد — أو دخول سوق جديد بوضوح واتجاه أقوى." %}</p>
+                <a href="{% url 'frontend_solutions' %}#solution-launch" class="am-textlink">{% tr "Explore" "مشاهده" "استكشف" %}</a>
+            </article>
+            <article class="am-solution-card">
+                <span class="am-solution-card__num">02</span>
+                <h3 class="am-solution-card__name">AM Boost</h3>
+                <p class="am-solution-card__tagline">{% tr "Growth & Performance" "رشد و عملکرد" "النمو والأداء" %}</p>
+                <p class="am-solution-card__text">{% tr "For active businesses that are operating — but not performing at their full potential." "برای کسب‌وکارهای فعالی که فعالیت می‌کنند — اما به ظرفیت کامل خود نرسیده‌اند." "للشركات النشطة التي تعمل — لكنها لا تحقق إمكاناتها الكاملة." %}</p>
+                <a href="{% url 'frontend_solutions' %}#solution-boost" class="am-textlink">{% tr "Explore" "مشاهده" "استكشف" %}</a>
+            </article>
+            <article class="am-solution-card">
+                <span class="am-solution-card__num">03</span>
+                <h3 class="am-solution-card__name">AM Next</h3>
+                <p class="am-solution-card__tagline">{% tr "Modernization & Transformation" "نوسازی و تحول" "التحديث والتحول" %}</p>
+                <p class="am-solution-card__text">{% tr "For established businesses that have grown beyond some of their current systems, processes, brand capabilities, or digital infrastructure." "برای کسب‌وکارهای بالغی که از برخی سیستم‌ها، فرآیندها، قابلیت‌های برند یا زیرساخت دیجیتال فعلی خود فراتر رفته‌اند." "للشركات الراسخة التي تجاوزت بعض أنظمتها وعملياتها وقدرات علامتها وبنيتها الرقمية الحالية." %}</p>
+                <a href="{% url 'frontend_solutions' %}#solution-next" class="am-textlink">{% tr "Explore" "مشاهده" "استكشف" %}</a>
+            </article>
+            <article class="am-solution-card">
+                <span class="am-solution-card__num">04</span>
+                <h3 class="am-solution-card__name">AM Icon</h3>
+                <p class="am-solution-card__tagline">{% tr "Personal Brand & Positioning" "برند شخصی و جایگاه‌سازی" "العلامة الشخصية والتموضع" %}</p>
+                <p class="am-solution-card__text">{% tr "For founders, CEOs, doctors, experts, consultants, and professionals whose reputation and expertise can become a stronger business asset." "برای بنیان‌گذاران، مدیران عامل، پزشکان، متخصصان، مشاوران و حرفه‌ای‌هایی که شهرت و تخصصشان می‌تواند به یک دارایی تجاری قوی‌تر تبدیل شود." "للمؤسسين والرؤساء التنفيذيين والأطباء والخبراء والمستشارين والمهنيين الذين يمكن لسمعتهم وخبرتهم أن تكون أصلاً تجارياً أقوى." %}</p>
+                <a href="{% url 'frontend_solutions' %}#solution-icon" class="am-textlink">{% tr "Explore" "مشاهده" "استكشف" %}</a>
+            </article>
+            {% endfor %}
+        </div>
+
+        <!-- Build Your Own Scope -->
+        <div class="am-scope am-mt-3" id="scope">
+            <div>
+                <span class="am-eyebrow">{% tr "Need a Specific Service?" "به یک خدمت مشخص نیاز دارید؟" "تحتاج خدمة محددة؟" %}</span>
+                <h3 class="am-scope__title">{% tr "Build Your Own Scope" "دامنه کار خود را بسازید" "بناء نطاق عملك" %}</h3>
+                <p class="am-scope__text">
+                    {% tr "Already know what you need? Select the services, quantities, or scope you require and send us your request." "از قبل می‌دانید چه می‌خواهید؟ خدمات، تعداد یا دامنه کاری مورد نیازتان را انتخاب کنید و درخواستتان را برای ما بفرستید." "هل تعرف ما تحتاج بالفعل؟ اختر الخدمات أو الكميات أو النطاق المطلوب وأرسل طلبك لنا." %}
+                </p>
             </div>
-            <div class="col-lg-6">
-                {% if home_why and home_why.image %}
-                <img src="{{ home_why.image.url }}?v={{ home_why.updated_at|date:'U' }}" alt="Why AM Business" class="img-fluid am-why-image" style="border-radius:8px;">
-                {% elif about and about.why_choose_us_image %}
-                <img src="{{ about.why_choose_us_image.url }}?v={{ about.updated_at|date:'U' }}" alt="Why AM Business" class="img-fluid am-why-image" style="border-radius:8px;">
+            <div>
+                <a href="{% url 'frontend_contact' %}#build-request" class="am-btn am-btn--gold am-btn--block">{% tr "Build Your Request" "درخواست خود را بسازید" "أنشئ طلبك" %}</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ 05 — WHY AM BUSINESS ══════════════ -->
+<section class="am-section am-surface-darker" id="why">
+    <div class="container am-section-inner">
+        <div class="am-section-head am-section-head--center">
+            <span class="am-eyebrow">{% tr "Why AM Business" "چرا ای ام بیزینس" "لماذا إي إم بيزنس" %}</span>
+            <h2 class="am-section-title" style="margin-left:auto;margin-right:auto;">
+                {% tr "Why AM Business" "چرا ای ام بیزینس" "لماذا إي إم بيزنس" %}
+            </h2>
+        </div>
+
+        <div class="am-pillars">
+            <article class="am-pillar">
+                <h3 class="am-pillar__title">{% tr "Research Before Recommendation" "پژوهش پیش از توصیه" "البحث قبل على التوصية" %}</h3>
+                <p class="am-pillar__text">{% tr "Understand before recommending." "پیش از توصیه، درک کنید." "افهم قبل أن توصي." %}</p>
+            </article>
+            <article class="am-pillar">
+                <h3 class="am-pillar__title">{% tr "Strategy Before Execution" "استراتژی پیش از اجرا" "الاستراتيجية قبل على التنفيذ" %}</h3>
+                <p class="am-pillar__text">{% tr "Clear direction before action." "جهت روشن پیش از اقدام." "اتجاه واضح قبل من الفعل." %}</p>
+            </article>
+            <article class="am-pillar">
+                <h3 class="am-pillar__title">{% tr "Integrated Capabilities" "قابلیت‌های یکپارچه" "قدرات متكاملة" %}</h3>
+                <p class="am-pillar__text">{% tr "Bring relevant disciplines together where integration creates greater value." "تخصص‌های مرتبط را کنار هم بگذارید، جایی که یکپارچگی ارزش بیشتری می‌سازد." "اجمع التخصصات ذات الصلة حيث تخلق التكامل قيمة أكبر." %}</p>
+            </article>
+            <article class="am-pillar">
+                <h3 class="am-pillar__title">{% tr "Flexible Engagement Model" "مدل همکاری انعطاف‌پذیر" "نموذج تعاون مرن" %}</h3>
+                <p class="am-pillar__text">{% tr "Focused services or integrated solutions depending on the requirement." "خدمات متمرکز یا راهکارهای یکپارچه، بسته به نیاز." "خدمات مركزة أو حلول متكاملة حسب الحاجة." %}</p>
+            </article>
+            <article class="am-pillar">
+                <h3 class="am-pillar__title">{% tr "Business-First Creativity" "خلاقیت با اولویت کسب‌وکار" "إبداع يبدأ من الأعمال" %}</h3>
+                <p class="am-pillar__text">{% tr "Creative work must support business and brand objectives." "کار خلاقانه باید از اهداف کسب‌وکار و برند پشتیبانی کند." "يجب أن يدعم العمل الإبداعي أهداف الأعمال والعلامة." %}</p>
+            </article>
+            <article class="am-pillar">
+                <h3 class="am-pillar__title">{% tr "Digital & AI With Practical Value" "دیجیتال و هوش مصنوعی با ارزش عملی" "رقمنة وذكاء اصطناعي بقيمة عملية" %}</h3>
+                <p class="am-pillar__text">{% tr "Technology should create meaningful business value." "فناوری باید ارزش تجاری معنادار ایجاد کند." "يجب أن تخلق التقنية قيمة أعمال حقيقية." %}</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ 06 — HOW WE WORK ══════════════ -->
+<section class="am-section am-surface-deep am-section--ruled" id="how-we-work">
+    <div class="container am-section-inner">
+        <div class="am-section-head am-section-head--center">
+            <span class="am-eyebrow">{% tr "How We Work" "روش کار ما" "كيف نعمل" %}</span>
+            <h2 class="am-section-title" style="margin-left:auto;margin-right:auto;">
+                {% tr "From Understanding to Growth." "از درک تا رشد." "من الفهم إلى النمو." %}
+            </h2>
+        </div>
+
+        <div class="am-steps">
+            <article class="am-step">
+                <h3 class="am-step__title">{% tr "Understand & Diagnose" "درک و تشخیص" "افهم وحلل" %}</h3>
+                <p class="am-step__text">{% tr "Research • Insight • Context" "پژوهش • بینش • زمینه" "البحث • الرؤية • السياق" %}</p>
+            </article>
+            <article class="am-step">
+                <h3 class="am-step__title">{% tr "Strategize & Define" "استراتژی و تعریف" "استراتيجي وحدد" %}</h3>
+                <p class="am-step__text">{% tr "Direction • Priorities • Roadmap" "جهت • اولویت‌ها • نقشه راه" "الاتجاه • الأولويات • خارطة الطريق" %}</p>
+            </article>
+            <article class="am-step">
+                <h3 class="am-step__title">{% tr "Create, Build & Activate" "خلق، ساخت و فعال‌سازی" "أنشئ وابنِ وفعّل" %}</h3>
+                <p class="am-step__text">{% tr "Creative • Marketing • Digital • AI" "خلاقیت • بازاریابی • دیجیتال • هوش مصنوعی" "الإبداع • التسويق • الرقمنة • الذكاء الاصطناعي" %}</p>
+            </article>
+            <article class="am-step">
+                <h3 class="am-step__title">{% tr "Measure, Improve & Grow" "اندازه‌گیری، بهبود و رشد" "قِس وحسّن و انمُ" %}</h3>
+                <p class="am-step__text">{% tr "Performance • Optimization • Opportunity" "عملکرد • بهینه‌سازی • فرصت" "الأداء • التحسين • الفرصة" %}</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ 07 — WHO WE WORK WITH ══════════════ -->
+<section class="am-section am-surface-darker" id="who-we-work-with">
+    <div class="container am-section-inner">
+        <div class="am-section-head">
+            <span class="am-eyebrow">{% tr "Who We Work With" "با چه کسانی کار می‌کنیم" "مع من نعمل" %}</span>
+            <h2 class="am-section-title am-section-title--wide">
+                {% tr "Who We Work With" "با چه کسانی کار می‌کنیم" "مع من نعمل" %}
+            </h2>
+        </div>
+
+        <div class="am-pillars">
+            <article class="am-pillar">
+                <h3 class="am-pillar__title">{% tr "Government & Public Sector" "دولت و بخش عمومی" "القطاع الحكومي والعام" %}</h3>
+            </article>
+            <article class="am-pillar">
+                <h3 class="am-pillar__title">{% tr "SMEs & Growth Companies" "کسب‌وکارهای کوچک و متوسط و شرکت‌های در حال رشد" "المنشآت الصغيرة والمتوسطة وشركات النمو" %}</h3>
+            </article>
+            <article class="am-pillar">
+                <h3 class="am-pillar__title">{% tr "Holdings, Family Businesses & Investment Groups" "هلدینگ‌ها، کسب‌وکارهای خانوادگی و گروه‌های سرمایه‌گذاری" "الشركات القابضة والأعمال العائلية ومجموعات الاستثمار" %}</h3>
+            </article>
+            <article class="am-pillar">
+                <h3 class="am-pillar__title">{% tr "Large & Mid-Sized Enterprises" "سازمان‌های بزرگ و متوسط" "المؤسسات الكبيرة والمتوسطة" %}</h3>
+            </article>
+            <article class="am-pillar">
+                <h3 class="am-pillar__title">{% tr "Founders & Entrepreneurs" "بنیان‌گذاران و کارآفرینان" "المؤسسون ورجال الأعمال" %}</h3>
+            </article>
+            <article class="am-pillar">
+                <h3 class="am-pillar__title">{% tr "International Companies Entering the GCC" "شرکت‌های بین‌المللی ورود به خلیج فارس" "الشركات الدولية الداخلة إلى الخليج" %}</h3>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ 08 — OMAN-BASED, GCC-FOCUSED ══════════════ -->
+<section class="am-section am-surface-deep am-section--ruled" id="gcc">
+    <div class="container am-section-inner">
+        <div class="am-split am-split--reverse">
+            <div class="am-split__media">
+                <div class="am-split__media--placeholder">{% tr "Muscat, Sultanate of Oman" "مسقط، سلطنت عمان" "مسقط، سلطنة عُمان" %}</div>
+            </div>
+            <div class="am-split__body">
+                <span class="am-eyebrow">{% tr "Regional Perspective" "نگاه منطقه‌ای" "منظور إقليمي" %}</span>
+                <h2 class="am-section-title am-section-title--wide">
+                    {% tr "Oman-Based. GCC-Focused." "مستقر در عمان. متمرکز بر خلیج فارس." "قاعدة في عُمان. تركيز على الخليج." %}
+                </h2>
+                <p class="am-lead">
+                    {% tr "Based in the Sultanate of Oman, AM Business operates with a strategic focus on opportunities, relationships, and growth across the GCC." "ای ام بیزینس در سلطنت عمان مستقر است و با تمرکز استراتژیک بر فرصت‌ها، روابط و رشد در سراسخ خلیج فارس فعالیت می‌کند." "يقع مقر إي إم بيزنس في سلطنة عُمان ويعمل بتركيز استراتيجي على الفرص والعلاقات والنمو في دول الخليج." %}
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ 09 — WORK PREVIEW ══════════════ -->
+{% if work_items %}
+<section class="am-section am-surface-darker" id="work-preview">
+    <div class="container am-section-inner">
+        <div class="am-section-head">
+            <span class="am-eyebrow">{% tr "Selected Creative Work" "آثار خلاقانه منتخب" "أعمال إبداعية مختارة" %}</span>
+            <h2 class="am-section-title am-section-title--wide">
+                {% tr "Selected Creative Work" "آثار خلاقانه منتخب" "أعمال إبداعية مختارة" %}
+            </h2>
+            <p class="am-section-subtitle">
+                {% tr "A curated selection of creative and production work from AM Creative Studio." "گزیده‌ای از آثار خلاقانه و تولیدی استودیو خلاقیت ای ام." "مجموعة مختارة من أعمال الإبداع والإنتاج من استوديو إي إم الإبداعي." %}
+            </p>
+        </div>
+
+        <div class="am-work-grid">
+            {% for item in work_items %}
+            <article class="am-work-tile">
+                {% if item.image %}
+                {% tget item "alt" as work_alt %}{% tget item "title" as work_title %}
+                <div class="am-work-tile__media">
+                    <img src="{{ item.image.url }}" alt="{{ work_alt|default:work_title|default:'Selected AM Creative Studio work' }}" loading="lazy">
+                </div>
                 {% else %}
-                <img src="{% static 'frontend/images/why-am-business.jpg' %}" alt="Why AM Business" class="img-fluid am-why-image" style="border-radius:8px;">
+                <div class="am-work-tile__placeholder">{% tr "Approved project image pending" "تصویر پروژه تأییدشده در انتظار" "صورة المشروع المعتمدة بانتظار" %}</div>
                 {% endif %}
-            </div>
-        </div>
-    </div>
-</div>
-{% endwith %}
-{% endif %}
-
-<!-- Pricing (every active plan in the dashboard is rendered) -->
-{% if pricing_plans %}
-{% with s=sections.pricing %}
-<div class="section section-pricing am-section am-pricing-section"
-     style="background-color:{% sec_bg_color s '#530e69' %};{% if s.background_image %}background-image:url('{{ s.background_image.url }}');background-size:cover;background-position:center;{% endif %}--am-heading-default:#e2a83e;--am-text-default:rgba(255,255,255,0.8);{% sec_bg_style s %}">
-    {% if s.background_image %}
-    <div class="am-section-bg" style="background-image:url('{{ s.background_image.url }}');"></div>
-    {% elif s.show_pattern %}
-    <div class="am-section-pattern" style="background-image:url('{% static 'frontend/images/patterns/pattern-footer.svg' %}');background-size:300px;background-repeat:repeat;"></div>
-    {% endif %}
-    {% if s.overlay and s.overlay_opacity %}<div class="am-section-overlay"></div>{% endif %}
-    <div class="container am-section-inner">
-        <div class="row mb-5">
-            <div class="col-12 text-center">
-                {% sec_text s "subheading" "" as pricing_eyebrow %}
-                {% if pricing_eyebrow %}<h3 class="subheading am-section-subheading">{{ pricing_eyebrow }}</h3>{% endif %}
-                <h2 class="heading am-section-title">{% sec_text s "title" "Packages" "بسته‌ها" "الحزم" %}</h2>
-                {% sec_text s "subtitle" "" as pricing_sub %}{% if pricing_sub %}<p class="am-section-subtitle">{{ pricing_sub }}</p>{% endif %}
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-lg-{% if pricing_plans|length > 3 %}11{% else %}9{% endif %} mx-auto">
-                <div class="row align-items-baseline">
-                    {% for plan in pricing_plans %}
-                    <div class="col-md-6 col-lg-{{ plan_columns }}">
-                        <div class="pricing mb-4 am-section-card{% if plan.is_popular %} is-popular{% endif %}" style="border:1px solid rgba(255,255,255,0.15);">
-                            <h3 class="mb-4">{% get_name plan %}</h3>
-                            <p class="mb-4">{% get_description plan %}</p>
-                            <div class="line"></div>
-                            {% get_price_text plan as plan_price %}
-                            {% if plan_price %}
-                            <div class="price-text mb-4" style="font-size:22px;font-weight:600;line-height:1.45;white-space:pre-line;">{{ plan_price }}</div>
-                            {% endif %}
-                            <p><a href="{{ plan.button_url }}" class="btn btn-primary-outline white px-5">{% get_button_text plan %}</a></p>
-                        </div>
-                    </div>
-                    {% endfor %}
+                <div class="am-work-tile__bar">
+                    <span class="am-work-tile__label">{% tget item "category_label" %}</span>
+                    {% tget item "title" as work_title %}
+                    {% if work_title %}<span class="am-work-tile__label" style="color:var(--am-gold);font-weight:600;text-transform:none;letter-spacing:0;">{{ work_title }}</span>{% endif %}
                 </div>
-            </div>
-        </div>
-    </div>
-</div>
-{% endwith %}
-{% endif %}
-
-<!-- Features -->
-{% if features %}
-{% with s=sections.features %}
-<div class="section-5 bg-image overlay v-h-full am-section am-features-section" style="background-image: url('{% if s.background_image %}{{ s.background_image.url }}{% else %}{% static 'frontend/images/bg_hero_2.jpg' %}{% endif %}');--am-heading-default:#ffffff;--am-text-default:rgba(255,255,255,0.85);{% sec_bg_style s %}">
-    {% if s.overlay %}<div class="am-section-overlay"></div>{% endif %}
-    <div class="container am-section-inner">
-        <div class="row align-items-md-center v-h-full">
-            <div class="col-lg-12">
-                <h3 class="subheading am-section-subheading">{% sec_text s "subheading" "Features" "ویژگی‌ها" "الميزات" %}</h3>
-                <h2 class="heading am-section-title">{% sec_text s "title" "More Features" "ویژگی‌های بیشتر" "ميزات إضافية" %}</h2>
-                <p class="mb-5 am-section-subtitle">{% sec_text s "subtitle" "Our additional features" "امکانات بیشتر ما" "ميزاتنا الإضافية" %}</p>
-                <div class="row">
-                    {% for feature in features %}
-                    <div class="col-md-6 col-lg-{{ feature_columns }}">
-                        <div class="feature dark am-section-card"><div>
-                            {% if feature.has_icon %}
-                            <div class="svg-wrap">
-                                {% if feature.custom_icon %}
-                                <img src="{{ feature.custom_icon.url }}" alt="{{ feature.title_en }}" class="am-icon-raster" style="width:44px;height:44px;object-fit:contain;">
-                                {% elif feature.has_custom_svg %}
-                                {{ feature.custom_svg|safe }}
-                                {% else %}
-                                <span class="{{ feature.icon_class }}" aria-hidden="true"></span>
-                                {% endif %}
-                            </div>
-                            {% endif %}
-                            <h3>{% get_title feature %}</h3>
-                            <p>{% get_description feature %}</p>
-                        </div></div>
-                    </div>
-                    {% endfor %}
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-{% endwith %}
-{% endif %}
-
-<!-- Testimonials & Team -->
-{% if testimonials or team_members %}
-<div class="section section-6 half-overlay">
-    {% if testimonials %}
-    {% with s=sections.testimonials %}
-    <div class="container">
-        <div class="box-white am-section am-testimonials-section" style="background-color:{% sec_bg_color s '#fff' %};--am-heading-default:#222222;--am-text-default:#666666;{% sec_bg_style s %}">
-            {% if s.background_image %}<div class="am-section-bg" style="background-image:url('{{ s.background_image.url }}');"></div>{% endif %}
-            {% if s.overlay %}<div class="am-section-overlay"></div>{% endif %}
-            <div class="row am-section-inner"><div class="col-lg-7 mx-auto text-center">
-                <h3 class="subheading am-section-subheading">{% sec_text s "subheading" "Testimonials" "نظرات" "الشهادات" %}</h3>
-                <h2 class="heading mb-5 am-section-title">{% sec_text s "title" "People Says..." "مشتریان چه می‌گویند..." "ماذا يقول عملاؤنا..." %}</h2>
-                {% sec_text s "subtitle" "" as testimonials_sub %}{% if testimonials_sub %}<p class="am-section-subtitle mb-4">{{ testimonials_sub }}</p>{% endif %}
-                <div class="testimonial-wrap"><div id="testimonial">
-                    {% for t in testimonials %}
-                    <div><div class="item-testimonial">
-                        <blockquote class="mb-4">{% get_quote t %}</blockquote>
-                        <div class="bio-pic">
-                            {% if t.author_image %}<img src="{{ t.author_image.url }}" alt="{{ t.author_name }}" class="img-fluid mb-2">{% endif %}
-                            <div><strong class="d-block">{{ t.author_name }}</strong><span class="d-block">{% get_role t %}</span></div>
-                        </div>
-                    </div></div>
-                    {% endfor %}
-                </div></div>
-            </div></div>
-        </div>
-    </div>
-    {% endwith %}
-    {% endif %}
-
-    {% if team_members %}
-    {% with s=sections.team %}
-    {% sec_bg_color s '' as team_bg %}
-    <div class="container am-section am-team-section"
-         style="padding-top:5rem;{% if team_bg %}background-color:{{ team_bg }};{% endif %}{% if s.background_image %}background-image:url('{{ s.background_image.url }}');background-size:cover;background-position:center;{% endif %}--am-heading-default:#ffffff;--am-text-default:rgba(255,255,255,0.85);{% sec_bg_style s %}">
-        {% if s.background_image %}<div class="am-section-bg" style="background-image:url('{{ s.background_image.url }}');"></div>{% endif %}
-        {% if s.overlay and s.overlay_opacity %}<div class="am-section-overlay"></div>{% endif %}
-        <div class="row mb-5 am-section-inner"><div class="col-lg-8">
-            {% sec_text s "subheading" "" as team_eyebrow %}
-            {% if team_eyebrow %}<h3 class="subheading am-section-subheading">{{ team_eyebrow }}</h3>{% endif %}
-            <h2 class="heading am-section-title">{% sec_text s "title" "Meet our team" "تیم ما را بشناسید" "تعرّف على فريقنا" %}</h2>
-            {% sec_text s "subtitle" "" as team_sub %}{% if team_sub %}<p class="am-section-subtitle">{{ team_sub }}</p>{% endif %}
-        </div></div>
-        <div class="row justify-content-center am-section-inner"><div class="col-lg-10"><div class="row justify-content-center am-team-grid">
-            {% for member in team_members %}
-            <div class="col-md-6 col-lg-{{ team_columns }} mb-5">
-                <div class="team am-team-card">
-                    {% if member.image %}<div class="am-team-photo"><img src="{{ member.image.url }}" alt="{{ member.name }}" class="img-fluid"></div>{% endif %}
-                    <h3>{{ member.name }}</h3>
-                    <p class="position">{% get_position member %}</p>
-                    <p class="mb-0">{% get_bio member %}</p>
-                </div>
-            </div>
+            </article>
             {% endfor %}
-        </div></div></div>
+        </div>
+
+        <div class="am-mt-3">
+            <a href="{% url 'frontend_work' %}" class="am-textlink">{% tr "View Work" "مشاهده نمونه‌کارها" "عرض الأعمال" %}</a>
+        </div>
     </div>
-    {% endwith %}
-    {% endif %}
-</div>
+</section>
 {% endif %}
+
+<!-- ══════════════ 10 — FINAL CTA ══════════════ -->
+{% include "frontend/partials/_cta.html" %}
+
 {% endblock %}

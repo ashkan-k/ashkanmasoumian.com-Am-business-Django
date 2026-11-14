@@ -1,0 +1,146 @@
+/*!
+ * AM BUSINESS — RTL overrides (Farsi / Arabic)
+ * Mirrors the LTR layout rules in theme.css so the right-to-left pages
+ * keep the same premium spacing, alignment and hierarchy.
+ */
+
+[dir="rtl"] body {
+    text-align: right;
+}
+
+[dir="rtl"] .am-eyebrow,
+[dir="rtl"] .am-hero__eyebrow {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .am-hero__meta {
+    justify-content: flex-end;
+}
+
+/* ── Navigation ────────────────────────────────────────────────────── */
+
+[dir="rtl"] .site-menu {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .site-menu > li > a::after {
+    left: auto;
+    right: 0;
+}
+
+[dir="rtl"] .site-menu .dropdown {
+    left: auto;
+    right: 0;
+}
+
+[dir="rtl"] .site-mobile-menu {
+    right: auto;
+    left: 0;
+    border-left: 0;
+    border-right: 1px solid var(--am-line);
+    transform: translateX(-100%);
+}
+
+[dir="rtl"] .site-mobile-menu.is-active {
+    transform: translateX(0);
+}
+
+/* ── Cards & lists ─────────────────────────────────────────────────── */
+
+[dir="rtl"] .am-checks li,
+[dir="rtl"] .am-division__list li {
+    padding-left: 0;
+    padding-right: 1rem;
+}
+
+[dir="rtl"] .am-checks li { padding-right: 2.1rem; }
+
+[dir="rtl"] .am-checks li::before {
+    left: auto;
+    right: 0;
+}
+
+[dir="rtl"] .am-division__list li::before {
+    left: auto;
+    right: 0;
+}
+
+[dir="rtl"] .am-quotes li {
+    padding: 0.85rem 1.6rem 0.85rem 0;
+}
+
+[dir="rtl"] .am-quotes li::before {
+    left: auto;
+    right: 0;
+}
+
+[dir="rtl"] .am-textlink::after {
+    content: "←";
+}
+
+/* ── Split rows ────────────────────────────────────────────────────── */
+
+[dir="rtl"] .am-split--reverse .am-split__media { order: 2; }
+
+/* ── Forms ─────────────────────────────────────────────────────────── */
+
+[dir="rtl"] .am-field select {
+    background-position: 20px calc(50% + 2px), 26px calc(50% + 2px);
+    padding-inline-end: 16px;
+    padding-inline-start: 40px;
+}
+
+[dir="rtl"] .am-check {
+    flex-direction: row-reverse;
+    text-align: right;
+}
+
+[dir="rtl"] .am-consent {
+    flex-direction: row-reverse;
+    text-align: right;
+}
+
+[dir="rtl"] .am-field--row-3 {
+    grid-template-columns: 1fr 130px;
+}
+
+[dir="rtl"] .am-footer-links,
+[dir="rtl"] .am-footer-contact {
+    text-align: right;
+}
+
+[dir="rtl"] .am-footer-brand {
+    align-items: flex-start;
+}
+
+@media (max-width: 991.98px) {
+    [dir="rtl"] .am-footer-brand { align-items: center; }
+}
+
+[dir="rtl"] .am-footer-bottom {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .am-guide__row {
+    direction: rtl;
+}
+
+/* ── Toast ─────────────────────────────────────────────────────────── */
+
+[dir="rtl"] .fe-toast {
+    animation-name: feSlideInRtl;
+}
+
+[dir="rtl"] .fe-toast-container {
+    font-family: "Vazirmatn", "Cairo", sans-serif;
+}
+
+[dir="rtl"] .fe-toast-message {
+    text-align: right;
+}
+
+/* ── Mobile bar ────────────────────────────────────────────────────── */
+
+[dir="rtl"] .am-mobile-bar {
+    flex-direction: row-reverse;
+}

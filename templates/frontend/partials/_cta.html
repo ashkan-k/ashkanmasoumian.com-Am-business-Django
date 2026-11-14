@@ -1,0 +1,31 @@
+{% load i18n_custom %}
+{% comment %}
+Final call-to-action band.
+
+Defaults come from the approved handoff copy (core.content.home_cta).
+Any value passed with `with` overrides the default, so each page can use its
+own CTA wording while keeping a safe fallback:
+
+  {% include "frontend/partials/_cta.html" with cta_title="..." cta_text="..." %}
+{% endcomment %}
+{% if not eyebrow %}{% txt "home_cta.eyebrow" as eyebrow %}{% endif %}
+{% if not cta_title %}{% txt "home_cta.title" as cta_title %}{% endif %}
+{% if not cta_text %}{% txt "home_cta.text" as cta_text %}{% endif %}
+{% if not cta_button %}{% txt "home_cta.button" as cta_button %}{% endif %}
+<section class="am-cta">
+    <div class="container am-section-inner">
+        <div class="am-cta__inner">
+            {% if eyebrow %}<span class="am-eyebrow" style="justify-content:center;">{{ eyebrow }}</span>{% endif %}
+            <h2 class="am-cta__title">{{ cta_title }}</h2>
+            {% if cta_text %}<p class="am-cta__text">{{ cta_text }}</p>{% endif %}
+            <div class="am-cta__actions">
+                {% if cta_button %}
+                <a href="{% if cta_url %}{{ cta_url }}{% else %}{% url 'frontend_contact' %}#project-discussion{% endif %}" class="am-btn am-btn--gold">{{ cta_button }}</a>
+                {% endif %}
+                {% if secondary_button %}
+                <a href="{{ secondary_url|default:'#' }}" class="am-btn am-btn--outline">{{ secondary_button }}</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,8 @@
+{% load i18n_custom %}
+{% comment %}One standard form field (text / email / select / textarea).{% endcomment %}
+<div class="am-field{% if field.errors %} has-error{% endif %}">
+    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+    {{ field }}
+    {% if field.help_text %}<p class="am-scope__text" style="font-size:12px;margin:.4rem 0 0;">{{ field.help_text }}</p>{% endif %}
+    {% if field.errors %}<ul class="am-errorlist">{% for error in field.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+</div>

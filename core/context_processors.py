@@ -25,7 +25,7 @@ def site_settings(request):
     language = normalize_lang(request.COOKIES.get("django_language", DEFAULT_LANGUAGE))
     rtl = language in RTL_LANGUAGES
 
-    return {
+    result = {
         "site_settings": settings,
         "theme": theme,
         "lang": language,
@@ -36,3 +36,18 @@ def site_settings(request):
         "current_theme": theme,
         "current_language": language,
     }
+
+    # Sidebar badges for the custom admin panel only — two cheap COUNT
+    # queries that the public site should never have to pay for.
+    if request.path.startswith("/admin-panel"):
+        from .models import ContactMessage, InquirySubmission
+        try:
+            result["unread_messages"] = ContactMessage.objects.filter(is_read=False).count()
+            result["new_inquiries"] = InquirySubmission.objects.filter(
+                status__in=("unassigned", "new")
+            ).count()
+        except Exception:
+            # Tables may not exist yet during the very first migrate run.
+            result["unread_messages"] = 0
+            result["new_inquiries"] = 0
+    return result

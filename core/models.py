@@ -77,6 +77,27 @@ SECTION_KEYS = (
     "services",
     "about_home",
     "newsletter",
+    # ── Sections added for the six-page redesign ──
+    "divisions",
+    "solutions",
+    "scope",
+    "how_we_work",
+    "who_we_work_with",
+    "gcc",
+    "work",
+    "snapshots",
+    "engagements",
+    "contact_paths",
+    "next_steps",
+    "industries",
+    "leadership",
+    "standards",
+    "vision_mission",
+    "organization",
+    "delivery",
+    "service_vs_solution",
+    "discovery",
+    "solution_guide",
 )
 
 
@@ -299,6 +320,8 @@ class HeroSection(TimestampedModel):
         ("home", "Home"),
         ("about", "About"),
         ("services", "Services"),
+        ("solutions", "Solutions"),
+        ("work", "Work"),
         ("contact", "Contact"),
     ]
     #: Catch-all hero for CMS pages that have no hero of their own.
@@ -874,6 +897,27 @@ class SectionStyle(TimestampedModel):
         ("services", "Services"),
         ("about_home", "Home About (second block)"),
         ("newsletter", "Newsletter"),
+        # ── Sections added for the six-page redesign ──
+        ("divisions", "Four Integrated Divisions"),
+        ("solutions", "Business Solutions"),
+        ("scope", "Build Your Own Scope"),
+        ("how_we_work", "How We Work"),
+        ("who_we_work_with", "Who We Work With"),
+        ("gcc", "Oman-Based · GCC-Focused"),
+        ("work", "Selected Creative Work"),
+        ("snapshots", "Engagement Snapshots"),
+        ("engagements", "Engagement Models"),
+        ("contact_paths", "Contact — Three Paths"),
+        ("next_steps", "Contact — What Happens Next"),
+        ("industries", "Selected Industry Focus"),
+        ("leadership", "Leadership & Management"),
+        ("standards", "Our Standard"),
+        ("vision_mission", "Vision & Mission"),
+        ("organization", "Organization & Core Functions"),
+        ("delivery", "How We Deliver"),
+        ("service_vs_solution", "Service vs Solution"),
+        ("discovery", "How We Recommend"),
+        ("solution_guide", "Quick Solution Guide"),
     ]
 
     section = models.CharField(max_length=50, choices=SECTION_CHOICES, unique=True, verbose_name="Section")
@@ -991,3 +1035,432 @@ def get_sections(create_missing=False, active_only=False):
             if key not in existing:
                 existing[key] = SectionStyle.objects.create(section=key)
     return existing
+
+
+# ════════════════════════════════════════════════════════════════════════
+#  AM BUSINESS — Solutions / Work / Industries / Leadership / Inquiries
+#  Models backing the six-page website described in the client handoff.
+# ════════════════════════════════════════════════════════════════════════
+
+#: The four business divisions shown across the site.
+DIVISION_CHOICES = [
+    ("strategy", "AM Strategy & Advisory"),
+    ("creative", "AM Creative Studio"),
+    ("marketing", "AM Marketing & Growth"),
+    ("digital", "AM Digital & AI Solutions"),
+]
+
+#: The four integrated business solutions (AM Launch / Boost / Next / Icon).
+SOLUTION_KEYS = [
+    ("launch", "AM Launch"),
+    ("boost", "AM Boost"),
+    ("next", "AM Next"),
+    ("icon", "AM Icon"),
+]
+
+
+class Solution(TimestampedModel):
+    """One of the four integrated Business Solutions.
+
+    Each solution carries the structured copy from the handoff: who it is
+    for, why it exists, what happens without a clear approach, the
+    approach steps and the potential capabilities.
+    """
+
+    key = models.CharField(max_length=20, choices=SOLUTION_KEYS, unique=True, verbose_name="Solution")
+    order = models.PositiveIntegerField(default=0, verbose_name="Order")
+
+    # ── Headline ──
+    name_en = models.CharField(max_length=100, default="AM Launch", verbose_name="Name (EN)")
+    name_fa = models.CharField(max_length=100, blank=True, default="", verbose_name="Name (FA)")
+    name_ar = models.CharField(max_length=100, blank=True, default="", verbose_name="Name (AR)")
+    tagline_en = models.CharField(max_length=200, default="", verbose_name="Tagline (EN)")
+    tagline_fa = models.CharField(max_length=200, blank=True, default="", verbose_name="Tagline (FA)")
+    tagline_ar = models.CharField(max_length=200, blank=True, default="", verbose_name="Tagline (AR)")
+    intro_en = models.TextField(blank=True, default="", verbose_name="Intro (EN)")
+    intro_fa = models.TextField(blank=True, default="", verbose_name="Intro (FA)")
+    intro_ar = models.TextField(blank=True, default="", verbose_name="Intro (AR)")
+
+    # ── The "you may need this if" bullet list (one per line) ──
+    signs_en = models.TextField(blank=True, default="", verbose_name="You May Need This If (EN)")
+    signs_fa = models.TextField(blank=True, default="", verbose_name="You May Need This If (FA)")
+    signs_ar = models.TextField(blank=True, default="", verbose_name="You May Need This If (AR)")
+
+    # ── Why / Without a clear approach / Approach ──
+    why_en = models.TextField(blank=True, default="", verbose_name="Why This Solution? (EN)")
+    why_fa = models.TextField(blank=True, default="", verbose_name="Why This Solution? (FA)")
+    why_ar = models.TextField(blank=True, default="", verbose_name="Why This Solution? (AR)")
+    without_en = models.TextField(blank=True, default="",
+                                   verbose_name="What Can Happen Without A Clear Approach? (EN)")
+    without_fa = models.TextField(blank=True, default="",
+                                   verbose_name="What Can Happen Without A Clear Approach? (FA)")
+    without_ar = models.TextField(blank=True, default="",
+                                   verbose_name="What Can Happen Without A Clear Approach? (AR)")
+    approach_en = models.CharField(max_length=300, blank=True, default="",
+                                   verbose_name="How AM Business Approaches It (EN)")
+    approach_fa = models.CharField(max_length=300, blank=True, default="",
+                                   verbose_name="How AM Business Approaches It (FA)")
+    approach_ar = models.CharField(max_length=300, blank=True, default="",
+                                   verbose_name="How AM Business Approaches It (AR)")
+    capabilities_en = models.TextField(blank=True, default="", verbose_name="Potential Capabilities (EN)")
+    capabilities_fa = models.TextField(blank=True, default="", verbose_name="Potential Capabilities (FA)")
+    capabilities_ar = models.TextField(blank=True, default="", verbose_name="Potential Capabilities (AR)")
+
+    # ── The short "which situation sounds like yours?" blurb ──
+    situation_en = models.TextField(blank=True, default="", verbose_name="Situation Blurb (EN)")
+    situation_fa = models.TextField(blank=True, default="", verbose_name="Situation Blurb (FA)")
+    situation_ar = models.TextField(blank=True, default="", verbose_name="Situation Blurb (AR)")
+    situation_tags_en = models.CharField(max_length=300, blank=True, default="",
+                                         verbose_name="Situation Tags (EN)")
+    situation_tags_fa = models.CharField(max_length=300, blank=True, default="",
+                                         verbose_name="Situation Tags (FA)")
+    situation_tags_ar = models.CharField(max_length=300, blank=True, default="",
+                                         verbose_name="Situation Tags (AR)")
+
+    is_active = models.BooleanField(default=True, verbose_name="Is Active")
+
+    class Meta:
+        verbose_name = "Business Solution"
+        verbose_name_plural = "Business Solutions"
+        ordering = ["order", "id"]
+
+    def __str__(self):
+        return self.name_en
+
+    # ── Language-aware accessors ──
+    def get_name(self, lang='en'):
+        return pick_lang(self, "name", lang)
+
+    def get_tagline(self, lang='en'):
+        return pick_lang(self, "tagline", lang)
+
+    def get_intro(self, lang='en'):
+        return pick_lang(self, "intro", lang)
+
+    def get_why(self, lang='en'):
+        return pick_lang(self, "why", lang)
+
+    def get_without(self, lang='en'):
+        return pick_lang(self, "without", lang)
+
+    def get_approach(self, lang='en'):
+        return pick_lang(self, "approach", lang)
+
+    def get_capabilities(self, lang='en'):
+        return pick_lang(self, "capabilities", lang)
+
+    def get_situation(self, lang='en'):
+        return pick_lang(self, "situation", lang)
+
+    def get_situation_tags(self, lang='en'):
+        return pick_lang(self, "situation_tags", lang)
+
+    def get_signs_list(self, lang='en'):
+        """The bullet list, one entry per line."""
+        raw = pick_lang(self, "signs", lang)
+        return [line.strip() for line in raw.splitlines() if line.strip()]
+
+    def get_capabilities_list(self, lang='en'):
+        """Capabilities separated by ``;`` (the handoff uses that separator)."""
+        raw = pick_lang(self, "capabilities", lang)
+        parts = [p.strip() for p in raw.replace("\n", ";").split(";") if p.strip()]
+        return parts
+
+    def get_approach_steps(self, lang='en'):
+        """The arrow-separated approach: ``A → B → C``."""
+        raw = pick_lang(self, "approach", lang)
+        parts = [p.strip() for p in raw.replace("\n", "→").split("→") if p.strip()]
+        return parts
+
+    def get_situation_tags_list(self, lang='en'):
+        raw = pick_lang(self, "situation_tags", lang)
+        return [p.strip() for p in raw.replace("\n", ";").split(";") if p.strip()]
+
+
+class WorkItem(TimestampedModel):
+    """A piece of selected creative work shown on the Work page.
+
+    The handoff is explicit that nothing may be invented here, so every
+    field is optional and a record without an image simply renders as a
+    neutral "awaiting approved image" tile.
+    """
+
+    CATEGORY_CHOICES = [
+        ("videography", "Videography"),
+        ("photography", "Photography"),
+        ("brand", "Brand & Visual Design"),
+        ("content", "Content Production"),
+        ("corporate", "Corporate & Commercial Creative"),
+    ]
+
+    title_en = models.CharField(max_length=200, blank=True, default="", verbose_name="Title (EN)")
+    title_fa = models.CharField(max_length=200, blank=True, default="", verbose_name="Title (FA)")
+    title_ar = models.CharField(max_length=200, blank=True, default="", verbose_name="Title (AR)")
+    category = models.CharField(max_length=40, choices=CATEGORY_CHOICES, default="brand",
+                                verbose_name="Category")
+    category_label_en = models.CharField(max_length=100, blank=True, default="",
+                                         verbose_name="Category Label (EN)")
+    category_label_fa = models.CharField(max_length=100, blank=True, default="",
+                                         verbose_name="Category Label (FA)")
+    category_label_ar = models.CharField(max_length=100, blank=True, default="",
+                                         verbose_name="Category Label (AR)")
+    description_en = models.TextField(blank=True, default="", verbose_name="Description (EN)")
+    description_fa = models.TextField(blank=True, default="", verbose_name="Description (FA)")
+    description_ar = models.TextField(blank=True, default="", verbose_name="Description (AR)")
+    image = models.ImageField(upload_to="work/", blank=True, null=True, verbose_name="Image")
+    alt_en = models.CharField(max_length=250, blank=True, default="", verbose_name="Alt Text (EN)")
+    alt_fa = models.CharField(max_length=250, blank=True, default="", verbose_name="Alt Text (FA)")
+    alt_ar = models.CharField(max_length=250, blank=True, default="", verbose_name="Alt Text (AR)")
+    external_link = models.CharField(max_length=500, blank=True, default="", verbose_name="External Link")
+    is_active = models.BooleanField(default=True, verbose_name="Is Active")
+    order = models.PositiveIntegerField(default=0, verbose_name="Order")
+
+    class Meta:
+        verbose_name = "Work Item"
+        verbose_name_plural = "Work Items"
+        ordering = ["order", "id"]
+
+    def __str__(self):
+        return self.get_title() or self.get_category_display()
+
+    def get_title(self, lang='en'):
+        return pick_lang(self, "title", lang)
+
+    def get_description(self, lang='en'):
+        return pick_lang(self, "description", lang)
+
+    def get_alt(self, lang='en'):
+        return pick_lang(self, "alt", lang)
+
+    def get_category_label(self, lang='en'):
+        """The visible chip label — custom label first, then the default."""
+        custom = pick_lang(self, "category_label", lang)
+        return custom or self.get_category_display()
+
+
+class EngagementSnapshot(TimestampedModel):
+    """An approved, real engagement summary shown on the Work page.
+
+    Per the handoff this area stays empty unless genuine engagements have
+    been approved — no fabricated projects, labels or metrics.
+    """
+
+    industry_en = models.CharField(max_length=200, blank=True, default="", verbose_name="Industry (EN)")
+    industry_fa = models.CharField(max_length=200, blank=True, default="", verbose_name="Industry (FA)")
+    industry_ar = models.CharField(max_length=200, blank=True, default="", verbose_name="Industry (AR)")
+    challenge_en = models.TextField(blank=True, default="", verbose_name="Business Challenge (EN)")
+    challenge_fa = models.TextField(blank=True, default="", verbose_name="Business Challenge (FA)")
+    challenge_ar = models.TextField(blank=True, default="", verbose_name="Business Challenge (AR)")
+    role_en = models.TextField(blank=True, default="", verbose_name="AM Business Role (EN)")
+    role_fa = models.TextField(blank=True, default="", verbose_name="AM Business Role (FA)")
+    role_ar = models.TextField(blank=True, default="", verbose_name="AM Business Role (AR)")
+    delivered_en = models.TextField(blank=True, default="", verbose_name="What We Delivered (EN)")
+    delivered_fa = models.TextField(blank=True, default="", verbose_name="What We Delivered (FA)")
+    delivered_ar = models.TextField(blank=True, default="", verbose_name="What We Delivered (AR)")
+    is_active = models.BooleanField(default=True, verbose_name="Is Active")
+    order = models.PositiveIntegerField(default=0, verbose_name="Order")
+
+    class Meta:
+        verbose_name = "Engagement Snapshot"
+        verbose_name_plural = "Engagement Snapshots"
+        ordering = ["order", "id"]
+
+    def __str__(self):
+        return self.get_industry() or f"Snapshot {self.pk}"
+
+    def get_industry(self, lang='en'):
+        return pick_lang(self, "industry", lang)
+
+    def get_challenge(self, lang='en'):
+        return pick_lang(self, "challenge", lang)
+
+    def get_role(self, lang='en'):
+        return pick_lang(self, "role", lang)
+
+    def get_delivered(self, lang='en'):
+        return pick_lang(self, "delivered", lang)
+
+
+class Industry(TimestampedModel):
+    """A sector AM Business works in."""
+
+    name_en = models.CharField(max_length=200, verbose_name="Name (EN)")
+    name_fa = models.CharField(max_length=200, blank=True, default="", verbose_name="Name (FA)")
+    name_ar = models.CharField(max_length=200, blank=True, default="", verbose_name="Name (AR)")
+    description_en = models.TextField(blank=True, default="", verbose_name="Description (EN)")
+    description_fa = models.TextField(blank=True, default="", verbose_name="Description (FA)")
+    description_ar = models.TextField(blank=True, default="", verbose_name="Description (AR)")
+    image = models.ImageField(upload_to="industries/", blank=True, null=True, verbose_name="Image")
+    alt_en = models.CharField(max_length=250, blank=True, default="", verbose_name="Alt Text (EN)")
+    alt_fa = models.CharField(max_length=250, blank=True, default="", verbose_name="Alt Text (FA)")
+    alt_ar = models.CharField(max_length=250, blank=True, default="", verbose_name="Alt Text (AR)")
+    is_active = models.BooleanField(default=True, verbose_name="Is Active")
+    order = models.PositiveIntegerField(default=0, verbose_name="Order")
+
+    class Meta:
+        verbose_name = "Industry"
+        verbose_name_plural = "Industries"
+        ordering = ["order", "id"]
+
+    def __str__(self):
+        return self.name_en
+
+    def get_name(self, lang='en'):
+        return pick_lang(self, "name", lang)
+
+    def get_description(self, lang='en'):
+        return pick_lang(self, "description", lang)
+
+    def get_alt(self, lang='en'):
+        return pick_lang(self, "alt", lang)
+
+
+class LeadershipRole(TimestampedModel):
+    """A leadership / management role shown on the About page.
+
+    The handoff lists roles only — no names, photos or biographies — so
+    this model intentionally has no name or image field.
+    """
+
+    ROLE_CHOICES = [
+        ("executive", "AM Business — Executive Leadership"),
+        ("strategy", "AM Strategy & Advisory"),
+        ("creative", "AM Creative Studio"),
+        ("marketing", "AM Marketing & Growth"),
+        ("digital", "AM Digital & AI Solutions"),
+        ("functional", "Functional Leadership Across"),
+    ]
+
+    role = models.CharField(max_length=40, choices=ROLE_CHOICES, default="functional",
+                             verbose_name="Role")
+    title_en = models.CharField(max_length=200, verbose_name="Title (EN)")
+    title_fa = models.CharField(max_length=200, blank=True, default="", verbose_name="Title (FA)")
+    title_ar = models.CharField(max_length=200, blank=True, default="", verbose_name="Title (AR)")
+    responsibilities_en = models.TextField(blank=True, default="", verbose_name="Responsibilities (EN)")
+    responsibilities_fa = models.TextField(blank=True, default="", verbose_name="Responsibilities (FA)")
+    responsibilities_ar = models.TextField(blank=True, default="", verbose_name="Responsibilities (AR)")
+    is_active = models.BooleanField(default=True, verbose_name="Is Active")
+    order = models.PositiveIntegerField(default=0, verbose_name="Order")
+
+    class Meta:
+        verbose_name = "Leadership Role"
+        verbose_name_plural = "Leadership Roles"
+        ordering = ["order", "id"]
+
+    def __str__(self):
+        return self.title_en
+
+    def get_title(self, lang='en'):
+        return pick_lang(self, "title", lang)
+
+    def get_responsibilities(self, lang='en'):
+        return pick_lang(self, "responsibilities", lang)
+
+    def get_responsibilities_list(self, lang='en'):
+        raw = pick_lang(self, "responsibilities", lang)
+        return [line.strip() for line in raw.splitlines() if line.strip()]
+
+
+class InquirySubmission(TimestampedModel):
+    """A submission from one of the three contact routes.
+
+    The handoff requires each submission to carry: the form type, the
+    contact details, the goal / selected services + scope, an automatic
+    timestamp, a unique ID, and a consent record.
+    """
+
+    FORM_TYPES = [
+        ("project_discussion", "Project Discussion"),
+        ("build_request", "Build Your Request"),
+        ("general_contact", "General Contact"),
+    ]
+
+    STATUS_CHOICES = [
+        ("unassigned", "Unassigned"),
+        ("new", "New"),
+        ("in_review", "In Review"),
+        ("contacted", "Contacted"),
+    ]
+
+    form_type = models.CharField(max_length=30, choices=FORM_TYPES, default="general_contact",
+                                 verbose_name="Form Type")
+
+    # ── Contact details ──
+    name = models.CharField(max_length=200, verbose_name="Full Name")
+    email = models.EmailField(verbose_name="Email")
+    phone = models.CharField(max_length=60, blank=True, default="", verbose_name="Phone / WhatsApp")
+    country_code = models.CharField(max_length=12, blank=True, default="", verbose_name="Country Code")
+    country = models.CharField(max_length=120, blank=True, default="", verbose_name="Country / Market")
+    company = models.CharField(max_length=200, blank=True, default="", verbose_name="Company / Organization")
+    role = models.CharField(max_length=200, blank=True, default="", verbose_name="Position / Role")
+    website = models.CharField(max_length=300, blank=True, default="", verbose_name="Website / Social Link")
+
+    # ── User request ──
+    goal = models.TextField(blank=True, default="", verbose_name="Goal / Challenge")
+    needs = models.TextField(blank=True, default="", verbose_name="Selected Needs")
+    services = models.TextField(blank=True, default="", verbose_name="Selected Services")
+    divisions = models.TextField(blank=True, default="", verbose_name="Selected Divisions")
+    scope = models.TextField(blank=True, default="", verbose_name="Scope / Quantity Notes")
+    engagement = models.CharField(max_length=80, blank=True, default="", verbose_name="Preferred Engagement")
+    timeline = models.CharField(max_length=80, blank=True, default="", verbose_name="Timeline")
+    reason = models.CharField(max_length=120, blank=True, default="", verbose_name="Reason for Contact")
+    message = models.TextField(blank=True, default="", verbose_name="Message")
+
+    # ── Administrative ──
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default="unassigned",
+                              verbose_name="Owner / Status")
+    owner = models.CharField(max_length=200, blank=True, default="", verbose_name="Owner")
+    submission_id = models.CharField(max_length=40, unique=True, blank=True, default="",
+                                     verbose_name="Submission ID")
+    consent = models.BooleanField(default=False, verbose_name="Consent Recorded")
+    privacy_version = models.CharField(max_length=40, blank=True, default="", verbose_name="Privacy Version")
+    consent_purpose = models.CharField(max_length=200, blank=True, default="",
+                                       verbose_name="Consent Purpose")
+    is_read = models.BooleanField(default=False, verbose_name="Is Read")
+    is_replied = models.BooleanField(default=False, verbose_name="Is Replied")
+    notes = models.TextField(blank=True, default="", verbose_name="Internal Notes")
+
+    class Meta:
+        verbose_name = "Inquiry Submission"
+        verbose_name_plural = "Inquiry Submissions"
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return f"[{self.get_form_type_display()}] {self.name} — {self.email}"
+
+    def save(self, *args, **kwargs):
+        if not self.submission_id:
+            self.submission_id = self.generate_id()
+        super().save(*args, **kwargs)
+
+    @staticmethod
+    def generate_id():
+        """A short, human-readable, collision-free submission identifier."""
+        import uuid
+        return f"AM-{uuid.uuid4().hex[:10].upper()}"
+
+    def get_form_type_display_label(self, lang='en'):
+        labels = {
+            "en": {"project_discussion": "Project Discussion",
+                   "build_request": "Build Request",
+                   "general_contact": "General Contact"},
+            "fa": {"project_discussion": "گفتگوی پروژه",
+                   "build_request": "درخواست خدمات",
+                   "general_contact": "تماس عمومی"},
+            "ar": {"project_discussion": "مناقشة المشروع",
+                   "build_request": "طلب الخدمة",
+                   "general_contact": "تواصل عام"},
+        }
+        return labels.get(lang, labels["en"]).get(self.form_type, self.form_type)
+
+    def get_status_display_label(self, lang='en'):
+        labels = {
+            "en": {"unassigned": "Unassigned", "new": "New",
+                   "in_review": "In Review", "contacted": "Contacted"},
+            "fa": {"unassigned": "تخصیص‌نیافته", "new": "جدید",
+                   "in_review": "در حال بررسی", "contacted": "تماس گرفته شد"},
+            "ar": {"unassigned": "غير مخصص", "new": "جديد",
+                   "in_review": "قيد المراجعة", "contacted": "تم التواصل"},
+        }
+        return labels.get(lang, labels["en"]).get(self.status, self.status)
+

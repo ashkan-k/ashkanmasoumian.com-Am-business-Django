@@ -18,7 +18,10 @@ from .models import (
     TeamMember, ContactMessage, NewsletterSubscriber, EventCountdown,
     Page, HomeSection, SectionStyle, SUPPORTED_LANGUAGES, RTL_LANGUAGES,
     SECTION_KEYS, ICON_LIBRARY, safe_css_color, get_sections,
+    Solution, WorkItem, EngagementSnapshot, Industry, LeadershipRole,
+    InquirySubmission,
 )
+from django.forms import modelform_factory
 
 
 #: Palette offered next to every colour input (brand colours first).
@@ -463,6 +466,11 @@ def dashboard(request):
         "subscribers_count": NewsletterSubscriber.objects.filter(is_active=True).count(),
         "pages_count": Page.objects.filter(is_active=True).count(),
         "recent_messages": ContactMessage.objects.all()[:5],
+        "solutions_count": Solution.objects.filter(is_active=True).count(),
+        "work_count": WorkItem.objects.filter(is_active=True).count(),
+        "inquiries_count": InquirySubmission.objects.count(),
+        "new_inquiries": InquirySubmission.objects.filter(status__in=("unassigned", "new")).count(),
+        "recent_inquiries": InquirySubmission.objects.all()[:5],
     }
     return render(request, "admin_panel/dashboard.html", ctx)
 
@@ -1496,4 +1504,142 @@ def message_detail_view(request, pk):
         return redirect("admin_message_detail", pk=pk)
     return render(request, "admin_panel/message_detail.html", {
         "lang": lang, "obj": obj, "page_title": "Message Detail"
+    })
+
+
+# ════════════════════════════════════════════════════════════════════════
+#  Inquiry inbox (CRM-lite) — added for the v1.0 handoff
+# ════════════════════════════════════════════════════════════════════════
+
+INQUIRY_STATUSES = ("unassigned", "new", "in_review", "contacted")
+
+
+@login_required(login_url="/accounts/login/")
+def inquiries_view(request):
+    """Retrievable inbox for the three website forms."""
+    lang = get_lang(request)
+    status_filter = request.GET.get("status", "")
+    form_filter = request.GET.get("form", "")
+    items = InquirySubmission.objects.all()
+    if status_filter in INQUIRY_STATUSES:
+        items = items.filter(status=status_filter)
+    if form_filter in ("project_discussion", "build_request", "general_contact"):
+        items = items.filter(form_type=form_filter)
+
+    if request.method == "POST":
+        action = request.POST.get("action", "")
+        obj = None
+        if request.POST.get("pk"):
+            obj = get_object_or_404(InquirySubmission, pk=request.POST.get("pk"))
+        if action == "delete" and obj:
+            obj.delete()
+            messages.success(request, say(request, "Inquiry deleted!", "درخواست حذف شد!", "تم حذف الطلب!"))
+        elif action == "status" and obj:
+            status = request.POST.get("status", "")
+            if status in INQUIRY_STATUSES:
+                obj.status = status
+                obj.save(update_fields=["status", "updated_at"])
+                messages.success(request, say(request, "Status updated!", "وضعیت بهروزرسانی شد!", "تم تحديث الحالة!"))
+        elif action == "mark_read" and obj:
+            obj.is_read = True
+            obj.save(update_fields=["is_read", "updated_at"])
+        elif action == "mark_replied" and obj:
+            obj.is_replied = True
+            obj.is_read = True
+            obj.save(update_fields=["is_read", "is_replied", "updated_at"])
+        elif action == "owner" and obj:
+            obj.owner = request.POST.get("owner", "")[:200]
+            obj.save(update_fields=["owner", "updated_at"])
+            messages.success(request, say(request, "Owner updated!", "مالک بهروزرسانی شد!", "تم تحديث المالك!"))
+        return redirect("admin_inquiries")
+
+    return render(request, "admin_panel/inquiries.html", {
+        "lang": lang, "items": items, "page_title": "Inquiry Inbox",
+        "status_filter": status_filter, "form_filter": form_filter,
+        "status_choices": InquirySubmission.STATUS_CHOICES,
+        "form_choices": InquirySubmission.FORM_TYPES,
+        "total_count": InquirySubmission.objects.count(),
+        "new_count": InquirySubmission.objects.filter(status__in=("unassigned", "new")).count(),
+    })
+
+
+@login_required(login_url="/accounts/login/")
+def inquiry_detail_view(request, pk):
+    lang = get_lang(request)
+    obj = get_object_or_404(InquirySubmission, pk=pk)
+    if request.method == "POST":
+        action = request.POST.get("action", "")
+        if action == "delete":
+            obj.delete()
+            messages.success(request, say(request, "Inquiry deleted!", "درخواست حذف شد!", "تم حذف الطلب!"))
+            return redirect("admin_inquiries")
+        status = request.POST.get("status", "")
+        if status in INQUIRY_STATUSES:
+            obj.status = status
+        obj.owner = request.POST.get("owner", obj.owner)[:200]
+        obj.notes = request.POST.get("notes", obj.notes)
+        obj.is_read = "is_read" in request.POST
+        obj.is_replied = "is_replied" in request.POST
+        obj.save()
+        messages.success(request, say(request, "Inquiry updated!", "درخواست بهروزرسانی شد!", "تم تحديث الطلب!"))
+        return redirect("admin_inquiry_detail", pk=pk)
+    # Opening a record marks it as read.
+    if not obj.is_read:
+        obj.is_read = True
+        obj.save(update_fields=["is_read", "updated_at"])
+    return render(request, "admin_panel/inquiry_detail.html", {
+        "lang": lang, "obj": obj, "page_title": "Inquiry Inbox",
+        "status_choices": InquirySubmission.STATUS_CHOICES,
+    })
+
+
+# ════════════════════════════════════════════════════════════════════════
+#  Content hub — CRUD for the five new content models
+# ════════════════════════════════════════════════════════════════════════
+
+CONTENT_HUB = {
+    "solutions": (Solution, "Business Solutions"),
+    "work": (WorkItem, "Selected Work"),
+    "snapshots": (EngagementSnapshot, "Engagement Snapshots"),
+    "industries": (Industry, "Selected Industries"),
+    "leadership": (LeadershipRole, "Leadership Roles"),
+}
+
+
+@login_required(login_url="/accounts/login/")
+def content_hub_view(request, key):
+    """Generic add / edit / delete for the new trilingual content tables."""
+    if key not in CONTENT_HUB:
+        from django.http import Http404
+        raise Http404("Unknown content type")
+    model, title = CONTENT_HUB[key]
+    Form = modelform_factory(model, exclude=())
+    lang = get_lang(request)
+
+    if request.method == "POST":
+        action = request.POST.get("action", "")
+        if action == "delete":
+            get_object_or_404(model, pk=request.POST.get("pk")).delete()
+            messages.success(request, say(request, "Item deleted!", "مورد حذف شد!", "تم حذف العنصر!"))
+        else:
+            instance = None
+            if action == "edit" and request.POST.get("pk"):
+                instance = get_object_or_404(model, pk=request.POST.get("pk"))
+            form = Form(request.POST, request.FILES, instance=instance)
+            if form.is_valid():
+                form.save()
+                messages.success(request, say(request, "Saved!", "ذخیره شد!", "تم الحفظ!"))
+            else:
+                messages.error(request, " | ".join(
+                    f"{k}: {', '.join(v)}" for k, v in form.errors.items()
+                ))
+        return redirect("admin_content_hub", key=key)
+
+    items = list(model.objects.all())
+    return render(request, "admin_panel/content_hub.html", {
+        "lang": lang, "key": key, "hub_title": title, "page_title": title,
+        "items": items,
+        "add_form": Form(),
+        "edit_forms": [(item, Form(instance=item)) for item in items],
+        "hub_menu": [(k, v[1]) for k, v in CONTENT_HUB.items()],
     })

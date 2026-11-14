@@ -55,6 +55,61 @@ def tr(context, en="", fa="", ar=""):
 
 
 @register.simple_tag(takes_context=True)
+def txt(context, path, default=""):
+    """Approved handoff copy for the active language.
+
+    ``{% txt "about.hero.title" %}`` renders a string.  Structured values
+    (lists / dictionaries) are meant to be assigned to a variable::
+
+        {% txt "about.org_divisions" as divisions %}
+        {% for division in divisions %}{{ division.name }}{% endfor %}
+
+    The English strings live in :mod:`core.content` and are transcribed
+    verbatim from the client handoff; Persian/Arabic are translations.
+    """
+    from core.content import get_copy
+    return get_copy(path, context.get("lang"), default)
+
+
+@register.simple_tag(takes_context=True)
+def choice_label(context, value, fallback=""):
+    """Localised label for a form option value."""
+    from core.content import choice_label as _choice_label
+    return _choice_label(str(value), context.get("lang")) or fallback or str(value)
+
+
+@register.simple_tag(takes_context=True)
+def tget(context, obj, field):
+    """Read ``obj.get_<field>(lang)`` for the active language.
+
+    Model getters such as ``get_tagline``/``get_signs_list`` need the language
+    passed explicitly; calling them as ``{{ obj.get_tagline }}`` in a template
+    would silently fall back to English.  This tag also works for list-returning
+    getters::
+
+        {% tget solution "capabilities_list" as caps %}
+        {% for cap in caps %}<span>{{ cap }}</span>{% endfor %}
+    """
+    if obj is None:
+        return "" if not field.endswith("_list") else []
+    lang = normalize_lang(context.get("lang"))
+    method = getattr(obj, f"get_{field}", None)
+    if callable(method):
+        try:
+            value = method(lang)
+        except TypeError:
+            try:
+                value = method()
+            except Exception:
+                value = None
+        except Exception:
+            value = None
+        if value:
+            return value
+    return pick_lang(obj, field, lang)
+
+
+@register.simple_tag(takes_context=True)
 def current_lang(context):
     """The active language code."""
     return normalize_lang(context.get("lang"))
@@ -165,6 +220,14 @@ get_who_we_are = _make_getter("who_we_are", "get_who_we_are")
 get_we_are_expert = _make_getter("we_are_expert", "get_we_are_expert")
 get_meta_title = _make_getter("meta_title", "get_meta_title")
 get_meta_description = _make_getter("meta_description", "get_meta_description")
+
+
+@register.filter
+def split(value, separator=";"):
+    """Split a semicolon / arrow separated copy string into a list."""
+    if not value:
+        return []
+    return [part.strip() for part in str(value).split(separator) if part.strip()]
 
 
 @register.filter

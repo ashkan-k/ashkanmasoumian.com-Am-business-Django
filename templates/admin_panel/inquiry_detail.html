@@ -1,0 +1,75 @@
+{% extends "admin_panel/base.html" %}
+{% load i18n_custom jalali_filters %}
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h3>{% tr "Inquiry" "درخواست" "الطلب" %} · <code>{{ obj.submission_id }}</code></h3>
+        <a href="{% url 'admin_inquiries' %}" class="btn btn-outline btn-sm"><i class="ph ph-arrow-left"></i> {% tr "Back" "بازگشت" "رجوع" %}</a>
+    </div>
+    <div class="card-body">
+        <div class="form-row">
+            <div class="form-group"><label class="form-label">{% tr "Route" "مسیر" "المسار" %}</label><div>{{ obj.get_form_type_display }}</div></div>
+            <div class="form-group"><label class="form-label">{% tr "Received" "زمان دریافت" "وقت الاستلام" %}</label><div>{{ obj.created_at|jalali:"Y/m/d H:i" }}</div></div>
+        </div>
+        <div class="form-row">
+            <div class="form-group"><label class="form-label">{% tr "Name" "نام" "الاسم" %}</label><div>{{ obj.name }}</div></div>
+            <div class="form-group"><label class="form-label">{% tr "Company / Organization" "شرکت / سازمان" "الشركة / المؤسسة" %}</label><div>{{ obj.company|default:"—" }}</div></div>
+        </div>
+        <div class="form-row">
+            <div class="form-group"><label class="form-label">{% tr "Position / Role" "سمت / نقش" "المنصب" %}</label><div>{{ obj.role|default:"—" }}</div></div>
+            <div class="form-group"><label class="form-label">Email</label><div><a href="mailto:{{ obj.email }}">{{ obj.email }}</a></div></div>
+        </div>
+        <div class="form-row">
+            <div class="form-group"><label class="form-label">{% tr "Phone / WhatsApp" "تلفن / واتساپ" "الهاتف / واتساب" %}</label><div>{{ obj.country_code }} {{ obj.phone }}</div></div>
+            <div class="form-group"><label class="form-label">{% tr "Country / Market" "کشور / بازار" "الدولة / السوق" %}</label><div>{{ obj.country|default:"—" }}</div></div>
+        </div>
+        {% if obj.website %}<div class="form-group"><label class="form-label">{% tr "Website / Social Link" "وبسایت / لینک اجتماعی" "الموقع / رابط التواصل" %}</label><div><a href="{{ obj.website }}" target="_blank" rel="noopener">{{ obj.website }}</a></div></div>{% endif %}
+
+        {% if obj.goal %}<div class="form-group"><label class="form-label">{% tr "Goal / Challenge" "هدف / چالش" "الهدف / التحدي" %}</label><div style="background:var(--bg-input);padding:16px;border-radius:var(--radius-md);white-space:pre-wrap">{{ obj.goal }}</div></div>{% endif %}
+        {% if obj.needs %}<div class="form-group"><label class="form-label">{% tr "Selected Needs" "نیازهای انتخابی" "الاحتياجات المختارة" %}</label><div>{{ obj.needs }}</div></div>{% endif %}
+        {% if obj.divisions %}<div class="form-group"><label class="form-label">{% tr "Divisions" "بخشها" "الأقسام" %}</label><div>{{ obj.divisions }}</div></div>{% endif %}
+        {% if obj.services %}<div class="form-group"><label class="form-label">{% tr "Selected Services" "خدمات انتخابی" "الخدمات المختارة" %}</label><div>{{ obj.services }}</div></div>{% endif %}
+        {% if obj.scope %}<div class="form-group"><label class="form-label">{% tr "Scope / Quantity" "دامنه / تعداد" "النطاق / الكمية" %}</label><div style="white-space:pre-wrap">{{ obj.scope }}</div></div>{% endif %}
+        {% if obj.engagement %}<div class="form-group"><label class="form-label">{% tr "Engagement" "نوع همکاری" "نوع التعاقد" %}</label><div>{{ obj.engagement }}</div></div>{% endif %}
+        {% if obj.timeline %}<div class="form-group"><label class="form-label">{% tr "Timeline" "زمانبندی" "الجدول الزمني" %}</label><div>{{ obj.timeline }}</div></div>{% endif %}
+        {% if obj.reason %}<div class="form-group"><label class="form-label">{% tr "Reason for Contact" "دلیل تماس" "سبب التواصل" %}</label><div>{{ obj.reason }}</div></div>{% endif %}
+        {% if obj.message %}<div class="form-group"><label class="form-label">{% tr "Message / Notes" "پیام / توضیحات" "الرسالة / الملاحظات" %}</label><div style="background:var(--bg-input);padding:16px;border-radius:var(--radius-md);white-space:pre-wrap">{{ obj.message }}</div></div>{% endif %}
+
+        <div class="form-row">
+            <div class="form-group"><label class="form-label">{% tr "Consent" "رضایت" "الموافقة" %}</label><div>{% if obj.consent %}<span class="badge badge-success">{% tr "Recorded" "ثبت شده" "مسجّلة" %}</span>{% else %}<span class="badge badge-danger">{% tr "Missing" "ثبت نشده" "غير مسجّلة" %}</span>{% endif %}</div></div>
+            <div class="form-group"><label class="form-label">{% tr "Privacy Version" "نسخه حریم خصوصی" "إصدار الخصوصية" %}</label><div>{{ obj.privacy_version|default:"—" }}</div></div>
+        </div>
+        {% if obj.consent_purpose %}<div class="form-group"><label class="form-label">{% tr "Consent Purpose" "هدف رضایت" "غرض الموافقة" %}</label><div>{{ obj.consent_purpose }}</div></div>{% endif %}
+
+        <hr style="margin:24px 0;border-color:var(--border-color)">
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">{% tr "Owner / Status" "مالک / وضعیت" "المالك / الحالة" %}</label>
+                    <select name="status" class="form-control">
+                        {% for value, label in status_choices %}
+                        <option value="{{ value }}" {% if obj.status == value %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">{% tr "Owner" "مالک" "المالك" %}</label>
+                    <input type="text" name="owner" class="form-control" value="{{ obj.owner }}">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">{% tr "Internal Notes" "یادداشت داخلی" "ملاحظات داخلية" %}</label>
+                <textarea name="notes" class="form-control" rows="4">{{ obj.notes }}</textarea>
+            </div>
+            <div class="form-row">
+                <label class="form-check"><input type="checkbox" name="is_read" {% if obj.is_read %}checked{% endif %}><span>{% tr "Read" "خوانده شده" "مقروء" %}</span></label>
+                <label class="form-check"><input type="checkbox" name="is_replied" {% if obj.is_replied %}checked{% endif %}><span>{% tr "Replied" "پاسخ داده شده" "تم الرد" %}</span></label>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary"><i class="ph ph-floppy-disk"></i> {% tr "Save" "ذخیره" "حفظ" %}</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

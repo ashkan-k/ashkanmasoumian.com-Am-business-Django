@@ -118,6 +118,33 @@
                     <span>{% tr "Sections & Backgrounds" "بخش‌ها و پس‌زمینه‌ها" "الأقسام والخلفيات" %}</span>
                 </a>
 
+                <div class="nav-section">{% tr "Business Solutions & Work" "راهکارها و نمونهکارها" "الحلول والأعمال" %}</div>
+
+                <a href="{% url 'admin_content_hub' 'solutions' %}" class="nav-item {% if page_title == 'Business Solutions' %}active{% endif %}">
+                    <i class="ph ph-cube"></i>
+                    <span>{% tr "Business Solutions" "راهکارهای کسبوکار" "حلول الأعمال" %}</span>
+                </a>
+
+                <a href="{% url 'admin_content_hub' 'work' %}" class="nav-item {% if page_title == 'Selected Work' %}active{% endif %}">
+                    <i class="ph ph-image-square"></i>
+                    <span>{% tr "Selected Work" "نمونهکارها" "الأعمال المختارة" %}</span>
+                </a>
+
+                <a href="{% url 'admin_content_hub' 'snapshots' %}" class="nav-item {% if page_title == 'Engagement Snapshots' %}active{% endif %}">
+                    <i class="ph ph-clipboard-text"></i>
+                    <span>{% tr "Engagement Snapshots" "نمایههای همکاری" "لمحات التعاقدات" %}</span>
+                </a>
+
+                <a href="{% url 'admin_content_hub' 'industries' %}" class="nav-item {% if page_title == 'Selected Industries' %}active{% endif %}">
+                    <i class="ph ph-factory"></i>
+                    <span>{% tr "Industries" "صنایع" "القطاعات" %}</span>
+                </a>
+
+                <a href="{% url 'admin_content_hub' 'leadership' %}" class="nav-item {% if page_title == 'Leadership Roles' %}active{% endif %}">
+                    <i class="ph ph-users-three"></i>
+                    <span>{% tr "Leadership Roles" "نقشهای رهبری" "أدوار القيادة" %}</span>
+                </a>
+
                 <div class="nav-section">{% tr "Site" "سایت" "الموقع" %}</div>
 
                 <a href="{% url 'admin_navigation' %}" class="nav-item {% if page_title == 'Navigation' %}active{% endif %}">
@@ -141,6 +168,12 @@
                 </a>
 
                 <div class="nav-section">{% tr "Engagement" "تعامل" "التفاعل" %}</div>
+
+                <a href="{% url 'admin_inquiries' %}" class="nav-item {% if page_title == 'Inquiry Inbox' %}active{% endif %}">
+                    <i class="ph ph-inbox"></i>
+                    <span>{% tr "Inquiry Inbox" "صندوق درخواستها" "صندوق الطلبات" %}</span>
+                    {% if new_inquiries %}<span class="nav-badge">{{ new_inquiries }}</span>{% endif %}
+                </a>
 
                 <a href="{% url 'admin_messages' %}" class="nav-item {% if page_title == 'Contact Messages' or page_title == 'Message Detail' %}active{% endif %}">
                     <i class="ph ph-envelope-simple"></i>

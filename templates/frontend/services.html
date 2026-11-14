@@ -1,89 +1,115 @@
 {% extends "frontend/base.html" %}
 {% load static i18n_custom %}
+
+{% block body_class %}am-page-services{% endblock %}
+
 {% block content %}
-{% if hero %}
-<div class="hero v-h-full overlay" style="background-image: url('{% if hero.background_image %}{{ hero.background_image.url }}{% else %}{% static 'frontend/images/bg_hero.jpg' %}{% endif %}')">
-    <div class="container">
-        <div class="row align-items-center v-h-full">
-            <div class="col-lg-10 col-xxl-6 text-center mx-auto">
-                <h1 class="heading-2 text-white mb-4" data-aos="fade-up" style="color:#e2a83e !important;">{% get_heading hero %}</h1>
-                {% get_subheading hero as sub %}{% if sub %}
-                <p class="subheading text-white mb-5" data-aos="fade-up" data-aos-delay="100">{{ sub }}</p>{% endif %}
-                {% get_cta_text hero as hero_cta %}{% if hero_cta %}
-                <p data-aos="fade-up" data-aos-delay="200"><a href="{{ hero.cta_url }}" class="btn btn-primary-gradient">{{ hero_cta }}</a></p>{% endif %}
-            </div>
-        </div>
-    </div>
-</div>
-{% endif %}
+{% txt "services.divisions" as divisions %}
+{% txt "services.quick_nav" as quick_nav %}
+{% txt "services.engagement_items" as engagement_items %}
+{% txt "common.btn_discuss" as btn_discuss %}
+{% txt "common.btn_build" as btn_build %}
+{% txt "common.btn_explore_solutions" as btn_explore_solutions %}
 
-{% if services %}
-{% with s=sections.services %}
-<div class="section section-3 am-section am-services-section"
-     style="background-color:{% sec_bg_color s '#efefef' %};{% if s.background_image %}background-image:url('{{ s.background_image.url }}');background-size:cover;background-position:center;{% endif %}--am-heading-default:#222222;--am-text-default:#e2a83e;{% sec_bg_style s %}">
-    {% if s.background_image %}<div class="am-section-bg" style="background-image:url('{{ s.background_image.url }}');"></div>{% endif %}
-    {% if s.show_pattern and not s.background_image %}<div class="am-section-pattern" style="background-image:url('{% static 'frontend/images/patterns/pattern-footer.svg' %}');background-size:300px;background-repeat:repeat;"></div>{% endif %}
-    {% if s.overlay and s.overlay_opacity %}<div class="am-section-overlay"></div>{% endif %}
+<!-- ══════════════ 01 — HERO ══════════════ -->
+<section class="am-hero am-hero--compact">
     <div class="container am-section-inner">
-    <div class="row"><div class="col-lg-6 mb-5">
-        {% sec_text s "subheading" "" as services_eyebrow %}
-        {% if services_eyebrow %}<span class="subheading am-section-subheading">{{ services_eyebrow }}</span>{% endif %}
-        <h2 class="heading am-section-title">{% sec_text s "title" "Our Services" "خدمات ما" "خدماتنا" %}</h2>
-        {% sec_text s "subtitle" "" as services_sub %}{% if services_sub %}<p class="am-section-subtitle" style="--am-text-default:#555555;color:var(--am-text, var(--am-text-default, #555));">{{ services_sub }}</p>{% endif %}
-    </div></div>
-    <div class="row features-wrap">
-        {% for service in services %}
-        <div class="col-md-6 col-lg-4 col-xl-{{ service_columns|default:3 }}">
-        {% if service.url %}<a class="feature-link" href="{{ service.url }}"{% if service.url|slice:":4" == "http" %} target="_blank" rel="noopener"{% endif %}>{% endif %}
-        <div class="feature"><div>
-            <div class="svg-wrap">
-                {% if service.custom_icon %}
-                <img src="{{ service.custom_icon.url }}" alt="{{ service.title_en }}" class="am-icon-raster" style="width:44px;height:44px;object-fit:contain;">
-                {% elif service.image %}
-                <img src="{{ service.image.url }}" alt="{{ service.title_en }}" class="am-icon-raster" style="width:44px;height:44px;object-fit:contain;">
-                {% elif service.has_custom_svg %}
-                {{ service.custom_svg|safe }}
-                {% else %}
-                <span class="{{ service.icon_class }}" aria-hidden="true"></span>
-                {% endif %}
-            </div>
-            <h3>{% get_title service %}</h3><p>{% get_description service %}</p>
-        </div></div>
-        {% if service.url %}</a>{% endif %}
+        <div class="am-hero__inner">
+            <span class="am-hero__eyebrow">{% txt "services.hero_eyebrow" %}</span>
+            <h1 class="am-hero__title">{% txt "services.hero_title" %}</h1>
+            <p class="am-hero__tagline">{% txt "services.hero_p1" %}</p>
+            <p class="am-lead" style="max-width:900px;margin-top:1.25rem;">{% txt "services.hero_p2" %}</p>
         </div>
-        {% endfor %}
     </div>
-    </div>
-</div>
-{% endwith %}
-{% endif %}
+</section>
 
-{% if about or sections.why %}
-{% with s=sections.why %}
-<div class="section am-section am-why-section"
-     style="background-color:{% sec_bg_color s '#fff' %};{% if s.background_image %}background-image:url('{{ s.background_image.url }}');background-size:cover;background-position:center;{% endif %}--am-heading-default:#222222;--am-text-default:#555555;{% sec_bg_style s %}">
-    {% if s.background_image %}<div class="am-section-bg" style="background-image:url('{{ s.background_image.url }}');"></div>{% endif %}
-    {% if s.show_pattern %}<div class="am-section-pattern" style="background-image:url('{% static 'frontend/images/patterns/pattern-footer.svg' %}');background-size:300px;background-repeat:repeat;{% if s.background_image %}opacity:0.35;{% endif %}"></div>{% endif %}
-    {% if s.overlay and s.overlay_opacity %}<div class="am-section-overlay"></div>{% endif %}
-    <div class="container am-section-inner"><div class="row align-items-center">
-    <div class="col-lg-6 align-self-center mb-5 mb-lg-0"><div class="am-why-copy">
-        {% sec_text s "subheading" "" as why_eyebrow %}
-        {% if why_eyebrow %}<span class="subheading am-section-subheading">{{ why_eyebrow }}</span>{% endif %}
-        <h2 class="heading mb-4 am-section-title">
-            {% sec_text s "title" "" as why_title %}{% if why_title %}{{ why_title }}{% elif about %}{% get_why_title about %}{% else %}{% tr "Why AM Business?" "چرا ای ام بیزینس؟" "لماذا إي إم بيزنس؟" %}{% endif %}
-        </h2>
-        {% sec_text s "subtitle" "" as why_sub %}
-        <div class="am-section-text am-why-custom">
-        {% if why_sub %}{{ why_sub|linebreaks }}{% elif about %}<p>{% get_why_content about %}</p>{% endif %}
-        </div>
-        {% if about %}{% get_cta_text about as cta %}{% if cta %}
-        <p class="mt-5"><a href="{{ about.cta_url }}" class="btn btn-primary-gradient-white-bg">{{ cta }}</a></p>{% endif %}{% endif %}
-    </div></div>
-    <div class="col-lg-6">
-        {% if about and about.why_choose_us_image %}<img src="{{ about.why_choose_us_image.url }}?v={{ about.updated_at|date:'U' }}" alt="Why AM Business" class="img-fluid am-why-image" style="border-radius:8px;">
-        {% else %}<img src="{% static 'frontend/images/why-am-business.jpg' %}" alt="Why AM Business" class="img-fluid am-why-image" style="border-radius:8px;">{% endif %}
+<!-- ══════════════ 02 — QUICK SERVICES NAVIGATION (sticky) ══════════════ -->
+<nav class="am-services-bar" aria-label="{% txt 'services.quick_nav_label' %}">
+    <div class="container">
+        <ul class="am-services-bar__list">
+            {% for item in quick_nav %}
+            <li><a href="#{{ item.anchor }}">{{ item.label }}</a></li>
+            {% endfor %}
+        </ul>
     </div>
-</div></div></div>
-{% endwith %}
-{% endif %}
+</nav>
+
+<!-- ══════════════ 03–06 — FOUR DIVISIONS ══════════════ -->
+{% for division in divisions %}
+<section class="am-section {% cycle 'am-surface-deep am-section--ruled' 'am-surface-darker' %}" id="{{ division.key }}">
+    <div class="container am-section-inner">
+        <div class="am-section-head">
+            <span class="am-eyebrow">{{ division.num }} — {{ division.name }}</span>
+            <h2 class="am-section-title am-section-title--wide">{{ division.title }}</h2>
+            <p class="am-section-subtitle">{{ division.intro }}</p>
+        </div>
+
+        <div class="am-pillars">
+            {% for group in division.groups %}
+            <article class="am-pillar">
+                <h3 class="am-pillar__title">{{ group.name }}</h3>
+                {% with group.items|split:";" as group_items %}
+                <ul class="am-tags am-mt-2">
+                    {% for entry in group_items %}<li class="am-tag">{{ entry }}</li>{% endfor %}
+                </ul>
+                {% endwith %}
+            </article>
+            {% endfor %}
+        </div>
+
+        {% if division.note %}
+        <div class="am-note am-mt-3">
+            <div class="am-note__icon">&#128161;</div>
+            <div>
+                <p class="am-note__title">{% tr "Note for Marketing" "نکتهای درباره بازاریابی" "ملاحظة حول التسويق" %}</p>
+                <p class="am-note__text">{{ division.note }}</p>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endfor %}
+
+<!-- ══════════════ 07 — ENGAGEMENT MODELS ══════════════ -->
+<section class="am-section am-surface-deep am-section--ruled" id="engagement">
+    <div class="container am-section-inner">
+        <div class="am-section-head">
+            <span class="am-eyebrow">{% tr "Engagement" "مدل همکاری" "نموذج التعاون" %}</span>
+            <h2 class="am-section-title am-section-title--wide">{% txt "services.engagement_title" %}</h2>
+        </div>
+        <div class="am-steps am-steps--3">
+            {% for item in engagement_items %}
+            <article class="am-step">
+                <h3 class="am-step__title">{{ item.name }}</h3>
+                <p class="am-step__text">{{ item.text }}</p>
+            </article>
+            {% endfor %}
+        </div>
+        <div class="am-mt-3">
+            <a href="{% url 'frontend_solutions' %}" class="am-textlink">{{ btn_explore_solutions }} &rarr;</a>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ 08 — NEED SOMETHING SPECIFIC? ══════════════ -->
+<section class="am-section am-surface-darker" id="specific-service">
+    <div class="container am-section-inner">
+        <div class="am-scope">
+            <div>
+                <span class="am-eyebrow">{% txt "services.specific_eyebrow" %}</span>
+                <h2 class="am-scope__title">{% txt "services.specific_title" %}</h2>
+                <p class="am-scope__text">{% txt "services.specific_text" %}</p>
+            </div>
+            <div>
+                <a href="{% url 'frontend_contact' %}#build-request" class="am-btn am-btn--gold am-btn--block">{{ btn_build }}</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ 09 — FINAL CTA ══════════════ -->
+{% txt "services.cta_title" as svc_cta_title %}
+{% txt "services.cta_text" as svc_cta_text %}
+{% include "frontend/partials/_cta.html" with cta_title=svc_cta_title cta_text=svc_cta_text cta_button=btn_discuss %}
+
 {% endblock %}

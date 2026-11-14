@@ -1,0 +1,28 @@
+{% load i18n_custom %}
+{% comment %}
+Section wrapper — applies the dashboard-edited background, colours and
+pattern for the given section key, falling back to the theme defaults.
+
+Usage:
+  {% include "frontend/partials/_section.html" with section_key="services" extra_class="am-surface-darker" %}
+  {% include "frontend/partials/_section.html" with section_key="solutions" section_id="solutions" %}
+{% endcomment %}
+{% with s=sections|default:None %}
+{% if s %}
+<section class="am-section {{ extra_class }}"
+         id="{% if section_id %}{{ section_id }}{% endif %}"
+         style="background-color:{% sec_bg_color s '' %}--am-heading-default:#ffffff;--am-text-default:#b9b2c4;{% sec_bg_style s %}">
+    {% if s.background_image %}<div class="am-section-bg" style="background-image:url('{{ s.background_image.url }}');"></div>{% endif %}
+    {% if s.overlay and s.overlay_opacity %}<div class="am-section-overlay"></div>{% endif %}
+    <div class="container am-section-inner">
+        {% block section_content %}{% endblock %}
+    </div>
+</section>
+{% else %}
+<section class="am-section {{ extra_class }}" id="{% if section_id %}{{ section_id }}{% endif %}">
+    <div class="container am-section-inner">
+        {% block section_content %}{% endblock %}
+    </div>
+</section>
+{% endif %}
+{% endwith %}

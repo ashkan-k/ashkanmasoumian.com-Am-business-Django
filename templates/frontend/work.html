@@ -1,0 +1,120 @@
+{% extends "frontend/base.html" %}
+{% load static i18n_custom %}
+
+{% block body_class %}am-page-work{% endblock %}
+
+{% block content %}
+{% txt "work.gallery_categories" as gallery_categories %}
+{% txt "work.snapshot_labels" as snapshot_labels %}
+{% txt "common.btn_discuss" as btn_discuss %}
+
+<!-- ══════════════ 01 — HERO ══════════════ -->
+<section class="am-hero am-hero--compact">
+    <div class="container am-section-inner">
+        <div class="am-hero__inner">
+            <span class="am-hero__eyebrow">{% txt "work.hero_eyebrow" %}</span>
+            <h1 class="am-hero__title">{% txt "work.hero_title" %}</h1>
+            <p class="am-lead" style="max-width:860px;margin-top:1.5rem;">{% txt "work.hero_p1" %}</p>
+            <p class="am-lead" style="max-width:860px;">{% txt "work.hero_p2" %}</p>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ 02 — SELECTED CREATIVE WORK ══════════════ -->
+<section class="am-section am-surface-deep am-section--ruled" id="selected-work">
+    <div class="container am-section-inner">
+        <div class="am-section-head">
+            <span class="am-eyebrow">{% tr "AM Creative Studio" "استودیو خلاقیت ای ام" "استوديو إي إم الإبداعي" %}</span>
+            <h2 class="am-section-title am-section-title--wide">{% txt "work.gallery_title" %}</h2>
+            <p class="am-section-subtitle">{% txt "work.gallery_intro" %}</p>
+        </div>
+
+        <ul class="am-tags">
+            {% for category in gallery_categories %}<li class="am-tag">{{ category }}</li>{% endfor %}
+        </ul>
+
+        {% if work_items %}
+        <div class="am-work-grid am-mt-3">
+            {% for item in work_items %}
+            <article class="am-work-tile">
+                {% if item.image %}
+                {% tget item "alt" as work_alt %}{% tget item "title" as work_title %}
+                <div class="am-work-tile__media">
+                    <img src="{{ item.image.url }}" alt="{{ work_alt|default:work_title|default:'Selected AM Creative Studio work' }}" loading="lazy">
+                </div>
+                {% else %}
+                <div class="am-work-tile__placeholder">{% txt "work.placeholder" %}</div>
+                {% endif %}
+                <div class="am-work-tile__bar">
+                    <span class="am-work-tile__label">{% tget item "category_label" %}</span>
+                    {% tget item "title" as work_title %}
+                    {% if work_title %}<span class="am-work-tile__label" style="color:var(--am-gold);font-weight:600;text-transform:none;letter-spacing:0;">{{ work_title }}</span>{% endif %}
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="am-note am-mt-3">
+            <div class="am-note__icon">i</div>
+            <div>
+                <p class="am-note__title">{% txt "work.gallery_title" %}</p>
+                <p class="am-note__text">{% txt "work.gallery_empty" %}</p>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- ══════════════ 03 — VERIFIED ENGAGEMENT SNAPSHOTS (CONDITIONAL) ══════════════
+     Per the handoff this whole section is hidden unless genuine, approved
+     engagements exist. No placeholder projects, labels or metrics.        -->
+{% if snapshots %}
+<section class="am-section am-surface-darker" id="engagement-snapshots">
+    <div class="container am-section-inner">
+        <div class="am-section-head">
+            <span class="am-eyebrow">{% tr "Verified Engagements" "همکاریهای تأییدشده" "تعاقدات معتمدة" %}</span>
+            <h2 class="am-section-title am-section-title--wide">{% txt "work.snapshots_title" %}</h2>
+            <p class="am-section-subtitle">{% txt "work.snapshots_intro" %}</p>
+        </div>
+        <div class="am-snapshots">
+            {% for snapshot in snapshots %}
+            <article class="am-snapshot">
+                <p class="am-snapshot__industry">{% tget snapshot "industry" %}</p>
+                <div class="am-snapshot__row">
+                    <p class="am-snapshot__label">{{ snapshot_labels.challenge }}</p>
+                    <p class="am-snapshot__value">{% tget snapshot "challenge" %}</p>
+                </div>
+                <div class="am-snapshot__row">
+                    <p class="am-snapshot__label">{{ snapshot_labels.role }}</p>
+                    <p class="am-snapshot__value">{% tget snapshot "role" %}</p>
+                </div>
+                <div class="am-snapshot__row">
+                    <p class="am-snapshot__label">{{ snapshot_labels.delivered }}</p>
+                    <p class="am-snapshot__value">{% tget snapshot "delivered" %}</p>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- ══════════════ 04 — CONFIDENTIALITY STATEMENT ══════════════ -->
+<section class="am-section am-surface-deep am-section--ruled" id="confidentiality">
+    <div class="container am-section-inner">
+        <div class="am-note">
+            <div class="am-note__icon">&#128274;</div>
+            <div>
+                <h2 class="am-note__title">{% txt "work.confidential_title" %}</h2>
+                <p class="am-note__text">{% txt "work.confidential_text" %}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ 05 — FINAL CTA ══════════════ -->
+{% txt "work.cta_title" as work_cta_title %}
+{% txt "work.cta_text" as work_cta_text %}
+{% include "frontend/partials/_cta.html" with cta_title=work_cta_title cta_text=work_cta_text cta_button=btn_discuss %}
+
+{% endblock %}

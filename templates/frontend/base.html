@@ -4,9 +4,25 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#16141a">
     {% if meta_title %}<title>{{ meta_title }}</title>{% elif site_settings %}<title>{% site_field "site_name" %}</title>{% else %}<title>AM Business</title>{% endif %}
-    {% if meta_description %}<meta name="description" content="{{ meta_description }}">{% elif site_settings %}<meta name="description" content="{% site_field 'meta_description' %}">{% endif %}
+    {% if meta_description %}<meta name="description" content="{{ meta_description }}">{% elif site_settings %}<meta name="description" content="{% site_field 'meta_description' %}">{% else %}<meta name="description" content="AM Business is an integrated business growth and transformation company based in the Sultanate of Oman, serving the GCC.">{% endif %}
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="{{ request.build_absolute_uri }}">
+    <link rel="alternate" hreflang="en" href="{% url 'set_language' 'en' %}">
+    <link rel="alternate" hreflang="fa" href="{% url 'set_language' 'fa' %}">
+    <link rel="alternate" hreflang="ar" href="{% url 'set_language' 'ar' %}">
 
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{% if site_settings %}{% site_field "site_name" %}{% else %}AM Business{% endif %}">
+    <meta property="og:title" content="{{ meta_title|default:'AM Business' }}">
+    <meta property="og:description" content="{{ meta_description|default:'From Vision to Success.' }}">
+    <meta property="og:url" content="{{ request.build_absolute_uri }}">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Vazirmatn:wght@400;500;600;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     {% if site_settings and site_settings.favicon %}
     <link rel="icon" type="image/png" href="{{ site_settings.favicon.url }}">
@@ -14,506 +30,37 @@
     <link rel="icon" type="image/png" href="{% static 'frontend/images/hero-default.png' %}">
     {% endif %}
     <link rel="stylesheet" href="{% static 'frontend/fonts/icomoon/style.css' %}">
-    <link rel="stylesheet" href="{% static 'frontend/css/tiny-slider.css' %}">
-    <link rel="stylesheet" href="{% static 'frontend/css/aos.css' %}">
-    <link rel="stylesheet" href="{% static 'frontend/css/style.css' %}?v=4">
+    <link rel="stylesheet" href="{% static 'frontend/css/style.css' %}?v=5">
+    <link rel="stylesheet" href="{% static 'frontend/css/theme.css' %}?v=2">
     {% if is_rtl %}
-    <link rel="stylesheet" href="{% static 'frontend/css/rtl.css' %}?v=4">
+    <link rel="stylesheet" href="{% static 'frontend/css/theme-rtl.css' %}?v=1">
+    <link rel="stylesheet" href="{% static 'frontend/css/rtl.css' %}?v=5">
     {% endif %}
-    <!-- Theme palette + section background helpers (kept in one place so the
-         dashboard colour fields and the CSS below always agree). -->
-    <style>
-        :root {
-            --am-gold: #e2a83e;
-            --am-gold-dark: #c4912e;
-            --am-gold-soft: rgba(226, 168, 62, 0.12);
-            --am-purple: #530e69;
-            --am-purple-dark: #3a0a4a;
-            --am-ink: #222222;
-        }
 
-        /* ── Keep the page inside the viewport ────────────────────────
-           A few decorative blocks are wider than the viewport.  In
-           right-to-left mode that pushes the scrollable area to the left
-           of the page origin, so a browser opens on an empty strip.
-           Full-bleed sections are all self-contained, so clipping the
-           horizontal overflow is safe here. */
-        html, body {
-            overflow-x: hidden;
-            max-width: 100%;
-        }
+    <!-- Structured data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "{% if site_settings %}{% site_field "site_name" %}{% else %}AM Business{% endif %}",
+      "description": "{% if site_settings %}{% site_field 'meta_description' %}{% else %}Integrated business growth and transformation company based in the Sultanate of Oman, serving the GCC.{% endif %}",
+      "slogan": "From Vision to Success.",
+      "url": "{{ request.build_absolute_uri }}",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Muscat",
+        "addressCountry": "OM"
+      },
+      "areaServed": "GCC"
+    }
+    </script>
 
-        /* ── Grid columns the theme leaves out ────────────────────────
-           style.css ships a trimmed Bootstrap grid; these widths are used
-           by the templates (countdown timer cards, image-next-to-text
-           rows) so they are defined here with the same semantics. */
-        .col-3 { flex: 0 0 auto; width: 25%; }
-        .col-4 { flex: 0 0 auto; width: 33.33333%; }
-        .col-8 { flex: 0 0 auto; width: 66.66667%; }
-        @media (min-width: 768px) {
-            .col-md-10 { flex: 0 0 auto; width: 83.33333%; }
-        }
-        @media (min-width: 992px) {
-            .col-lg-5 { flex: 0 0 auto; width: 41.66667%; }
-            .col-lg-8 { flex: 0 0 auto; width: 66.66667%; }
-        }
-
-        /* ── Editable section backgrounds ─────────────────────────────
-           `--am-*` values are written inline by the "Sections &
-           Backgrounds" dashboard page; every fallback below keeps the
-           original theme look. */
-        .am-section {
-            position: relative;
-            background-repeat: no-repeat;
-            background-size: cover;
-            background-position: center center;
-        }
-        .am-section > .am-section-inner {
-            position: relative;
-            z-index: 2;
-        }
-        .am-section > .am-section-bg,
-        .am-section > .am-section-pattern,
-        .am-section > .am-section-overlay {
-            position: absolute;
-            top: 0;
-            right: 0;
-            bottom: 0;
-            left: 0;
-            pointer-events: none;
-        }
-        .am-section > .am-section-bg {
-            z-index: 0;
-            background-size: cover;
-            background-position: center center;
-            background-repeat: no-repeat;
-        }
-        .am-section > .am-section-pattern {
-            z-index: 1;
-            opacity: 1;
-        }
-        .am-section > .am-section-overlay {
-            z-index: 1;
-            background-color: var(--am-overlay, transparent);
-            opacity: var(--am-overlay-opacity, 0);
-        }
-        .am-section .am-section-title {
-            color: var(--am-heading, var(--am-heading-default, inherit));
-            /* One shared size for every homepage section title */
-            font-size: 48px;
-            line-height: 1.15;
-            font-weight: 700;
-        }
-        @media (max-width: 991.98px) {
-            .am-section .am-section-title { font-size: 36px; }
-        }
-        @media (max-width: 575.98px) {
-            .am-section .am-section-title { font-size: 28px; }
-        }
-        .am-section .am-section-subheading,
-        .am-section .am-section-subtitle,
-        .am-section .am-section-text {
-            color: var(--am-text, var(--am-text-default, inherit));
-        }
-        .am-section .am-section-card {
-            background-color: var(--am-card-bg, rgba(255, 255, 255, 0.1));
-            color: var(--am-card-text, inherit);
-        }
-        /* Beat theme `.section-pricing .pricing { background:#e2a83e }` so panel colours win */
-        .am-section.am-pricing-section .pricing.am-section-card {
-            background-color: var(--am-card-bg, rgba(255, 255, 255, 0.1)) !important;
-            color: var(--am-card-text, #fff);
-        }
-        .am-section.am-pricing-section .pricing.am-section-card h3,
-        .am-section.am-pricing-section .pricing.am-section-card p,
-        .am-section.am-pricing-section .pricing.am-section-card .price-text {
-            color: var(--am-card-text, #fff);
-        }
-        .am-section .am-section-card h3,
-        .am-section .am-section-card p,
-        .am-section .am-section-card .price-text {
-            color: var(--am-card-text, inherit);
-        }
-        /* "Mark as popular" plans get a brand-gold outline */
-        .pricing.is-popular {
-            border: 2px solid var(--am-gold, #e2a83e) !important;
-            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
-        }
-        .pricing.is-popular h3 {
-            color: var(--am-gold, #e2a83e);
-        }
-
-        /* Optional link wrapper for a service card: keeps the whole card
-           clickable without changing how `.feature` itself renders. */
-        .feature-link {
-            display: block;
-            color: inherit;
-            text-decoration: none;
-        }
-        .feature-link:hover {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        /* ── Service / feature icons: hover + brand colour ───────────── */
-        .feature .svg-wrap {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 68px;
-            height: 68px;
-            font-size: 38px;
-            line-height: 1;
-            border-radius: 16px;
-            background-color: var(--am-gold-soft);
-            color: var(--am-gold);
-            transition: background-color .35s ease, color .35s ease,
-                        box-shadow .35s ease, transform .35s ease;
-        }
-        /* On the dark "More Features" cards the icon sits on a subtle
-           translucent chip instead of the light-gold one. */
-        .feature.dark .svg-wrap {
-            background-color: rgba(255, 255, 255, 0.08);
-            color: var(--am-gold);
-            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-        }
-        .feature .svg-wrap img {
-            transition: transform .35s ease, filter .35s ease;
-        }
-        .feature:hover .svg-wrap {
-            background-color: #ffffff;
-            color: var(--am-purple);
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
-            transform: translateY(-4px) scale(1.06);
-        }
-        .feature:hover .svg-wrap svg,
-        .feature:hover .svg-wrap svg path {
-            color: var(--am-purple);
-            fill: currentColor;
-        }
-        .feature:hover .svg-wrap img {
-            transform: scale(1.08);
-        }
-        /* Uploaded (raster) icons cannot inherit `currentColor`, so the
-           brand colour is applied with a filter on hover instead. */
-        .feature:hover .svg-wrap img.am-icon-raster {
-            filter: brightness(0) saturate(100%) invert(16%) sepia(38%)
-                    saturate(3241%) hue-rotate(273deg) brightness(92%) contrast(101%);
-        }
-        .feature.dark:hover .svg-wrap {
-            background-color: #ffffff;
-            color: var(--am-purple);
-        }
-
-        /* ── Hero typography ─────────────────────────────────────────── */
-        .am-hero-title {
-            font-size: var(--am-hero-heading-size, 85px);
-            font-weight: 655;
-            line-height: 1;
-            margin-bottom: 0.5rem;
-        }
-        .am-hero-tagline {
-            font-size: var(--am-hero-tagline-size, 53px);
-            font-weight: 100;
-            color: #fff !important;
-            text-transform: none;
-            letter-spacing: 0;
-            margin-bottom: 1rem;
-        }
-        .am-hero-btn {
-            font-size: 14px !important;
-            padding: 12px 28px !important;
-        }
-        @media (max-width: 991.98px) {
-            .am-hero-title { font-size: calc(var(--am-hero-heading-size, 85px) * 0.66); }
-            .am-hero-tagline { font-size: calc(var(--am-hero-tagline-size, 53px) * 0.6); }
-        }
-        @media (max-width: 575.98px) {
-            .am-hero-title { font-size: calc(var(--am-hero-heading-size, 85px) * 0.47); }
-            .am-hero-tagline { font-size: calc(var(--am-hero-tagline-size, 53px) * 0.45); }
-        }
-
-        /* About Read More — solid brand fill */
-        .am-about-btn.btn-primary-gradient:after {
-            background-color: #290734;
-        }
-
-        /* Why block: independent section (no longer nested in Services),
-           so its background/heading colours cannot leak into Pricing. */
-        .am-why-section {
-            position: relative;
-            overflow: hidden;
-            isolation: isolate;
-        }
-        .am-services-section.section-3 {
-            padding-bottom: 7rem;
-        }
-        .am-services-section .features-wrap {
-            margin-bottom: 0;
-        }
-        .am-why-section .am-why-copy,
-        .am-why-section .text-wrap {
-            margin-right: 0 !important;
-            margin-left: 0 !important;
-            max-width: none;
-        }
-        .am-why-item {
-            font-size: 15px;
-            line-height: 1.7;
-            margin-bottom: 0;
-            color: var(--am-text, var(--am-text-default, #555));
-        }
-        .am-why-item strong {
-            color: var(--am-heading, var(--am-heading-default, #222));
-            display: inline;
-        }
-        .am-why-custom {
-            font-size: 15px;
-            line-height: 1.85;
-        }
-        .am-why-image {
-            width: 100%;
-            object-fit: cover;
-        }
-
-        /* Team: breathe away from the section above + card layout */
-        .section-6 .am-team-section {
-            margin-top: 3rem;
-            padding-bottom: 4rem;
-        }
-        .am-team-card {
-            text-align: left;
-        }
-        [dir="rtl"] .am-team-card { text-align: right; }
-        .am-team-photo {
-            margin-bottom: 1.25rem;
-            border-radius: 12px;
-            overflow: hidden;
-            max-height: 280px;
-        }
-        .am-team-photo img {
-            width: 100%;
-            height: 280px;
-            object-fit: cover;
-            display: block;
-        }
-
-        /* Footer — three-column layout */
-        .am-footer {
-            position: relative;
-            background-color: {% if site_settings %}{{ site_settings.footer_bg_color }}{% else %}#f7f4ef{% endif %};
-            padding: 4.5rem 0 2rem;
-            font-size: 15px;
-            color: #4a4a4a;
-        }
-        .am-footer-pattern {
-            position: absolute;
-            inset: 0;
-            background-image: url("{% static 'frontend/images/patterns/pattern-footer.png' %}");
-            background-size: 380px;
-            background-repeat: repeat;
-            opacity: 0.07;
-            pointer-events: none;
-        }
-        .am-footer-inner {
-            position: relative;
-            z-index: 1;
-        }
-        .am-footer-grid {
-            display: grid;
-            grid-template-columns: 1.1fr 1.4fr 1.5fr;
-            gap: 2rem;
-            align-items: start;
-        }
-        @media (max-width: 991.98px) {
-            .am-footer-grid {
-                grid-template-columns: 1fr;
-                gap: 2.5rem;
-                text-align: center;
-            }
-        }
-        .am-footer-brand {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 0.75rem;
-        }
-        @media (max-width: 991.98px) {
-            .am-footer-brand { align-items: center; }
-        }
-        .am-footer-brand img {
-            max-height: 64px;
-            width: auto;
-        }
-        .am-footer-brand-name {
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: #c4912e;
-            margin: 0;
-        }
-        .am-footer-col-title {
-            display: none;
-        }
-        .am-footer-links {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0.65rem 1.5rem;
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-        @media (max-width: 991.98px) {
-            .am-footer-links { display: inline-grid; text-align: left; }
-            [dir="rtl"] .am-footer-links { text-align: right; }
-        }
-        .am-footer-links a {
-            color: #4a4a4a;
-            text-decoration: none;
-            font-weight: 500;
-        }
-        .am-footer-links a:hover { color: #c4912e; }
-        .am-footer-contact {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem 1.25rem;
-        }
-        @media (max-width: 575.98px) {
-            .am-footer-contact { grid-template-columns: 1fr; }
-        }
-        .am-footer-contact-item {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            color: #4a4a4a;
-            text-decoration: none;
-            min-width: 0;
-        }
-        .am-footer-contact-item:hover { color: #c4912e; }
-        .am-footer-contact-icon {
-            flex-shrink: 0;
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            background: #c4912e;
-            color: #fff;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 16px;
-        }
-        .am-footer-contact-icon img {
-            width: 18px;
-            height: 18px;
-            object-fit: contain;
-        }
-        .am-footer-contact-text {
-            font-size: 14px;
-            line-height: 1.35;
-            word-break: break-word;
-        }
-        .am-footer-divider {
-            border: 0;
-            border-top: 1px solid rgba(196, 145, 46, 0.35);
-            margin: 2.5rem 0 1.25rem;
-        }
-        .am-footer-copy {
-            color: #6b6b6b;
-            font-size: 13px;
-            line-height: 1.6;
-            margin: 0;
-        }
-        .am-footer-copy small {
-            display: block;
-            margin-top: 0.25rem;
-            color: #8a8a8a;
-            font-size: 12px;
-        }
-        @media (max-width: 991.98px) {
-            .am-footer-copy { text-align: center; }
-        }
-
-        .am-footer-sep {
-            display: none;
-        }
-        @media (min-width: 992px) {
-            .am-footer-grid > * {
-                position: relative;
-            }
-            .am-footer-grid > *:not(:last-child)::after {
-                content: "";
-                position: absolute;
-                top: 0;
-                bottom: 0;
-                {% if is_rtl %}left{% else %}right{% endif %}: -1rem;
-                width: 1px;
-                background: rgba(196, 145, 46, 0.35);
-            }
-        }
-    </style>
     {% block extra_css %}{% endblock %}
 </head>
-<body>
+<body class="{% block body_class %}{% endblock %}">
 
     <!-- Toast Messages (language-aware, auto-dismiss) -->
     {% if messages %}
-    <style>
-        .fe-toast-container {
-            position: fixed;
-            top: 24px;
-            right: 24px;
-            z-index: 99999;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            max-width: 420px;
-            width: calc(100% - 48px);
-            {% if lang == 'ar' %}font-family: 'Cairo', sans-serif;{% elif lang == 'fa' %}font-family: 'Vazirmatn', sans-serif;{% else %}font-family: 'Montserrat', sans-serif;{% endif %}
-        }
-        [dir="rtl"] .fe-toast-container { right: auto; left: 24px; }
-        .fe-toast {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 16px 20px;
-            border-radius: 12px;
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.12);
-            animation: feSlideIn 0.35s ease;
-            transition: all 0.3s ease;
-            min-width: 280px;
-        }
-        .fe-toast.fe-hide { opacity: 0; transform: translateX(24px); }
-        [dir="rtl"] .fe-toast { animation: feSlideInRtl 0.35s ease; }
-        [dir="rtl"] .fe-toast.fe-hide { transform: translateX(-24px); }
-        .fe-toast-icon {
-            flex-shrink: 0;
-            width: 30px; height: 30px;
-            border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 16px; font-weight: 700;
-        }
-        .fe-toast-success .fe-toast-icon { background: #d1fae5; color: #059669; }
-        .fe-toast-error   .fe-toast-icon { background: #fee2e2; color: #dc2626; }
-        .fe-toast-warning .fe-toast-icon { background: #fef3c7; color: #d97706; }
-        .fe-toast-info    .fe-toast-icon { background: #dbeafe; color: #2563eb; }
-        .fe-toast-success { border-left: 4px solid #059669; }
-        .fe-toast-error   { border-left: 4px solid #dc2626; }
-        .fe-toast-info    { border-left: 4px solid #2563eb; }
-        [dir="rtl"] .fe-toast-success { border-left: none; border-right: 4px solid #059669; }
-        [dir="rtl"] .fe-toast-error   { border-left: none; border-right: 4px solid #dc2626; }
-        [dir="rtl"] .fe-toast-info    { border-left: none; border-right: 4px solid #2563eb; }
-        .fe-toast-message { flex: 1; font-size: 0.9rem; font-weight: 500; color: #1e293b; line-height: 1.5; }
-        .fe-toast-close {
-            background: none; border: none; color: #94a3b8; cursor: pointer;
-            font-size: 18px; padding: 0; line-height: 1; transition: color 0.2s;
-        }
-        .fe-toast-close:hover { color: #475569; }
-        @keyframes feSlideIn { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
-        @keyframes feSlideInRtl { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
-    </style>
     <div class="fe-toast-container" id="feToastContainer">
         {% for message in messages %}
         <div class="fe-toast fe-toast-{{ message.tags|default:'info' }}" id="fe-toast-{{ forloop.counter }}">
@@ -521,7 +68,7 @@
                 {% if message.tags == 'success' %}&#10003;{% elif message.tags == 'error' %}&#10007;{% elif message.tags == 'warning' %}!{% else %}i{% endif %}
             </div>
             <div class="fe-toast-message">{{ message }}</div>
-            <button class="fe-toast-close" onclick="this.parentElement.remove()">&#10005;</button>
+            <button class="fe-toast-close" onclick="this.parentElement.remove()" aria-label="{% tr 'Close' 'بستن' 'إغلاق' %}">&#10005;</button>
         </div>
         {% endfor %}
     </div>
@@ -532,32 +79,34 @@
                     t.classList.add('fe-hide');
                     setTimeout(function() { t.remove(); }, 300);
                 });
-            }, 5000);
+            }, 6000);
         })();
     </script>
     {% endif %}
 
-    <div class="site-mobile-menu site-navbar-target">
+    <div class="site-mobile-menu site-navbar-target" id="amMobileMenu">
         <div class="site-mobile-menu-header">
-            <div class="site-mobile-menu-close">
-                <span class="icofont-close js-menu-toggle"></span>
+            <div class="site-mobile-menu-close js-menu-toggle" role="button" tabindex="0" aria-label="{% tr 'Close menu' 'بستن منو' 'إغلاق القائمة' %}">
+                <span class="icofont-close"></span>
             </div>
         </div>
-        <div class="site-mobile-menu-body"></div>
+        <div class="site-mobile-menu-body">
+            <ul class="am-mobile-nav" id="amMobileNavList"></ul>
+        </div>
     </div>
 
-    <nav class="site-nav">
+    <nav class="site-nav" id="amSiteNav">
         <div class="container">
             <div class="site-navigation">
-                <a href="{% url 'frontend_home' %}" class="logo m-0">
+                <a href="{% url 'frontend_home' %}" class="logo m-0" aria-label="{% tr 'AM Business — Home' 'ای ام بیزینس — خانه' 'إي إم بيزنس — الرئيسية' %}">
                     {% if site_settings and site_settings.logo %}
-                        <img src="{{ site_settings.logo.url }}" alt="{{ site_settings.site_name_en }}" style="height:40px">
+                        <img src="{{ site_settings.logo.url }}" alt="{% site_field 'site_name' %}">
                     {% else %}
                         {% site_name %}
                     {% endif %}
                 </a>
 
-                <ul class="js-clone-nav d-none d-lg-inline-block text-start site-menu float-end">
+                <ul class="js-clone-nav d-none d-lg-inline-block text-start site-menu float-end" id="amMainNav">
                     {% for item in nav_items %}
                         <li class="{% if item.children.all %}has-children{% endif %}">
                             <a href="{% if item.url != '#' %}{{ item.url }}{% else %}#{% endif %}">{% get_nav_title item %}</a>
@@ -570,25 +119,15 @@
                             {% endif %}
                         </li>
                     {% empty %}
-                        {% if lang == 'ar' %}
-                        <li><a href="{% url 'frontend_home' %}">الرئيسية</a></li>
-                        <li><a href="{% url 'frontend_services' %}">الخدمات</a></li>
-                        <li><a href="{% url 'frontend_about' %}">من نحن</a></li>
-                        <li><a href="{% url 'frontend_contact' %}">اتصل بنا</a></li>
-                        {% elif lang == 'fa' %}
-                        <li><a href="{% url 'frontend_home' %}">خانه</a></li>
-                        <li><a href="{% url 'frontend_services' %}">خدمات</a></li>
-                        <li><a href="{% url 'frontend_about' %}">درباره ما</a></li>
-                        <li><a href="{% url 'frontend_contact' %}">تماس با ما</a></li>
-                        {% else %}
-                        <li><a href="{% url 'frontend_home' %}">Home</a></li>
-                        <li><a href="{% url 'frontend_services' %}">Services</a></li>
-                        <li><a href="{% url 'frontend_about' %}">About</a></li>
-                        <li><a href="{% url 'frontend_contact' %}">Contact Us</a></li>
-                        {% endif %}
+                        <li><a href="{% url 'frontend_home' %}">{% tr "Home" "خانه" "الرئيسية" %}</a></li>
+                        <li><a href="{% url 'frontend_about' %}">{% tr "About" "درباره ما" "من نحن" %}</a></li>
+                        <li><a href="{% url 'frontend_services' %}">{% tr "Services" "خدمات" "الخدمات" %}</a></li>
+                        <li><a href="{% url 'frontend_solutions' %}">{% tr "Solutions" "راهکارها" "الحلول" %}</a></li>
+                        <li><a href="{% url 'frontend_work' %}">{% tr "Work" "نمونه‌کارها" "أعمالنا" %}</a></li>
+                        <li><a href="{% url 'frontend_contact' %}">{% tr "Contact" "تماس" "اتصل بنا" %}</a></li>
                     {% endfor %}
-                    <li class="has-children">
-                        <a href="#">{% lang_name %}</a>
+                    <li class="has-children am-lang-switch">
+                        <a href="#" aria-haspopup="true" aria-expanded="false">{% lang_name %}</a>
                         <ul class="dropdown">
                             {% for language in languages %}
                             <li><a href="{% url 'set_language' language.code %}">{{ language.flag }} {{ language.native }}</a></li>
@@ -597,7 +136,13 @@
                     </li>
                 </ul>
 
-                <a href="#" class="burger ms-auto site-menu-toggle mt-2 js-menu-toggle d-inline-block d-lg-none light" data-toggle="collapse" data-target="#main-navbar">
+                <!-- Handoff: the header button must link straight to the
+                     Project Discussion form, not to the Home page. -->
+                <a href="{% url 'frontend_contact' %}#project-discussion" class="am-btn am-btn--gold am-header-cta d-none d-lg-inline-block">
+                    {% tr "Discuss Your Project" "گفتگوی پروژه" "ناقش مشروعك" %}
+                </a>
+
+                <a href="#" class="burger ms-auto site-menu-toggle mt-2 js-menu-toggle d-inline-block d-lg-none light" data-toggle="collapse" data-target="#main-navbar" aria-label="{% tr 'Open menu' 'باز کردن منو' 'فتح القائمة' %}">
                     <span></span>
                 </a>
             </div>
@@ -606,40 +151,8 @@
 
     {% block content %}{% endblock %}
 
-    <!-- Newsletter -->
-    {% block newsletter %}
-    {% with s=sections.newsletter %}
-    <div class="section section-contact m-md-5 px-md-5 am-section am-newsletter-section" style="background-color:{% sec_bg_color s '#efefef' %};{% if s.background_image %}background-image:url('{{ s.background_image.url }}');background-size:cover;background-position:center;{% endif %}--am-heading-default:#222222;--am-text-default:#666666;{% sec_bg_style s %}">
-        {% if s.background_image %}<div class="am-section-bg" style="background-image:url('{{ s.background_image.url }}');"></div>{% endif %}
-        {% if s.overlay and s.overlay_opacity %}<div class="am-section-overlay"></div>{% endif %}
-        <div class="container am-section-inner">
-            <h2 class="am-section-title">{% sec_text s "title" "Subscribe to Newsletter" "عضویت در خبرنامه" "الاشتراك في النشرة البريدية" %}</h2>
-            <p class="am-section-subtitle">{% sec_text s "subtitle" "Stay updated with our latest news" "از آخرین اخبار ما باخبر شوید" "ابقَ على اطلاع بآخر أخبارنا" %}</p>
-            <form action="{% url 'frontend_newsletter_subscribe' %}" method="post" class="form-contact">
-                {% csrf_token %}
-                <div class="row">
-                    <div class="col-sm-4 col-md-4 col-lg-4">
-                        <div class="form-group">
-                            <input type="text" name="name" class="form-control" placeholder="{% tr 'Your name' 'نام شما' 'اسمك' %}" required>
-                        </div>
-                    </div>
-                    <div class="col-sm-4 col-md-4 col-lg-4">
-                        <div class="form-group">
-                            <input type="email" name="email" class="form-control" placeholder="{% tr 'Your email' 'ایمیل شما' 'بريدك الإلكتروني' %}" required>
-                        </div>
-                    </div>
-                    <div class="col-sm-4 col-md-4 col-lg-4">
-                        <input type="submit" class="btn btn-black btn-block" value="{% tr 'Subscribe' 'عضویت' 'اشترك' %}">
-                    </div>
-                </div>
-            </form>
-        </div>
-    </div>
-    {% endwith %}
-    {% endblock newsletter %}
-
     <!-- Footer -->
-    <div class="am-footer">
+    <footer class="am-footer">
         {% if site_settings.footer_show_pattern %}<div class="am-footer-pattern" aria-hidden="true"></div>{% endif %}
         <div class="container am-footer-inner">
             <div class="am-footer-grid">
@@ -648,83 +161,90 @@
                     <img src="{{ site_settings.logo.url }}" alt="{% site_name %}">
                     {% endif %}
                     <p class="am-footer-brand-name">{% site_name %}</p>
+                    <p class="am-footer-tagline">{% tr "From Vision to Success." "از چشم‌انداز تا موفقیت." "من الرؤية إلى النجاح." %}</p>
+                    <div class="am-footer-social">
+                        {% if site_settings %}
+                        {% if site_settings.footer_linkedin %}
+                        <a href="https://linkedin.com/company/{{ site_settings.footer_linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn"><span class="icon-linkedin"></span></a>
+                        {% endif %}
+                        {% if site_settings.footer_instagram %}
+                        <a href="https://instagram.com/{{ site_settings.footer_instagram }}" target="_blank" rel="noopener" aria-label="Instagram"><span class="icon-instagram"></span></a>
+                        {% endif %}
+                        {% if site_settings.footer_whatsapp %}
+                        <a href="https://wa.me/{{ site_settings.footer_whatsapp|cut:' '|cut:'+' }}" target="_blank" rel="noopener" aria-label="WhatsApp"><span class="icon-whatsapp"></span></a>
+                        {% endif %}
+                        {% endif %}
+                        {% for social in social_links %}
+                        <a href="{{ social.url }}" target="_blank" rel="noopener" aria-label="{{ social.platform }}"><span class="{{ social.icon_class|default:'icon-globe' }}"></span></a>
+                        {% endfor %}
+                    </div>
                 </div>
 
                 <div>
+                    <h2 class="am-footer-col-title">{% tr "Explore" "کاوش" "استكشف" %}</h2>
                     <ul class="am-footer-links">
                         {% for item in nav_items %}
                         <li><a href="{% if item.url != '#' %}{{ item.url }}{% else %}#{% endif %}">{% get_nav_title item %}</a></li>
                         {% empty %}
+                        <li><a href="{% url 'frontend_home' %}">{% tr "Home" "خانه" "الرئيسية" %}</a></li>
                         <li><a href="{% url 'frontend_about' %}">{% tr "About" "درباره ما" "من نحن" %}</a></li>
-                        <li><a href="{% url 'frontend_contact' %}">{% tr "Contact" "تماس" "اتصل بنا" %}</a></li>
                         <li><a href="{% url 'frontend_services' %}">{% tr "Services" "خدمات" "الخدمات" %}</a></li>
+                        <li><a href="{% url 'frontend_solutions' %}">{% tr "Solutions" "راهکارها" "الحلول" %}</a></li>
+                        <li><a href="{% url 'frontend_work' %}">{% tr "Work" "نمونه‌کارها" "أعمالنا" %}</a></li>
+                        <li><a href="{% url 'frontend_contact' %}">{% tr "Contact" "تماس" "اتصل بنا" %}</a></li>
                         {% endfor %}
                     </ul>
                 </div>
 
-                <div class="am-footer-contact">
-                    {% if site_settings %}
-                    {% if site_settings.footer_phone %}
-                    <a class="am-footer-contact-item" href="tel:{{ site_settings.footer_phone|cut:' ' }}">
-                        <span class="am-footer-contact-icon"><span class="icon-phone"></span></span>
-                        <span class="am-footer-contact-text">{{ site_settings.footer_phone }}</span>
-                    </a>
-                    {% endif %}
-                    {% if site_settings.footer_email %}
-                    <a class="am-footer-contact-item" href="mailto:{{ site_settings.footer_email }}">
-                        <span class="am-footer-contact-icon"><span class="icon-envelope"></span></span>
-                        <span class="am-footer-contact-text">{{ site_settings.footer_email }}</span>
-                    </a>
-                    {% endif %}
-                    {% if site_settings.footer_instagram %}
-                    <a class="am-footer-contact-item" href="https://instagram.com/{{ site_settings.footer_instagram }}" target="_blank" rel="noopener">
-                        <span class="am-footer-contact-icon"><span class="icon-instagram"></span></span>
-                        <span class="am-footer-contact-text">@{{ site_settings.footer_instagram }}</span>
-                    </a>
-                    {% endif %}
-                    {% if site_settings.footer_location %}
-                    <a class="am-footer-contact-item" href="https://maps.google.com/?q={{ site_settings.footer_location|urlencode }}" target="_blank" rel="noopener">
-                        <span class="am-footer-contact-icon"><span class="icon-pin_drop"></span></span>
-                        <span class="am-footer-contact-text">{{ site_settings.footer_location }}</span>
-                    </a>
-                    {% endif %}
-                    {% if site_settings.footer_linkedin %}
-                    <a class="am-footer-contact-item" href="https://linkedin.com/company/{{ site_settings.footer_linkedin }}" target="_blank" rel="noopener">
-                        <span class="am-footer-contact-icon"><span class="icon-linkedin"></span></span>
-                        <span class="am-footer-contact-text">{{ site_settings.footer_linkedin }}</span>
-                    </a>
-                    {% endif %}
-                    {% if site_settings.footer_whatsapp %}
-                    <a class="am-footer-contact-item" href="https://wa.me/{{ site_settings.footer_whatsapp|cut:' '|cut:'+' }}" target="_blank" rel="noopener">
-                        <span class="am-footer-contact-icon"><span class="icon-whatsapp"></span></span>
-                        <span class="am-footer-contact-text">{{ site_settings.footer_whatsapp }}</span>
-                    </a>
-                    {% endif %}
-                    {% endif %}
+                <div>
+                    <h2 class="am-footer-col-title">{% tr "Contact" "تماس" "اتصل بنا" %}</h2>
+                    <div class="am-footer-contact">
+                        {% if site_settings %}
+                        {% if site_settings.footer_location %}
+                        <div class="am-footer-contact-item">
+                            <span class="am-footer-contact-icon"><span class="icon-pin_drop"></span></span>
+                            <span class="am-footer-contact-text">{{ site_settings.footer_location }}</span>
+                        </div>
+                        {% endif %}
+                        {% if site_settings.footer_phone %}
+                        <a class="am-footer-contact-item" href="tel:{{ site_settings.footer_phone|cut:' ' }}">
+                            <span class="am-footer-contact-icon"><span class="icon-phone"></span></span>
+                            <span class="am-footer-contact-text">{{ site_settings.footer_phone }}</span>
+                        </a>
+                        {% endif %}
+                        {% if site_settings.footer_email %}
+                        <a class="am-footer-contact-item" href="mailto:{{ site_settings.footer_email }}">
+                            <span class="am-footer-contact-icon"><span class="icon-envelope"></span></span>
+                            <span class="am-footer-contact-text">{{ site_settings.footer_email }}</span>
+                        </a>
+                        {% endif %}
+                        {% endif %}
+                    </div>
                 </div>
             </div>
 
-            <hr class="am-footer-divider">
-            <p class="am-footer-copy">
-                &copy; {% now "Y" %} {% site_field "copyright_text" as footer_copyright %}{{ footer_copyright|default:"AM Business" }}
-                <small>{% tr "We love our users!" "ما کاربرانمان را دوست داریم!" "نحن نحب مستخدمينا!" %}</small>
-            </p>
+            <div class="am-footer-bottom">
+                <p class="am-footer-copy">
+                    &copy; {% now "Y" %} {% site_field "copyright_text" as footer_copyright %}{{ footer_copyright|default:"AM Business" }}
+                </p>
+                <ul class="am-footer-legal">
+                    <li><a href="{% url 'frontend_page' 'privacy' %}">{% tr "Privacy Policy" "حریم خصوصی" "سياسة الخصوصية" %}</a></li>
+                    <li><a href="{% url 'frontend_page' 'terms' %}">{% tr "Terms" "شرایط" "الشروط" %}</a></li>
+                </ul>
+            </div>
         </div>
-    </div>
+    </footer>
 
-    <!-- Preloader -->
-    <div id="overlayer"></div>
-    <div class="loader">
-        <div class="spinner-border" role="status">
-            <span class="visually-hidden">{% tr "Loading..." "در حال بارگذاری..." "جارٍ التحميل..." %}</span>
-        </div>
+    <!-- Sticky mobile action bar -->
+    {% block mobile_bar %}
+    <div class="am-mobile-bar" id="amMobileBar">
+        <a href="{% url 'frontend_contact' %}#project-discussion" class="am-btn am-btn--gold">{% tr "Discuss Your Project" "گفتگوی پروژه" "ناقش مشروعك" %}</a>
+        <a href="tel:{{ site_settings.footer_phone|default:'' }}" class="am-btn am-btn--outline">{% tr "Call" "تماس" "اتصل" %}</a>
     </div>
+    {% endblock %}
 
-    <script src="{% static 'frontend/js/bootstrap.bundle.min.js' %}"></script>
-    <script src="{% static 'frontend/js/tiny-slider.js' %}"></script>
-    <script src="{% static 'frontend/js/aos.js' %}"></script>
-    <script src="{% static 'frontend/js/navbar.js' %}"></script>
-    <script src="{% static 'frontend/js/custom.js' %}"></script>
+    <script defer src="{% static 'frontend/js/bootstrap.bundle.min.js' %}"></script>
+    <script defer src="{% static 'frontend/js/navbar.js' %}"></script>
     {% block extra_js %}{% endblock %}
 </body>
 </html>

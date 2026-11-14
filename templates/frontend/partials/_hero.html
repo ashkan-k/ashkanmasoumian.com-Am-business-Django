@@ -1,0 +1,46 @@
+{% load i18n_custom %}
+{% comment %}
+Page hero — used by every interior page.
+
+Context:
+  hero        — HeroSection row for this page (may be None)
+  eyebrow     — small label above the title
+  title       — the H1
+  tagline     — supporting paragraph
+  meta        — optional list of short labels shown under a hairline
+  compact     — True for interior pages (shorter hero)
+{% endcomment %}
+<section class="am-hero {% if compact %}am-hero--compact{% endif %}"
+         {% if hero and hero.background_image %}
+         style="background-image:url('{{ hero.background_image.url }}')"
+         {% endif %}>
+    {% if hero and hero.background_image %}
+    <div class="am-section-bg" style="background-image:url('{{ hero.background_image.url }}');"></div>
+    {% endif %}
+    <div class="container am-section-inner">
+        <div class="am-hero__inner">
+            {% if eyebrow %}
+            <span class="am-hero__eyebrow">{{ eyebrow }}</span>
+            {% endif %}
+            <h1 class="am-hero__title">{{ title }}</h1>
+            {% if tagline %}
+            <p class="am-hero__tagline">{{ tagline }}</p>
+            {% endif %}
+            {% if cta_text %}
+            <div class="am-hero__actions">
+                <a href="{{ cta_url|default:'#' }}" class="am-btn am-btn--gold">{{ cta_text }}</a>
+                {% if secondary_cta_text %}
+                <a href="{{ secondary_cta_url|default:'#' }}" class="am-btn am-btn--outline">{{ secondary_cta_text }}</a>
+                {% endif %}
+            </div>
+            {% endif %}
+            {% if meta %}
+            <div class="am-hero__meta">
+                {% for item in meta %}
+                <span class="am-hero__meta-item"><span class="am-hero__meta-dot"></span>{{ item }}</span>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>

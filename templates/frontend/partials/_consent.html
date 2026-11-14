@@ -1,0 +1,10 @@
+{% load i18n_custom %}
+{% comment %}Consent checkbox + link to the real Privacy Policy page.{% endcomment %}
+<div class="am-consent{% if field.errors %} has-error{% endif %}">
+    {{ field }}
+    <label for="{{ field.id_for_label }}">
+        {{ field.label }}
+        <a href="{% url 'frontend_page' 'privacy' %}" target="_blank" rel="noopener">{% tr "Privacy Policy" "سیاست حفظ حریم خصوصی" "سياسة الخصوصية" %}</a>
+    </label>
+</div>
+{% if field.errors %}<ul class="am-errorlist">{% for error in field.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}

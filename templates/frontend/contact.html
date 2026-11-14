@@ -1,105 +1,295 @@
 {% extends "frontend/base.html" %}
 {% load static i18n_custom %}
 
+{% block body_class %}am-page-contact has-mobile-bar{% endblock %}
+
 {% block content %}
-{% if hero %}
-<div class="hero v-h-full overlay" style="background-image: url('{% if hero.background_image %}{{ hero.background_image.url }}{% else %}{% static 'frontend/images/bg_hero.jpg' %}{% endif %}')">
-    <div class="container">
-        <div class="row align-items-center v-h-full">
-            <div class="col-lg-10 col-xxl-6 text-center mx-auto">
-                <h1 class="heading-2 text-white mb-4" data-aos="fade-up">{% get_heading hero %}</h1>
-                {% get_subheading hero as sub %}{% if sub %}
-                <p class="subheading text-white mb-5" data-aos="fade-up" data-aos-delay="100">{{ sub }}</p>{% endif %}
-            </div>
+{% txt "contact.paths" as paths %}
+{% txt "contact.build_steps" as build_steps %}
+{% txt "contact.next_steps" as next_steps %}
+{% txt "common.btn_discuss" as btn_discuss %}
+{% txt "common.btn_build" as btn_build %}
+{% txt "common.privacy_microcopy" as privacy_microcopy %}
+{% txt "contact.direct_location" as direct_location %}
+
+<!-- ══════════════ 01 — HERO ══════════════ -->
+<section class="am-hero am-hero--compact">
+    <div class="container am-section-inner">
+        <div class="am-hero__inner">
+            <span class="am-hero__eyebrow">{% txt "contact.hero_eyebrow" %}</span>
+            <h1 class="am-hero__title">{% txt "contact.hero_title" %}</h1>
+            <p class="am-lead" style="max-width:880px;margin-top:1.5rem;">{% txt "contact.hero_p1" %}</p>
+            <p class="am-lead" style="max-width:880px;">{% txt "contact.hero_p2" %}</p>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ 02 — THREE ROUTES ══════════════ -->
+<section class="am-section am-surface-deep am-section--ruled" id="three-paths">
+    <div class="container am-section-inner">
+        <div class="am-section-head">
+            <span class="am-eyebrow">{% txt "contact.paths_title" %}</span>
+            <h2 class="am-section-title am-section-title--wide">{% txt "contact.paths_title" %}</h2>
+        </div>
+        <div class="am-paths">
+            {% for path in paths %}
+            <article class="am-path">
+                <span class="am-path__num">{{ path.num }}</span>
+                <h3 class="am-path__title">{{ path.name }}</h3>
+                <p class="am-path__text">{{ path.text }}</p>
+                <a href="#{{ path.anchor }}" class="am-textlink">{{ path.link }} &rarr;</a>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% if contact_success %}
+<div class="container am-mt-3">
+    <div class="am-success" role="status">
+        <div class="am-success__icon">&#10003;</div>
+        <div>
+            <p class="am-success__title">{% txt "contact.success_title" %}</p>
+            <p class="am-success__text">{% txt "contact.success_text" %}</p>
         </div>
     </div>
 </div>
 {% endif %}
 
-<div class="section section-contact m-md-5 px-md-5">
-    <div class="container">
-        <h2>{% tr "Any question? Fill the contact form" "سوالی دارید؟ فرم تماس را پر کنید" "هل لديك سؤال؟ املأ نموذج التواصل" %}</h2>
-        <p class="mb-4">{% tr "Send us a message" "پیامی برای ما بفرستید" "أرسل لنا رسالة" %}</p>
-        <form action="{% url 'frontend_contact' %}" method="post" class="form-contact">
-            {% csrf_token %}
-            <div class="row">
-                <div class="col-lg-6"><div class="form-group">
-                    <input type="text" name="name" class="form-control" placeholder="{% tr 'Your name' 'نام شما' 'اسمك' %}" required>
-                </div></div>
-                <div class="col-lg-6"><div class="form-group">
-                    <input type="email" name="email" class="form-control" placeholder="{% tr 'Your email' 'ایمیل شما' 'بريدك الإلكتروني' %}" required>
-                </div></div>
-            </div>
-            <div class="col-lg-12"><div class="form-group">
-                <input type="text" name="subject" class="form-control" placeholder="{% tr 'Subject' 'موضوع' 'الموضوع' %}">
-            </div></div>
-            <div class="col-lg-12"><div class="form-group">
-                <textarea name="message" rows="10" class="form-control" placeholder="{% tr 'Your message' 'پیام شما' 'رسالتك' %}" required></textarea>
-            </div></div>
-            <div class="col-lg-6">
-                <input type="submit" class="btn btn-black" value="{% tr 'Send message' 'ارسال پیام' 'إرسال الرسالة' %}">
-            </div>
-        </form>
-    </div>
-</div>
+<!-- ══════════════ 03 — PROJECT DISCUSSION ══════════════ -->
+<section class="am-section am-surface-darker" id="project-discussion">
+    <div class="container am-section-inner" style="max-width:960px;">
+        <div class="am-form-shell">
+            <span class="am-eyebrow">{% tr "Route 01" "مسیر ۰۱" "المسار ٠١" %}</span>
+            <h2 class="am-form-title">{% txt "contact.project_title" %}</h2>
+            <p class="am-form-intro">{% txt "contact.project_intro" %}</p>
 
-{% comment %}Contact details from Site Settings. Skipped when none are filled.{% endcomment %}
-{% site_field "address" as contact_address %}
-{% if site_settings.phone or site_settings.email or contact_address %}
-<div class="section pt-0 m-md-5 px-md-5" style="margin-top:0;">
-    <div class="container">
-        <div class="row">
-            {% if site_settings.phone %}
-            <div class="col-lg-4 mb-4 mb-lg-0">
-                <div class="box-white h-100 text-center" style="padding:32px 24px;">
-                    <span class="icon-phone" style="font-size:26px;color:#e2a83e;"></span>
-                    <h4 class="mt-3 mb-2">{% tr "Call us" "تماس تلفنی" "اتصل بنا" %}</h4>
-                    <p class="mb-0"><a href="tel:{{ site_settings.phone|cut:' ' }}">{{ site_settings.phone }}</a></p>
+            <form method="post" action="{% url 'frontend_submit_project_discussion' %}" novalidate>
+                {% csrf_token %}
+                {% if project_form.non_field_errors %}
+                <ul class="am-errorlist am-mb-2">{% for error in project_form.non_field_errors %}<li>{{ error }}</li>{% endfor %}</ul>
+                {% endif %}
+
+                <div class="am-field--row">
+                    {% include "frontend/partials/_field.html" with field=project_form.name %}
+                    {% include "frontend/partials/_field.html" with field=project_form.company %}
                 </div>
-            </div>
-            {% endif %}
-            {% if site_settings.email %}
-            <div class="col-lg-4 mb-4 mb-lg-0">
-                <div class="box-white h-100 text-center" style="padding:32px 24px;">
-                    <span class="icon-envelope" style="font-size:26px;color:#e2a83e;"></span>
-                    <h4 class="mt-3 mb-2">{% tr "Email us" "ارسال ایمیل" "أرسل بريدًا" %}</h4>
-                    <p class="mb-0"><a href="mailto:{{ site_settings.email }}">{{ site_settings.email }}</a></p>
+                <div class="am-field--row">
+                    {% include "frontend/partials/_field.html" with field=project_form.role %}
+                    {% include "frontend/partials/_field.html" with field=project_form.email %}
                 </div>
-            </div>
-            {% endif %}
-            {% if contact_address %}
-            <div class="col-lg-4">
-                <div class="box-white h-100 text-center" style="padding:32px 24px;">
-                    <span class="icon-pin_drop" style="font-size:26px;color:#e2a83e;"></span>
-                    <h4 class="mt-3 mb-2">{% tr "Visit us" "آدرس ما" "زورونا" %}</h4>
-                    <p class="mb-0">{{ contact_address }}</p>
+                <div class="am-field--row">
+                    {% include "frontend/partials/_field.html" with field=project_form.country_code %}
+                    {% include "frontend/partials/_field.html" with field=project_form.phone %}
                 </div>
-            </div>
-            {% endif %}
+                <div class="am-field--row">
+                    {% include "frontend/partials/_field.html" with field=project_form.country %}
+                    {% include "frontend/partials/_field.html" with field=project_form.website %}
+                </div>
+
+                {% include "frontend/partials/_field.html" with field=project_form.goal %}
+                {% include "frontend/partials/_checkgroup.html" with field=project_form.needs columns="3" %}
+
+                <div class="am-field--row">
+                    {% include "frontend/partials/_field.html" with field=project_form.engagement %}
+                    {% include "frontend/partials/_field.html" with field=project_form.timeline %}
+                </div>
+
+                {% include "frontend/partials/_field.html" with field=project_form.notes %}
+                {% include "frontend/partials/_consent.html" with field=project_form.consent %}
+                {{ project_form.website_url }}
+                <p class="am-scope__text" style="font-size:12px;margin:0 0 1.25rem;">{{ privacy_microcopy }}</p>
+                <button type="submit" class="am-btn am-btn--gold am-btn--block">{% txt "common.btn_discuss_my_project" %}</button>
+            </form>
         </div>
     </div>
-</div>
-{% endif %}
+</section>
 
-{% if testimonials %}
-<div class="section section-6 half-overlay">
-    <div class="container">
-        <div class="box-white"><div class="row"><div class="col-lg-7 mx-auto text-center">
-            <h3 class="subheading">{% tr "Testimonials" "نظرات" "الشهادات" %}</h3>
-            <h2 class="heading mb-5">{% tr "People Says..." "مشتریان چه می‌گویند..." "ماذا يقول عملاؤنا..." %}</h2>
-            <div class="testimonial-wrap"><div id="testimonial">
-                {% for t in testimonials %}
-                <div><div class="item-testimonial">
-                    <blockquote class="mb-4">{% get_quote t %}</blockquote>
-                    <div class="bio-pic">
-                        {% if t.author_image %}<img src="{{ t.author_image.url }}" alt="{{ t.author_name }}" class="img-fluid mb-2">{% endif %}
-                        <div><strong class="d-block">{{ t.author_name }}</strong><span class="d-block">{% get_role t %}</span></div>
-                    </div>
-                </div></div>
+<!-- ══════════════ 04 — BUILD YOUR REQUEST ══════════════ -->
+<section class="am-section am-surface-deep am-section--ruled" id="build-request">
+    <div class="container am-section-inner" style="max-width:960px;">
+        <div class="am-form-shell">
+            <span class="am-eyebrow">{% tr "Route 02" "مسیر ۰۲" "المسار ٠٢" %}</span>
+            <h2 class="am-form-title">{% txt "contact.build_title" %}</h2>
+            <p class="am-form-intro">{% txt "contact.build_intro" %}</p>
+
+            <ul class="am-steps-nav">
+                {% for step in build_steps %}
+                <li class="am-steps-nav__item{% if forloop.first %} is-active{% endif %}">
+                    <span class="am-steps-nav__num">{{ step.num }}</span>{{ step.label }}
+                </li>
                 {% endfor %}
-            </div></div>
-        </div></div></div>
+            </ul>
+
+            <form method="post" action="{% url 'frontend_submit_build_request' %}" novalidate>
+                {% csrf_token %}
+                {% if build_form.non_field_errors %}
+                <ul class="am-errorlist am-mb-2">{% for error in build_form.non_field_errors %}<li>{{ error }}</li>{% endfor %}</ul>
+                {% endif %}
+
+                <fieldset class="am-fieldset">
+                    <legend class="am-fieldset__legend">{% tr "Step 1 — Engagement Type" "گام ۱ — نوع همکاری" "الخطوة ١ — نوع التعاقد" %}</legend>
+                    {% include "frontend/partials/_field.html" with field=build_form.engagement %}
+                    <p class="am-scope__text" style="font-size:12px;">{% txt "contact.build_step1" %}</p>
+                </fieldset>
+
+                <fieldset class="am-fieldset">
+                    <legend class="am-fieldset__legend">{% tr "Step 2 — Divisions" "گام ۲ — بخشها" "الخطوة ٢ — الأقسام" %}</legend>
+                    {% include "frontend/partials/_checkgroup.html" with field=build_form.divisions columns="2" %}
+                </fieldset>
+
+                <fieldset class="am-fieldset">
+                    <legend class="am-fieldset__legend">{% tr "Step 3 — Select Services" "گام ۳ — انتخاب خدمات" "الخطوة ٣ — اختيار الخدمات" %}</legend>
+                    {% include "frontend/partials/_service_groups.html" with field=build_form %}
+                </fieldset>
+
+                <fieldset class="am-fieldset">
+                    <legend class="am-fieldset__legend">{% tr "Step 4 — Quantity / Scope" "گام ۴ — تعداد / دامنه" "الخطوة ٤ — الكمية / النطاق" %}</legend>
+                    <p class="am-scope__text" style="font-size:13px;">{% txt "contact.build_scope_hint" %}</p>
+                    <p class="am-scope__text" style="font-size:13px;">{% txt "contact.build_free_text_hint" %}</p>
+                    {% include "frontend/partials/_field.html" with field=build_form.scope %}
+                </fieldset>
+
+                <fieldset class="am-fieldset">
+                    <legend class="am-fieldset__legend">{% tr "Step 5 — Contact" "گام ۵ — اطلاعات تماس" "الخطوة ٥ — بيانات التواصل" %}</legend>
+                    <div class="am-field--row">
+                        {% include "frontend/partials/_field.html" with field=build_form.name %}
+                        {% include "frontend/partials/_field.html" with field=build_form.company %}
+                    </div>
+                    <div class="am-field--row">
+                        {% include "frontend/partials/_field.html" with field=build_form.role %}
+                        {% include "frontend/partials/_field.html" with field=build_form.email %}
+                    </div>
+                    <div class="am-field--row">
+                        {% include "frontend/partials/_field.html" with field=build_form.country_code %}
+                        {% include "frontend/partials/_field.html" with field=build_form.phone %}
+                    </div>
+                    <div class="am-field--row">
+                        {% include "frontend/partials/_field.html" with field=build_form.country %}
+                        {% include "frontend/partials/_field.html" with field=build_form.website %}
+                    </div>
+                    {% include "frontend/partials/_field.html" with field=build_form.timeline %}
+                    {% include "frontend/partials/_field.html" with field=build_form.notes %}
+                </fieldset>
+
+                {% include "frontend/partials/_consent.html" with field=build_form.consent %}
+                {{ build_form.website_url }}
+                <p class="am-scope__text" style="font-size:12px;margin:0 0 1.25rem;">{{ privacy_microcopy }}</p>
+                <button type="submit" class="am-btn am-btn--gold am-btn--block">{% txt "common.btn_request_proposal" %}</button>
+            </form>
+        </div>
     </div>
-</div>
-{% endif %}
+</section>
+
+<!-- ══════════════ 05 — GENERAL CONTACT ══════════════ -->
+<section class="am-section am-surface-darker" id="general-contact">
+    <div class="container am-section-inner" style="max-width:960px;">
+        <div class="am-form-shell">
+            <span class="am-eyebrow">{% tr "Route 03" "مسیر ۰۳" "المسار ٠٣" %}</span>
+            <h2 class="am-form-title">{% txt "contact.general_title" %}</h2>
+
+            <form method="post" action="{% url 'frontend_submit_general_contact' %}" novalidate>
+                {% csrf_token %}
+                {% if general_form.non_field_errors %}
+                <ul class="am-errorlist am-mb-2">{% for error in general_form.non_field_errors %}<li>{{ error }}</li>{% endfor %}</ul>
+                {% endif %}
+
+                <div class="am-field--row">
+                    {% include "frontend/partials/_field.html" with field=general_form.name %}
+                    {% include "frontend/partials/_field.html" with field=general_form.company %}
+                </div>
+                <div class="am-field--row">
+                    {% include "frontend/partials/_field.html" with field=general_form.email %}
+                    {% include "frontend/partials/_field.html" with field=general_form.role %}
+                </div>
+                <div class="am-field--row">
+                    {% include "frontend/partials/_field.html" with field=general_form.country_code %}
+                    {% include "frontend/partials/_field.html" with field=general_form.phone %}
+                </div>
+                {% include "frontend/partials/_field.html" with field=general_form.country %}
+                {% include "frontend/partials/_field.html" with field=general_form.website %}
+                {% include "frontend/partials/_field.html" with field=general_form.reason %}
+                {% include "frontend/partials/_field.html" with field=general_form.message %}
+
+                {% include "frontend/partials/_consent.html" with field=general_form.consent %}
+                {{ general_form.website_url }}
+                <p class="am-scope__text" style="font-size:12px;margin:0 0 1.25rem;">{{ privacy_microcopy }}</p>
+                <button type="submit" class="am-btn am-btn--gold am-btn--block">{% txt "common.btn_send_message" %}</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ 06 — DIRECT CONTACT ══════════════ -->
+<section class="am-section am-surface-deep am-section--ruled" id="direct-contact">
+    <div class="container am-section-inner">
+        <div class="am-section-head">
+            <span class="am-eyebrow">{% txt "contact.direct_title" %}</span>
+            <h2 class="am-section-title">{% tr "AM BUSINESS" "ای ام بیزینس" "إي إم بيزنس" %}</h2>
+        </div>
+        <div class="am-direct">
+            <div class="am-direct__item">
+                <span class="am-direct__icon"><span class="icon-pin_drop"></span></span>
+                <div>
+                    <p class="am-direct__label">{% tr "Location" "موقعیت" "الموقع" %}</p>
+                    <p class="am-direct__value">{{ direct_location }}</p>
+                </div>
+            </div>
+            <a class="am-direct__item" href="mailto:{{ site_settings.footer_email|default:'' }}">
+                <span class="am-direct__icon"><span class="icon-envelope"></span></span>
+                <div>
+                    <p class="am-direct__label">{% txt "contact.direct_email_label" %}</p>
+                    <p class="am-direct__value">{% if site_settings.footer_email %}{{ site_settings.footer_email }}{% else %}{% txt "contact.direct_email_pending" %}{% endif %}</p>
+                </div>
+            </a>
+            <a class="am-direct__item" href="tel:{{ site_settings.footer_phone|default:''|cut:' ' }}">
+                <span class="am-direct__icon"><span class="icon-phone"></span></span>
+                <div>
+                    <p class="am-direct__label">{% txt "contact.direct_phone_label" %}</p>
+                    <p class="am-direct__value">{% if site_settings.footer_phone %}{{ site_settings.footer_phone }}{% else %}{% txt "contact.direct_phone_pending" %}{% endif %}</p>
+                </div>
+            </a>
+            <div class="am-direct__item">
+                <span class="am-direct__icon"><span class="icon-linkedin"></span></span>
+                <div>
+                    <p class="am-direct__label">{% tr "Social" "شبکههای اجتماعی" "وسائل التواصل" %}</p>
+                    <p class="am-direct__value">
+                        {% if site_settings.footer_linkedin %}<a href="https://linkedin.com/company/{{ site_settings.footer_linkedin }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
+                        {% if site_settings.footer_instagram %}<a href="https://instagram.com/{{ site_settings.footer_instagram }}" target="_blank" rel="noopener">Instagram</a>{% endif %}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ 07 — WHAT HAPPENS NEXT? ══════════════ -->
+<section class="am-section am-surface-darker" id="next-steps">
+    <div class="container am-section-inner">
+        <div class="am-section-head">
+            <span class="am-eyebrow">{% tr "Next Steps" "قدمهای بعدی" "الخطوات التالية" %}</span>
+            <h2 class="am-section-title am-section-title--wide">{% txt "contact.next_title" %}</h2>
+        </div>
+        <div class="am-next">
+            {% for step in next_steps %}
+            <article class="am-step">
+                <span class="am-card__index">{{ step.num }}</span>
+                <h3 class="am-step__title">{{ step.name }}</h3>
+                <p class="am-step__text">{{ step.text }}</p>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ 08 — FINAL MESSAGE ══════════════ -->
+<section class="am-section am-surface-deep am-section--ruled" id="closing">
+    <div class="container am-section-inner">
+        <div class="am-section-head am-section-head--center">
+            <h2 class="am-section-title am-section-title--wide" style="margin-left:auto;margin-right:auto;">{% txt "contact.closing_title" %}</h2>
+            <p class="am-section-subtitle" style="margin-left:auto;margin-right:auto;">{% txt "contact.closing_text" %}</p>
+        </div>
+    </div>
+</section>
+
 {% endblock %}
