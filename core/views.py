@@ -19,7 +19,7 @@ from .models import (
     Page, HomeSection, SectionStyle, SUPPORTED_LANGUAGES, RTL_LANGUAGES,
     SECTION_KEYS, ICON_LIBRARY, safe_css_color, get_sections,
     Solution, WorkItem, EngagementSnapshot, Industry, LeadershipRole,
-    InquirySubmission,
+    InquirySubmission, PageSEO, LegalSection,
 )
 from django.forms import modelform_factory
 
@@ -499,10 +499,17 @@ def site_settings_view(request):
         obj.copyright_text_ar = request.POST.get("copyright_text_ar", obj.copyright_text_ar)
         obj.footer_phone = request.POST.get("footer_phone", obj.footer_phone)
         obj.footer_location = request.POST.get("footer_location", obj.footer_location)
+        obj.footer_location_fa = request.POST.get("footer_location_fa", obj.footer_location_fa)
+        obj.footer_location_ar = request.POST.get("footer_location_ar", obj.footer_location_ar)
         obj.footer_linkedin = request.POST.get("footer_linkedin", obj.footer_linkedin)
         obj.footer_whatsapp = request.POST.get("footer_whatsapp", obj.footer_whatsapp)
         obj.footer_instagram = request.POST.get("footer_instagram", obj.footer_instagram)
         obj.footer_email = request.POST.get("footer_email", obj.footer_email)
+        obj.notify_email = request.POST.get("notify_email", obj.notify_email)
+        for code in ("en", "fa", "ar"):
+            for field in ("form_success_title", "form_success_text"):
+                name = f"{field}_{code}"
+                setattr(obj, name, request.POST.get(name, getattr(obj, name)))
         obj.footer_background_color = safe_css_color(
             request.POST.get("footer_background_color")) or "#f7f4ef"
         obj.footer_show_pattern = "footer_show_pattern" in request.POST
@@ -1594,6 +1601,67 @@ def inquiry_detail_view(request, pk):
 
 
 # ════════════════════════════════════════════════════════════════════════
+#  Page SEO — title and description of every page, editable in the dashboard
+# ════════════════════════════════════════════════════════════════════════
+
+SEO_FIELDS = ("title", "description")
+SEO_LANGS = ("en", "fa", "ar")
+
+
+@login_required(login_url="/accounts/login/")
+def seo_view(request):
+    """Edit the meta title and description of each page.
+
+    One row per page; each row carries title and description in the three
+    languages, so the owner can answer the "SEO for every page" item of the
+    pre-launch checklist without touching code.
+    """
+    lang = get_lang(request)
+    for spec in PageSEO.PAGE_CHOICES:
+        PageSEO.objects.get_or_create(page=spec[0])
+
+    if request.method == "POST":
+        slug = request.POST.get("page", "")
+        if not slug:
+            messages.error(request, say(request, "Unknown page.", "صفحه نامشخص است.", "صفحة غير معروفة."))
+            return redirect("admin_seo")
+        row, _created = PageSEO.objects.get_or_create(page=slug)
+        updated = []
+        for field in SEO_FIELDS:
+            for code in SEO_LANGS:
+                name = f"{field}_{code}"
+                value = request.POST.get(name, None)
+                if value is not None:
+                    setattr(row, name, value.strip())
+                    updated.append(name)
+        if updated:
+            row.save(update_fields=updated)
+        messages.success(request, say(
+            request,
+            "SEO saved.",
+            "تنظیمات سئو ذخیره شد.",
+            "تم حفظ إعدادات SEO.",
+        ))
+        return redirect("admin_seo")
+
+    rows = list(PageSEO.objects.all())
+    missing = [
+        {"label": row.get_page_display(), "page": row.page}
+        for row in rows
+        if not (row.title_en.strip() and row.title_fa.strip() and row.title_ar.strip()
+                and row.description_en.strip() and row.description_fa.strip()
+                and row.description_ar.strip())
+    ]
+    return render(request, "admin_panel/seo.html", {
+        "lang": lang,
+        "rows": rows,
+        "missing": missing,
+        "page_title": "Page SEO",
+        "seo_languages": SEO_LANGS,
+    })
+
+
+# ════════════════════════════════════════════════════════════════════════
 #  Content hub — CRUD for the five new content models
 # ════════════════════════════════════════════════════════════════════════
 
@@ -1603,6 +1671,7 @@ CONTENT_HUB = {
     "snapshots": (EngagementSnapshot, "Engagement Snapshots"),
     "industries": (Industry, "Selected Industries"),
     "leadership": (LeadershipRole, "Leadership Roles"),
+    "legal": (LegalSection, "Legal Pages"),
 }
 
 

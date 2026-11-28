@@ -1,0 +1,23 @@
+{
+ "en": {
+  "viewport": 844,
+  "heroHeight": 735,
+  "contentHeight": 531,
+  "emptyBelowContent": 72,
+  "heroMinHeight": "0px"
+ },
+ "fa": {
+  "viewport": 844,
+  "heroHeight": 623,
+  "contentHeight": 419,
+  "emptyBelowContent": 72,
+  "heroMinHeight": "0px"
+ },
+ "ar": {
+  "viewport": 844,
+  "heroHeight": 624,
+  "contentHeight": 420,
+  "emptyBelowContent": 72,
+  "heroMinHeight": "0px"
+ }
+}

@@ -35,7 +35,7 @@
                 <p class="am-lead">{% txt "about.hero_p2" %}</p>
             </div>
             <div class="am-split__body">
-                <span class="am-eyebrow">{% txt "about.who_title" %}</span>
+                <span class="am-eyebrow">{% txt "about.model_eyebrow" %}</span>
                 <h2 class="am-section-title">{% tr "Connected Around One Business Model." "پیوسته حول یک مدل کسبوکار." "مترابطة حول نموذج أعمال واحد." %}</h2>
                 <p class="am-lead">{% txt "about.who_p1" %}</p>
                 <p class="am-lead">{% txt "about.who_p2" %}</p>
@@ -168,7 +168,7 @@
 <section class="am-section am-surface-deep am-section--ruled" id="gcc">
     <div class="container am-section-inner">
         <div class="am-split am-split--reverse">
-            <div class="am-split__media">
+            <div class="am-split__media am-split__media--empty">
                 <div class="am-split__media--placeholder">{% txt "contact.direct_location" %}</div>
             </div>
             <div class="am-split__body">
@@ -191,8 +191,18 @@
         </div>
         <div class="am-pillars">
             {% for role in leadership_roles %}
-            <article class="am-pillar">
-                <h3 class="am-pillar__title">{% tget role "title" %}</h3>
+            <article class="am-pillar am-leader{% if role.has_profile %} am-leader--named{% endif %}">
+                {% if role.photo %}
+                {% tget role "name" as leader_photo_alt %}
+                <img class="am-leader__photo" src="{{ role.photo.url }}" alt="{{ leader_photo_alt|default:role.title_en }}" loading="lazy">
+                {% elif role.has_profile and role.monogram %}
+                <span class="am-leader__monogram" aria-hidden="true">{{ role.monogram }}</span>
+                {% endif %}
+                {% tget role "name" as leader_name %}
+                {% if leader_name %}<h3 class="am-leader__name">{{ leader_name }}</h3>{% endif %}
+                <h4 class="am-pillar__title">{% tget role "title" %}</h4>
+                {% tget role "bio" as leader_bio %}
+                {% if leader_bio %}<p class="am-leader__bio">{{ leader_bio }}</p>{% endif %}
                 <p class="am-pillar__text">{% tget role "responsibilities" %}</p>
             </article>
             {% empty %}
@@ -211,7 +221,7 @@
             </div>
             <div>
                 <ul class="am-tags">
-                    <li class="am-tag am-tag--gold">{% tr "Roles, not named individuals" "نقشها، نه افراد نامبرده" "أدوار لا أفراد بعينهم" %}</li>
+                    <li class="am-tag am-tag--gold">{% tr "One accountable leadership team" "یک تیم رهبری پاسخ‌گو" "فريق قيادة واحد مسؤول" %}</li>
                 </ul>
             </div>
         </div>

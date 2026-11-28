@@ -156,18 +156,30 @@ class SiteSettings(TimestampedModel):
     meta_description_ar = models.TextField(blank=True, default="", verbose_name="Meta Description (AR)")
     phone = models.CharField(max_length=50, blank=True, default="", verbose_name="Phone")
     email = models.EmailField(blank=True, default="", verbose_name="Email")
-    address_en = models.TextField(blank=True, default="", verbose_name="Address (EN)")
-    address_fa = models.TextField(blank=True, default="", verbose_name="Address (FA)")
-    address_ar = models.TextField(blank=True, default="", verbose_name="Address (AR)")
-    copyright_text_en = models.CharField(max_length=500, blank=True, default="By Am Business Creative Division", verbose_name="Copyright (EN)")
-    copyright_text_fa = models.CharField(max_length=500, blank=True, default="توسط تیم خلاق ای ام بیزینس", verbose_name="Copyright (FA)")
-    copyright_text_ar = models.CharField(max_length=500, blank=True, default="من فريق إي إم بيزنس الإبداعي", verbose_name="Copyright (AR)")
+    address_en = models.TextField(blank=True, default="Muscat, Sultanate of Oman", verbose_name="Address (EN)")
+    address_fa = models.TextField(blank=True, default="مسقط، سلطنت عمان", verbose_name="Address (FA)")
+    address_ar = models.TextField(blank=True, default="مسقط، سلطنة عُمان", verbose_name="Address (AR)")
+    copyright_text_en = models.CharField(max_length=500, blank=True, default="All rights reserved.", verbose_name="Copyright (EN)")
+    copyright_text_fa = models.CharField(max_length=500, blank=True, default="همه حقوق محفوظ است.", verbose_name="Copyright (FA)")
+    copyright_text_ar = models.CharField(max_length=500, blank=True, default="جميع الحقوق محفوظة.", verbose_name="Copyright (AR)")
     footer_phone = models.CharField(max_length=50, blank=True, default="+968 94 749 749", verbose_name="Footer Phone")
-    footer_location = models.CharField(max_length=500, blank=True, default="Murtafaat Al Matar, Al Seeb, Muscat Governorate", verbose_name="Footer Location")
+    footer_location = models.CharField(max_length=500, blank=True, default="Muscat, Sultanate of Oman", verbose_name="Footer Location")
+    footer_location_fa = models.CharField(max_length=500, blank=True, default="مسقط، سلطنت عمان", verbose_name="Footer Location (FA)")
+    footer_location_ar = models.CharField(max_length=500, blank=True, default="مسقط، سلطنة عُمان", verbose_name="Footer Location (AR)")
     footer_linkedin = models.CharField(max_length=200, blank=True, default="ambusinessintl", verbose_name="LinkedIn Username")
     footer_whatsapp = models.CharField(max_length=50, blank=True, default="+968 94 749 749", verbose_name="WhatsApp Number")
     footer_instagram = models.CharField(max_length=200, blank=True, default="ambusinessintl", verbose_name="Instagram Username")
     footer_email = models.EmailField(blank=True, default="info@ambusinessintl.com", verbose_name="Footer Email")
+    notify_email = models.EmailField(
+        blank=True, default="", verbose_name="Inquiry Notification Email",
+        help_text="Where new inquiry notifications are sent. Leave empty to keep them in the dashboard only.",
+    )
+    form_success_title_en = models.CharField(max_length=200, blank=True, default="", verbose_name="Form Success Title (EN)")
+    form_success_title_fa = models.CharField(max_length=200, blank=True, default="", verbose_name="Form Success Title (FA)")
+    form_success_title_ar = models.CharField(max_length=200, blank=True, default="", verbose_name="Form Success Title (AR)")
+    form_success_text_en = models.TextField(blank=True, default="", verbose_name="Form Success Message (EN)")
+    form_success_text_fa = models.TextField(blank=True, default="", verbose_name="Form Success Message (FA)")
+    form_success_text_ar = models.TextField(blank=True, default="", verbose_name="Form Success Message (AR)")
     footer_background_color = models.CharField(
         max_length=50, blank=True, default="#f7f4ef",
         verbose_name="Footer Background Colour",
@@ -202,10 +214,28 @@ class SiteSettings(TimestampedModel):
     def get_copyright_text(self, lang='en'):
         return pick_lang(self, "copyright_text", lang)
 
+    def get_form_success_title(self, lang="en"):
+        return pick_lang(self, "form_success_title", lang)
+
+    def get_form_success_text(self, lang="en"):
+        return pick_lang(self, "form_success_text", lang)
+
     def get_footer_location(self, lang='en'):
-        """Footer location is a single field, but Arabic/Persian locales may
-        prefer a localized label. Kept for template symmetry."""
-        return self.footer_location
+        """City-level location for the footer, localized when available.
+
+        The English column is ``footer_location`` (no suffix), so it cannot go
+        through :func:`pick_lang`, which would look for ``footer_location_en``
+        and return an empty string — the reason the footer showed no location
+        at all after the review.
+        """
+        lang = (lang or "en").split("-")[0]
+        if lang == "en":
+            return self.footer_location or ""
+        return (
+            getattr(self, f"footer_location_{lang}", "")
+            or self.footer_location
+            or ""
+        )
 
     @property
     def footer_bg_color(self):
@@ -1339,6 +1369,14 @@ class LeadershipRole(TimestampedModel):
     responsibilities_en = models.TextField(blank=True, default="", verbose_name="Responsibilities (EN)")
     responsibilities_fa = models.TextField(blank=True, default="", verbose_name="Responsibilities (FA)")
     responsibilities_ar = models.TextField(blank=True, default="", verbose_name="Responsibilities (AR)")
+    name_en = models.CharField(max_length=200, blank=True, default="", verbose_name="Name (EN)",
+                               help_text="Optional. Leave empty for a role-only card.")
+    name_fa = models.CharField(max_length=200, blank=True, default="", verbose_name="Name (FA)")
+    name_ar = models.CharField(max_length=200, blank=True, default="", verbose_name="Name (AR)")
+    bio_en = models.TextField(blank=True, default="", verbose_name="Short Profile (EN)")
+    bio_fa = models.TextField(blank=True, default="", verbose_name="Short Profile (FA)")
+    bio_ar = models.TextField(blank=True, default="", verbose_name="Short Profile (AR)")
+    photo = models.ImageField(upload_to="leadership/", blank=True, null=True, verbose_name="Photo")
     is_active = models.BooleanField(default=True, verbose_name="Is Active")
     order = models.PositiveIntegerField(default=0, verbose_name="Order")
 
@@ -1355,6 +1393,24 @@ class LeadershipRole(TimestampedModel):
 
     def get_responsibilities(self, lang='en'):
         return pick_lang(self, "responsibilities", lang)
+
+    def get_name(self, lang='en'):
+        return pick_lang(self, "name", lang)
+
+    def get_bio(self, lang='en'):
+        return pick_lang(self, "bio", lang)
+
+    @property
+    def has_profile(self):
+        """True when this row describes a named person."""
+        return bool(self.name_en or self.name_fa or self.name_ar)
+
+    @property
+    def monogram(self):
+        """Initials used when a named person has no portrait uploaded yet."""
+        name = (self.name_en or self.name_fa or self.name_ar or "").replace("Dr.", "").replace("دکتر", "")
+        parts = [part for part in name.split() if part]
+        return "".join(part[0] for part in parts[:2]).upper()
 
     def get_responsibilities_list(self, lang='en'):
         raw = pick_lang(self, "responsibilities", lang)
@@ -1464,3 +1520,79 @@ class InquirySubmission(TimestampedModel):
         }
         return labels.get(lang, labels["en"]).get(self.status, self.status)
 
+
+class PageSEO(TimestampedModel):
+    """Title and description of one page, editable in the dashboard.
+
+    The six primary pages used to carry their SEO copy in Python, so the
+    site owner could not change it without a developer.  One row per page
+    fixes that; an empty field falls back to the built-in copy.
+    """
+
+    PAGE_CHOICES = [
+        ("home", "Home"),
+        ("about", "About"),
+        ("services", "Services"),
+        ("solutions", "Business Solutions"),
+        ("work", "Work"),
+        ("contact", "Contact"),
+        ("privacy", "Privacy Policy"),
+        ("terms", "Terms of Use"),
+    ]
+
+    page = models.CharField(max_length=30, choices=PAGE_CHOICES, unique=True, verbose_name="Page")
+    title_en = models.CharField(max_length=200, blank=True, default="", verbose_name="Meta Title (EN)")
+    title_fa = models.CharField(max_length=200, blank=True, default="", verbose_name="Meta Title (FA)")
+    title_ar = models.CharField(max_length=200, blank=True, default="", verbose_name="Meta Title (AR)")
+    description_en = models.TextField(blank=True, default="", verbose_name="Meta Description (EN)")
+    description_fa = models.TextField(blank=True, default="", verbose_name="Meta Description (FA)")
+    description_ar = models.TextField(blank=True, default="", verbose_name="Meta Description (AR)")
+
+    class Meta:
+        verbose_name = "Page SEO"
+        verbose_name_plural = "Page SEO"
+        ordering = ["page"]
+
+    def __str__(self):
+        return self.get_page_display()
+
+    def get_title(self, lang="en"):
+        return pick_lang(self, "title", lang)
+
+    def get_description(self, lang="en"):
+        return pick_lang(self, "description", lang)
+
+
+class LegalSection(TimestampedModel):
+    """One numbered block of the Privacy Policy or the Terms.
+
+    The drafts arrived in Python and the review asked for the final wording
+    to be approved and edited by AM Business.  Each block is a row, so the
+    dashboard can edit headings and bodies in all three languages.
+    """
+
+    PAGE_CHOICES = [("privacy", "Privacy Policy"), ("terms", "Terms of Use")]
+
+    page = models.CharField(max_length=20, choices=PAGE_CHOICES, verbose_name="Page")
+    heading_en = models.CharField(max_length=250, blank=True, default="", verbose_name="Heading (EN)")
+    heading_fa = models.CharField(max_length=250, blank=True, default="", verbose_name="Heading (FA)")
+    heading_ar = models.CharField(max_length=250, blank=True, default="", verbose_name="Heading (AR)")
+    body_en = models.TextField(blank=True, default="", verbose_name="Body (EN)")
+    body_fa = models.TextField(blank=True, default="", verbose_name="Body (FA)")
+    body_ar = models.TextField(blank=True, default="", verbose_name="Body (AR)")
+    order = models.PositiveIntegerField(default=0, verbose_name="Order")
+    is_active = models.BooleanField(default=True, verbose_name="Is Active")
+
+    class Meta:
+        verbose_name = "Legal Section"
+        verbose_name_plural = "Legal Sections"
+        ordering = ["page", "order", "id"]
+
+    def __str__(self):
+        return f"{self.get_page_display()} — {self.heading_en or self.pk}"
+
+    def get_heading(self, lang="en"):
+        return pick_lang(self, "heading", lang)
+
+    def get_body(self, lang="en"):
+        return pick_lang(self, "body", lang)

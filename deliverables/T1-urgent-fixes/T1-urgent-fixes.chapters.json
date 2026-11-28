@@ -1,0 +1,62 @@
+[
+ {
+  "t": 4.6,
+  "text": "BEFORE · review 03-01 — twelve navigation rows for six pages"
+ },
+ {
+  "t": 11.1,
+  "text": "BEFORE · review 03-02 — the Services submenu points elsewhere"
+ },
+ {
+  "t": 13.6,
+  "text": "BEFORE · “Strategy & Advisory” opens the About page"
+ },
+ {
+  "t": 19.1,
+  "text": "BEFORE · review 06-02 — the Persian sub-item keeps the wrong wording"
+ },
+ {
+  "t": 21.8,
+  "text": "Applying the repair — manage.py repair_review_findings"
+ },
+ {
+  "t": 27.9,
+  "text": "AFTER · six menu rows plus four sub-items — no duplicates"
+ },
+ {
+  "t": 34.3,
+  "text": "AFTER · Home / About / Services / Solutions / Work / Contact"
+ },
+ {
+  "t": 38.2,
+  "text": "AFTER · every sub-item opens its own section of /services/"
+ },
+ {
+  "t": 40.9,
+  "text": "AFTER · “Strategy & Advisory” lands on /services/#strategy"
+ },
+ {
+  "t": 44.8,
+  "text": "AFTER · Persian menu: one entry per page, approved wording"
+ },
+ {
+  "t": 49.0,
+  "text": "AFTER · review 03-03 — the Arabic menu is translated"
+ },
+ {
+  "t": 53.2,
+  "text": "AFTER · review 03-04 — the About page no longer carries an internal note"
+ },
+ {
+  "t": 57.6,
+  "text": "AFTER · Privacy is addressed to the visitor, not to the designer"
+ },
+ {
+  "t": 61.8,
+  "text": "AFTER · Terms too — no draft badge and no instruction to the team"
+ },
+ {
+  "t": 64.2,
+  "text": "31/31 automated checks pass — see the delivery report"
+ }
+]

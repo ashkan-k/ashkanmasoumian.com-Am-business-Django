@@ -1,0 +1,74 @@
+{% extends "admin_panel/base.html" %}
+{% load i18n_custom %}
+{% block content %}
+
+{% if missing %}
+<div class="card" style="border-color:#e2a83e">
+    <div class="card-body">
+        <p style="margin:0">
+            <strong>{% tr "Incomplete pages:" "صفحات ناقص:" "صفحات غير مكتملة:" %}</strong>
+            {% for item in missing %}{{ item.label }}{% if not forloop.last %} · {% endif %}{% endfor %}
+        </p>
+        <p class="text-muted" style="margin:6px 0 0;font-size:12px">
+            {% tr "A page without a saved title and description falls back to the built-in copy." "صفحه‌ای که عنوان و توضیح ذخیره‌شده نداشته باشد، از متن پیش‌فرض استفاده می‌کند." "الصفحة التي لا تحتوي عنواناً ووصفاً محفوظين تستخدم النص الافتراضي." %}
+        </p>
+    </div>
+</div>
+{% endif %}
+
+{% for row in rows %}
+<div class="card">
+    <div class="card-header">
+        <h3>{{ row.get_page_display }} <span class="text-muted" style="font-size:12px">/{{ row.page }}/</span></h3>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="page" value="{{ row.page }}">
+
+            <p class="text-muted" style="font-size:12px;margin:0 0 10px">
+                {% tr "Meta title" "عنوان متا" "عنوان الميتا" %} · 50–60 {% tr "characters is ideal" "کاراکتر مناسب است" "حرفاً مثالياً" %}
+            </p>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">{% tr "Title (EN)" "عنوان (EN)" "العنوان (EN)" %}</label>
+                    <input type="text" name="title_en" class="form-control" maxlength="200" value="{{ row.title_en }}">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">{% tr "Title (FA)" "عنوان (FA)" "العنوان (FA)" %}</label>
+                    <input type="text" name="title_fa" class="form-control" dir="rtl" maxlength="200" value="{{ row.title_fa }}">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">{% tr "Title (AR)" "عنوان (AR)" "العنوان (AR)" %}</label>
+                <input type="text" name="title_ar" class="form-control" dir="rtl" maxlength="200" value="{{ row.title_ar }}">
+            </div>
+
+            <p class="text-muted" style="font-size:12px;margin:14px 0 10px">
+                {% tr "Meta description" "توضیحات متا" "وصف الميتا" %} · 140–160 {% tr "characters is ideal" "کاراکتر مناسب است" "حرفاً مثالياً" %}
+            </p>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">{% tr "Description (EN)" "توضیحات (EN)" "الوصف (EN)" %}</label>
+                    <textarea name="description_en" class="form-control" rows="3">{{ row.description_en }}</textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">{% tr "Description (FA)" "توضیحات (FA)" "الوصف (FA)" %}</label>
+                    <textarea name="description_fa" class="form-control" rows="3" dir="rtl">{{ row.description_fa }}</textarea>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">{% tr "Description (AR)" "توضیحات (AR)" "الوصف (AR)" %}</label>
+                <textarea name="description_ar" class="form-control" rows="3" dir="rtl">{{ row.description_ar }}</textarea>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary"><i class="ph ph-floppy-disk"></i> {% tr "Save" "ذخیره" "حفظ" %}</button>
+                <a href="/{{ row.page }}/" target="_blank" class="btn btn-outline"><i class="ph ph-arrow-square-out"></i> {% tr "Open page" "بازکردن صفحه" "فتح الصفحة" %}</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endfor %}
+
+{% endblock %}

@@ -104,6 +104,7 @@ ABOUT = {
     ),
 
     "who_title": t("Who We Are", "ما کیستیم", "من نحن"),
+    "model_eyebrow": t("Our Business Model", "مدل کسب‌وکار ما", "نموذج أعمالنا"),
     "who_p1": t(
         "AM Business helps ambitious businesses and organizations make better decisions, build stronger brands, "
         "strengthen their market position, develop smarter capabilities, and accelerate sustainable growth.",
@@ -285,9 +286,9 @@ ABOUT = {
 
     "leadership_title": t("Leadership & Management Structure", "ساختار رهبری و مدیریت", "هيكل القيادة والإدارة"),
     "leadership_note": t(
-        "Role titles do not imply named individuals or photos in the Leadership section.",
-        "عناوین نقشها به معنای حضور افراد نامبرده یا تصاویر در بخش رهبری نیست.",
-        "لا تعني مسميات الأدوار وجود أفراد محددين أو صور في قسم القيادة.",
+        "The leadership team sets direction, keeps every division aligned to one business objective, and stays accountable for the quality of the work delivered.",
+        "تیم رهبری جهت‌گیری را تعیین می‌کند، همه بخش‌ها را هم‌راستا با یک هدف کسب‌وکاری نگه می‌دارد و در قبال کیفیت کار ارائه‌شده پاسخ‌گو است.",
+        "يحدد فريق القيادة التوجه، ويحافظ على مواءمة جميع الأقسام مع هدف أعمال واحد، ويبقى مسؤولاً عن جودة العمل المُسلَّم.",
     ),
     "leadership_roles": [
         obj(
@@ -595,7 +596,7 @@ SOLUTIONS = {
 
     "solutions": [
         obj(
-            key="launch", num="03", name="AM Launch",
+            key="launch", num="01", name="AM Launch",
             tagline=t("Launch Smarter. Enter Stronger.", "هوشمندانهتر راهاندازی کنید. قویتر وارد شوید.", "أطلق بذكاء. ادخل بقوة."),
             intro=t("For businesses preparing to launch something new — or enter a new market with greater clarity and stronger direction.",
                     "برای کسبوکارهایی که آماده راهاندازی چیزی جدید هستند — یا میخواهند با وضوح و جهتگیری قویتر وارد بازاری تازه شوند.",
@@ -621,7 +622,7 @@ SOLUTIONS = {
                   "Digital Platforms", "CRM / Automation"],
         ),
         obj(
-            key="boost", num="04", name="AM Boost",
+            key="boost", num="02", name="AM Boost",
             tagline=t("Find the Problem. Unlock the Growth.", "مشکل را پیدا کنید. رشد را آزاد کنید.", "اعثر على المشكلة. أطلق النمو."),
             intro=t("For active businesses that are operating — but not performing at their full potential.",
                     "برای کسبوکارهای فعالی که در حال کاراند — اما به ظرفیت کامل خود نرسیدهاند.",
@@ -648,7 +649,7 @@ SOLUTIONS = {
                   "Digital Optimization"],
         ),
         obj(
-            key="next", num="05", name="AM Next",
+            key="next", num="03", name="AM Next",
             tagline=t("Modernize. Strengthen. Move Forward.", "نوسازی کنید. تقویت کنید. به جلو بروید.", "حدّث. قوِّ. تقدّم."),
             intro=t("For established businesses that have grown beyond some of their current systems, processes, brand capabilities, or digital infrastructure.",
                     "برای کسبوکارهای بالغی که از برخی سامانهها، فرآیندها، قابلیتهای برند یا زیرساخت دیجیتال فعلی خود فراتر رفتهاند.",
@@ -675,7 +676,7 @@ SOLUTIONS = {
                   "Systems Integration", "Digital Optimization"],
         ),
         obj(
-            key="icon", num="06", name="AM Icon",
+            key="icon", num="04", name="AM Icon",
             tagline=t("Build Your Name. Own Your Position.", "نامتان را بسازید. جایگاهتان را از آن خود کنید.", "ابنِ اسمك. امتلك موقعك."),
             intro=t("For founders, CEOs, doctors, experts, consultants, and professionals whose reputation and expertise can become a stronger business asset.",
                     "برای بنیانگذاران، مدیران عامل، پزشکان، متخصصان، مشاوران و حرفهایهایی که شهرت و تخصصشان میتواند به دارایی تجاری قویتری تبدیل شود.",
@@ -859,9 +860,9 @@ CONTACT = {
         obj(num="5", label=t("Contact", "اطلاعات تماس", "بيانات التواصل")),
     ],
     "build_step1": t("One-Time Project / Monthly or Ongoing Support / Not Sure", "پروژه یکباره / پشتیبانی ماهانه یا مستمر / مطمئن نیستم", "مشروع لمرة واحدة / دعم شهري أو مستمر / غير متأكد"),
-    "build_scope_hint": t("Reels: 1 / 3 / 5 / 8 / Custom · Photography: 1 Hour / 2 Hours / Half Day / Full Day / Custom · Website: Landing Page / Up to 5 Pages / Up to 10 Pages / E-commerce / Custom",
-                           "ریلز: ۱ / ۳ / ۵ / ۸ / سفارشی · عکاسی: ۱ ساعت / ۲ ساعت / نیمروز / تمامروز / سفارشی · وبسایت: صفحه فرود / تا ۵ صفحه / تا ۱۰ صفحه / فروشگاهی / سفارشی",
-                           "الريلز: ١ / ٣ / ٥ / ٨ / مخصص · التصوير: ساعة / ساعتان / نصف يوم / يوم كامل / مخصص · الموقع: صفحة هبوط / حتى ٥ صفحات / حتى ١٠ صفحات / متجر إلكتروني / مخصص"),
+    "build_scope_hint": t("Reels: 1 / 3 / 5 / 8 / Custom · Video: 1 Hour / 2 Hours / Half Day / Full Day / Custom · Photography: 1 Hour / 2 Hours / Half Day / Full Day / Custom · Graphic Design: 1 / 5 / 10 / 20 / Custom · Website: Landing Page / Up to 5 Pages / Up to 10 Pages / E-commerce / Custom",
+                           "ریلز: ۱ / ۳ / ۵ / ۸ / سفارشی · فیلم: ۱ ساعت / ۲ ساعت / نیم‌روز / تمام‌روز / سفارشی · عکاسی: ۱ ساعت / ۲ ساعت / نیم‌روز / تمام‌روز / سفارشی · طراحی گرافیک: ۱ / ۵ / ۱۰ / ۲۰ / سفارشی · وب‌سایت: صفحه فرود / تا ۵ صفحه / تا ۱۰ صفحه / فروشگاهی / سفارشی",
+                           "الريلز: ١ / ٣ / ٥ / ٨ / مخصص · الفيديو: ساعة / ساعتان / نصف يوم / يوم كامل / مخصص · التصوير: ساعة / ساعتان / نصف يوم / يوم كامل / مخصص · التصميم الجرافيكي: ١ / ٥ / ١٠ / ٢٠ / مخصص · الموقع: صفحة هبوط / حتى ٥ صفحات / حتى ١٠ صفحات / متجر إلكتروني / مخصص"),
     "build_free_text_hint": t("Strategy, Market Entry, CRM, Automation, AI: Briefly describe what you need.",
                               "استراتژی، ورود به بازار، CRM، اتوماسیون، هوش مصنوعی: بهاختصار نیازتان را توضیح دهید.",
                               "الاستراتيجية، دخول السوق، CRM، الأتمتة، الذكاء الاصطناعي: صف احتياجك باختصار."),
@@ -900,24 +901,24 @@ CONTACT = {
 #  Form labels / choice labels (used to localise ModelForm output)
 # ────────────────────────────────────────────────────────────────────────
 FORM_LABELS = {
-    "name": t("Full Name *", "نام کامل *", "الاسم الكامل *"),
-    "company": t("Company / Organization *", "شرکت / سازمان *", "الشركة / المؤسسة *"),
+    "name": t("Full Name", "نام کامل", "الاسم الكامل"),
+    "company": t("Company / Organization", "شرکت / سازمان", "الشركة / المؤسسة"),
     "role": t("Position / Role", "سمت / نقش", "المنصب / الدور"),
-    "email": t("Email *", "ایمیل *", "البريد الإلكتروني *"),
+    "email": t("Email", "ایمیل", "البريد الإلكتروني"),
     "country_code": t("Country Code", "کد کشور", "رمز الدولة"),
-    "phone": t("Phone / WhatsApp *", "تلفن / واتساپ *", "الهاتف / واتساب *"),
-    "country": t("Country / Market *", "کشور / بازار *", "الدولة / السوق *"),
+    "phone": t("Phone / WhatsApp", "تلفن / واتساپ", "الهاتف / واتساب"),
+    "country": t("Country / Market", "کشور / بازار", "الدولة / السوق"),
     "website": t("Website / Social Link", "وبسایت / لینک اجتماعی", "الموقع / رابط التواصل"),
-    "goal": t("What are you trying to achieve or solve? *", "میخواهید به چه چیزی برسید یا چه چیزی را حل کنید؟ *", "ما الذي تحاول تحقيقه أو حلّه؟ *"),
+    "goal": t("What are you trying to achieve or solve?", "می‌خواهید به چه چیزی برسید یا چه چیزی را حل کنید؟", "ما الذي تحاول تحقيقه أو حلّه؟"),
     "needs": t("What Best Describes Your Need?", "کدام گزینه بهترین توصیف نیاز شماست؟", "ما الذي يصف احتياجك بأفضل شكل؟"),
     "engagement": t("Preferred Engagement", "نوع همکاری ترجیحی", "التعاقد المفضل"),
     "timeline": t("Timeline", "زمانبندی", "الجدول الزمني"),
     "notes": t("Anything Else We Should Know?", "نکته دیگری که باید بدانیم؟", "هل هناك شيء آخر يجب أن نعرفه؟"),
-    "divisions": t("Divisions *", "بخشها *", "الأقسام *"),
-    "services": t("Services *", "خدمات *", "الخدمات *"),
+    "divisions": t("Divisions", "بخش‌ها", "الأقسام"),
+    "services": t("Services", "خدمات", "الخدمات"),
     "scope": t("Scope / Quantity Notes", "توضیحات دامنه / تعداد", "ملاحظات النطاق / الكمية"),
     "reason": t("Reason for Contact", "دلیل تماس", "سبب التواصل"),
-    "message": t("Message *", "پیام *", "الرسالة *"),
+    "message": t("Message", "پیام", "الرسالة"),
     "consent": t("I agree to be contacted by AM Business regarding my inquiry and accept the Privacy Policy.",
                  "موافقم که ای ام بیزینس درباره درخواستم با من تماس بگیرد و سیاست حفظ حریم خصوصی را میپذیرم.",
                  "أوافق على أن يتواصل معي إي إم بيزنس بخصوص استفساري وأقبل سياسة الخصوصية."),
@@ -941,7 +942,7 @@ CHOICE_LABELS = {
     "ai_technology": t("AI / Technology", "هوش مصنوعی / فناوری", "الذكاء الاصطناعي / التقنية"),
     "transformation": t("Business Transformation", "تحول کسبوکار", "تحول الأعمال"),
     "personal_brand": t("Personal Brand", "برند شخصی", "العلامة الشخصية"),
-    "not_sure": t("Not Sure", "مطمئن نیستم", "غير متأكد"),
+    "not_sure": t("Not Sure – Please Recommend", "مطمئن نیستم – پیشنهاد بدهید", "غير متأكد – يرجى التوصية"),
     "one_time": t("One-Time Project", "پروژه یکباره", "مشروع لمرة واحدة"),
     "ongoing": t("Ongoing / Monthly Support", "پشتیبانی مستمر / ماهانه", "دعم مستمر / شهري"),
     "asap": t("As Soon As Possible", "هرچه سریعتر", "في أقرب وقت ممكن"),
@@ -1005,10 +1006,10 @@ CHOICE_LABELS = {
 #  approval until the owner publishes the verified wording.
 # ────────────────────────────────────────────────────────────────────────
 LEGAL = {
-    "draft_notice": t(
-        "Draft for review — the final wording of this page must be approved by AM Business before publication.",
-        "پیشنویس برای بررسی — متن نهایی این صفحه باید پیش از انتشار به تأیید ای ام بیزینس برسد.",
-        "مسودة للمراجعة — يجب أن تعتمد إي إم بيزنس الصياغة النهائية لهذه الصفحة قبل النشر.",
+    "notice": t(
+        "This page applies to information you submit through this website and is reviewed as our services develop.",
+        "این صفحه درباره اطلاعاتی است که از طریق این وب‌سایت ارسال می‌کنید و هم‌زمان با توسعه خدمات بازبینی می‌شود.",
+        "تنطبق هذه الصفحة على المعلومات التي ترسلها عبر هذا الموقع، وتُراجع مع تطور خدماتنا.",
     ),
     "privacy": {
         "title": t("Privacy Policy", "سیاست حفظ حریم خصوصی", "سياسة الخصوصية"),
@@ -1068,15 +1069,15 @@ LEGAL = {
             obj(
                 heading=t("4. Storage & Access", "۴. نگهداری و دسترسی", "٤. التخزين والوصول"),
                 body=t(
-                    "Inquiries are stored in a retrievable, access-controlled inbox with an owner / status "
-                    "workflow (Unassigned, New, In Review, Contacted). They are accessible only to authorised "
-                    "AM Business staff. We do not sell or publish inquiry information.",
-                    "درخواستها در یک صندوق ورودی قابل بازیابی و با دسترسی کنترلشده، همراه با گردشکار مالک/وضعیت "
-                    "(تخصیصنیافته، جدید، در حال بررسی، تماس گرفته شده) نگهداری میشوند و تنها در دسترس کارکنان "
-                    "مجاز ای ام بیزینس هستند. اطلاعات درخواستها فروخته یا منتشر نمیشود.",
-                    "تُخزَّن الاستفسارات في صندوق وارد قابل الاسترجاع ومقيّد الوصول مع سير عمل للمالك والحالة "
-                    "(غير مخصص، جديد، قيد المراجعة، تم التواصل). ولا يصل إليها إلا الموظفون المخولون في "
-                    "إي إم بيزنس. لا نبيع معلومات الاستفسارات ولا ننشرها.",
+                    "Your inquiry is held in our access-controlled inquiry record and is available only to "
+                    "authorised AM Business staff who handle your request. We do not sell, publish or share "
+                    "inquiry information with third parties for marketing purposes.",
+                    "درخواست شما در سامانه درخواست‌های ما با دسترسی کنترل‌شده نگهداری می‌شود و تنها در اختیار "
+                    "کارکنان مجاز ای ام بیزینس است که به درخواست شما رسیدگی می‌کنند. اطلاعات درخواست‌ها را "
+                    "نمی‌فروشیم، منتشر نمی‌کنیم و برای بازاریابی در اختیار دیگران قرار نمی‌دهیم.",
+                    "يُحفظ استفسارك في سجل الاستفسارات المقيّد الوصول لدينا، ولا يتاح إلا للموظفين المخولين في "
+                    "إي إم بيزنس الذين يعالجون طلبك. لا نبيع معلومات الاستفسارات ولا ننشرها ولا نشاركها مع "
+                    "أطراف ثالثة لأغراض تسويقية.",
                 ),
             ),
             obj(
@@ -1096,13 +1097,12 @@ LEGAL = {
             obj(
                 heading=t("6. Contact", "۶. تماس", "٦. التواصل"),
                 body=t(
-                    "For any question about this policy or about your information, please use the Contact page. "
-                    "The verified company email and phone / WhatsApp details are published there once confirmed "
-                    "by AM Business.",
-                    "برای هر پرسش درباره این سیاست یا اطلاعاتتان، لطفاً از صفحه تماس استفاده کنید. ایمیل و شماره "
-                    "تلفن/واتساپ تأییدشده شرکت پس از تأیید ای ام بیزینس در همان صفحه منتشر میشود.",
-                    "لأي استفسار حول هذه السياسة أو حول بياناتك، يُرجى استخدام صفحة الاتصال. وتُنشر بيانات "
-                    "البريد والهاتف أو واتساب المعتمدة للشركة هناك بعد اعتمادها من إي إم بيزنس.",
+                    "For any question about this policy, or to review, correct or delete the information you "
+                    "sent us, write to us through the Contact page and our team will respond directly.",
+                    "برای هر پرسش درباره این سیاست، یا برای مشاهده، اصلاح یا حذف اطلاعاتی که برای ما فرستاده‌اید، "
+                    "از صفحه تماس برای ما بنویسید؛ تیم ما مستقیماً پاسخ می‌دهد.",
+                    "لأي استفسار حول هذه السياسة، أو لمراجعة المعلومات التي أرسلتها إلينا أو تصحيحها أو حذفها، "
+                    "راسلنا عبر صفحة الاتصال وسيجيبك فريقنا مباشرة.",
                 ),
             ),
         ],
@@ -1187,15 +1187,16 @@ LEGAL = {
             obj(
                 heading=t("6. Intellectual Property", "۶. مالکیت فکری", "٦. الملكية الفكرية"),
                 body=t(
-                    "The AM Business name, logo, visual identity and website content belong to their respective "
-                    "owners and may not be reproduced or modified without permission. Brand assets shown on "
-                    "this site are used only as references and must not be recreated or altered.",
-                    "نام، لوگو، هویت بصری و محتوای وبسایت ای ام بیزینس متعلق به صاحبان آن است و بدون اجازه "
-                    "نمیتوان آنها را تکثیر یا تغییر داد. داراییهای برند نمایش دادهشده در این سایت صرفاً "
-                    "بهعنوان مرجع هستند و نباید بازسازی یا دگرگون شوند.",
-                    "يعود اسم إي إم بيزنس وشعارها وهويتها البصرية ومحتوى الموقع إلى أصحابها، ولا يجوز "
-                    "نسخها أو تعديلها دون إذن. وتُستخدم أصول العلامة المعروضة كمراجع فقط، ولا يجوز "
-                    "إعادة إنشائها أو تغييرها.",
+                    "The AM Business name, logo, visual identity and the content of this website belong to "
+                    "AM Business and may not be reproduced, adapted or used commercially without written "
+                    "permission. Third-party names and marks that appear here remain the property of their "
+                    "respective owners.",
+                    "نام، لوگو، هویت بصری و محتوای این وب‌سایت متعلق به ای ام بیزینس است و بدون اجازه کتبی "
+                    "قابل تکثیر، اقتباس یا استفاده تجاری نیست. نام‌ها و نشان‌های دیگر که در اینجا دیده می‌شوند "
+                    "متعلق به صاحبان خود هستند.",
+                    "يعود اسم إي إم بيزنس وشعارها وهويتها البصرية ومحتوى هذا الموقع إلى إي إم بيزنس، ولا يجوز "
+                    "نسخها أو اقتباسها أو استخدامها تجارياً دون إذن كتابي. وتبقى الأسماء والعلامات الأخرى "
+                    "الظاهرة هنا ملكاً لأصحابها.",
                 ),
             ),
             obj(
@@ -1298,7 +1299,11 @@ def localize_form(form, lang):
                         group_label = get_copy(f"choice.division_{value}", lang, "") or get_copy(f"choice.{value}", lang, "") or value
                         out.append((group_label, _localize(text)))
                     else:
-                        out.append((value, get_copy(f"choice.{value}", lang, "") or text))
+                        prefix = getattr(field, "choice_prefix", "")
+                        label_text = (get_copy(f"choice.{prefix}{value}", lang, "")
+                                      or get_copy(f"choice.{value}", lang, "")
+                                      or text)
+                        out.append((value, label_text))
                 return out
 
             new_choices = _localize(field.choices)

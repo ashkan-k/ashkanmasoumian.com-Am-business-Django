@@ -11,7 +11,7 @@ from .models import (
     AboutSection, StatCounter, Feature, PricingPlan, Testimonial,
     TeamMember, ContactMessage, NewsletterSubscriber, EventCountdown,
     HomeSection, Page, Solution, WorkItem, EngagementSnapshot,
-    Industry, LeadershipRole, InquirySubmission,
+    Industry, LeadershipRole, InquirySubmission, PageSEO, LegalSection,
     SUPPORTED_LANGUAGES, get_sections
 )
 from .forms import INQUIRY_FORMS
@@ -33,7 +33,7 @@ def _solution_data(lang, db_solutions):
         row = fallback[index] if index < len(fallback) else {}
         data.append({
             "key": solution.key,
-            "num": row.get("num", f"{index + 3:02d}"),
+            "num": row.get("num", f"{index + 1:02d}"),
             "name": solution.get_name(lang) or row.get("name", ""),
             "tagline": solution.get_tagline(lang) or row.get("tagline", ""),
             "intro": solution.get_intro(lang) or row.get("intro", ""),
@@ -85,6 +85,112 @@ def apply_limit(items, styles, section_key, fallback=None):
     return items
 
 
+def _footer_socials(site, social_links):
+    """One de-duplicated row per social profile.
+
+    The same LinkedIn / Instagram / WhatsApp account can arrive from both the
+    Site Settings shortcuts and the SocialLink table; the footer must show a
+    single set, so profiles are collapsed by URL.
+    """
+    items, seen = [], set()
+
+    def add(url, label, icon):
+        key = (url or "").strip().rstrip("/").lower()
+        if not url or key in seen:
+            return
+        seen.add(key)
+        items.append({"url": url, "label": label, "icon": icon})
+
+    if site is not None:
+        if site.footer_linkedin:
+            add(f"https://linkedin.com/company/{site.footer_linkedin}", "LinkedIn", "icon-linkedin")
+        if site.footer_instagram:
+            add(f"https://instagram.com/{site.footer_instagram}", "Instagram", "icon-instagram")
+        if site.footer_whatsapp:
+            digits = site.footer_whatsapp.replace(" ", "").replace("+", "").replace("-", "")
+            add(f"https://wa.me/{digits}", "WhatsApp", "icon-whatsapp")
+        if getattr(site, "footer_email", ""):
+            add(f"mailto:{site.footer_email}", "Email", "icon-envelope")
+
+    for link in social_links or []:
+        add(link.url, link.platform, link.icon_class or "icon-globe")
+
+    return items
+
+
+#: Persian / Arabic menus sometimes kept the English string because a row was
+#: saved without a translation.  Those count as "not translated yet".
+_PLACEHOLDER_LABELS = {"", "ddd", "ddddddd", "بيت", "ب ت ي", "مَلَف", "ملف", "?", "tbd", "xxx"}
+
+
+def _norm_url(url):
+    url = (url or "").strip()
+    if not url.startswith("/"):
+        url = "/" + url
+    return url.rstrip("/") or "/"
+
+
+def _menu_rows(lang, parent=None):
+    """One row per menu target, in the approved order.
+
+    The review build showed "Work" twice, and the Persian menu showed
+    "نمونه‌کارها" twice, because two seed commands had created overlapping
+    rows.  De-duplicating by target here means the menu can never repeat a
+    destination again, whatever the database contains (review §03-01).
+    A row with an untranslated or placeholder label borrows the approved
+    label for its URL instead of falling back to English (review §03-03).
+    """
+    from .repairs import NAV_CANON, SERVICES_NAV
+
+    canon = {_norm_url(item["url"]): item for item in
+             (SERVICES_NAV if parent is not None else NAV_CANON)}
+
+    # Two rows can point at one destination.  Keep the most complete one:
+    # the row that owns children first (a legacy "Services" row without
+    # them must not hide the submenu), then the row whose label matches the
+    # approved menu, then the oldest row.
+    def rank(row):
+        has_children = Navigation.objects.filter(parent=row).exists()
+        spec = canon.get(_norm_url(row.url)) or {}
+        return (not has_children, row.title_en != spec.get("en", ""), row.order, row.id)
+
+    candidates = sorted(
+        Navigation.objects.filter(is_active=True, parent=parent).order_by("order", "id"),
+        key=rank,
+    )
+
+    rows, seen = [], set()
+    for row in candidates:
+        key = _norm_url(row.url)
+        if key in seen:
+            continue
+        seen.add(key)
+        # Read the translated column itself: ``get_title`` falls back to
+        # English, which would hide an untranslated Arabic row behind
+        # "Contact Us" instead of repairing it (review §03-03).
+        raw = getattr(row, f"title_{lang}", "") if lang in ("fa", "ar") else row.title_en
+        label = (raw or "").strip()
+        if label.lower() in _PLACEHOLDER_LABELS:
+            spec = canon.get(key) or {}
+            label = spec.get(lang) or spec.get("en") or row.title_en
+        row.menu_label = label
+        # A canonical destination always takes its approved position, so a
+        # leftover row with order=0 cannot push "Home" into the middle.
+        row.menu_order = (canon.get(key) or {}).get("order", row.order)
+        rows.append(row)
+    rows.sort(key=lambda row: (row.menu_order, row.order, row.id))
+    return rows
+
+
+def _nav_tree(lang):
+    """Top-level menu with its de-duplicated children attached."""
+    tree = []
+    for row in _menu_rows(lang):
+        row.menu_children = _menu_rows(lang, parent=row)
+        tree.append(row)
+    return tree
+
+
 def frontend_context(request):
     """Common context for all frontend pages"""
     lang = get_lang(request)
@@ -92,13 +198,16 @@ def frontend_context(request):
         site = SiteSettings.objects.first()
     except Exception:
         site = None
-    nav_items = Navigation.objects.filter(is_active=True, parent=None)
+    nav_items = _menu_rows(lang)
     social_links = SocialLink.objects.filter(is_active=True)
     return {
         "lang": lang,
         "site_settings": site,
         "nav_items": nav_items,
+        "nav_tree": _nav_tree(lang),
         "social_links": social_links,
+        "footer_socials": _footer_socials(site, social_links),
+        "footer_location": site.get_footer_location(lang) if site else "",
         # Backgrounds/headings edited in the "Sections & Backgrounds" page.
         # Sections switched off there are simply missing from this mapping,
         # so the templates fall back to the theme defaults.
@@ -106,12 +215,42 @@ def frontend_context(request):
     }
 
 
-def _meta_title(lang, ctx, en, fa, ar):
-    """Build a "<page> - <site name>" document title for the active language."""
+def _seo_row(page_key):
+    """The dashboard row for one page, if the owner has saved one."""
+    if not page_key:
+        return None
+    try:
+        return PageSEO.objects.filter(page=page_key).first()
+    except Exception:
+        return None
+
+
+def _meta_title(lang, ctx, en, fa, ar, page_key=None):
+    """Document title for the active language.
+
+    A title saved under "Page SEO" in the dashboard wins and is used verbatim,
+    so the owner controls the whole string; otherwise the built-in
+    "<page> - <site name>" is used.
+    """
+    row = _seo_row(page_key)
+    if row:
+        custom = (row.get_title(lang) or "").strip()
+        if custom:
+            return custom
     page_name = {"en": en, "fa": fa, "ar": ar}.get(lang, en)
     site = ctx.get("site_settings")
     site_name = site.get_site_name(lang) if site else "AM Business"
     return f"{page_name} - {site_name}"
+
+
+def _meta_description(lang, page_key, fallback=""):
+    """Description saved under "Page SEO", or the built-in copy."""
+    row = _seo_row(page_key)
+    if row:
+        custom = (row.get_description(lang) or "").strip()
+        if custom:
+            return custom
+    return fallback
 
 
 def _site_name(ctx, lang):
@@ -124,22 +263,40 @@ def _site_name(ctx, lang):
 # ════════════════════════════════════════════════════════════════════════
 
 def _notify_new_inquiry(instance):
-    """Best-effort notification.  Deliberately silent when no verified
-    company mailbox has been configured by the site owner — the handoff
-    forbids inventing contact details, and the retrievable CRM record is
-    the primary store in either case.
+    """Best-effort e-mail notification for a stored inquiry.
+
+    Recipients come from the "Inquiry Notification Email" field in Site
+    Settings plus ``settings.ADMINS``.  With no mailbox configured the
+    function is silent: the dashboard inbox is the primary store either way,
+    and the handoff forbids inventing contact details.
     """
-    if not getattr(settings, "ADMINS", None):
+    from django.core.mail import send_mail
+
+    recipients = []
+    site = SiteSettings.objects.first()
+    if site is not None and (site.notify_email or "").strip():
+        recipients.append(site.notify_email.strip())
+    for _name, address in getattr(settings, "ADMINS", None) or []:
+        if address:
+            recipients.append(address)
+    if not recipients:
         return
+
+    subject = f"New website inquiry {instance.submission_id} — {instance.get_form_type_display()}"
+    body = (
+        f"Form: {instance.get_form_type_display()}\n"
+        f"Name: {instance.name}\nEmail: {instance.email}\n"
+        f"Phone: {instance.country_code} {instance.phone}\n"
+        f"Company: {instance.company}\nCountry: {instance.country}\n\n"
+        f"Request:\n{instance.goal or instance.services or instance.message}\n\n"
+        f"Open the admin panel to review and assign this inquiry."
+    )
     try:
-        mail_admins(
-            f"New website inquiry {instance.submission_id} — {instance.get_form_type_display()}",
-            f"Form: {instance.get_form_type_display()}\n"
-            f"Name: {instance.name}\nEmail: {instance.email}\n"
-            f"Phone: {instance.country_code} {instance.phone}\n"
-            f"Company: {instance.company}\nCountry: {instance.country}\n\n"
-            f"Request:\n{instance.goal or instance.services or instance.message}\n\n"
-            f"Open the admin panel to review and assign this inquiry.",
+        send_mail(
+            subject,
+            body,
+            getattr(settings, "DEFAULT_FROM_EMAIL", None),
+            recipients,
             fail_silently=True,
         )
     except Exception:
@@ -172,9 +329,10 @@ def frontend_home(request):
         "features": features,
         "feature_columns": grid_columns(len(features), 4),
         "countdown": EventCountdown.objects.filter(is_active=True).first(),
-        "meta_title": _meta_title(lang, ctx, "Home", "خانه", "الرئيسية"),
+        "meta_title": _meta_title(lang, ctx, "Home", "خانه", "الرئيسية", page_key="home"),
         "meta_description": ctx.get("site_settings").get_meta_description(lang) if ctx.get("site_settings") else "",
     })
+    ctx["meta_description"] = _meta_description(lang, "home", ctx.get("meta_description", ""))
     return render(request, "frontend/index.html", ctx)
 
 
@@ -192,18 +350,19 @@ def frontend_about(request):
         "industries": Industry.objects.filter(is_active=True),
         "leadership_roles": LeadershipRole.objects.filter(is_active=True),
         "countdown": EventCountdown.objects.filter(is_active=True).first(),
-        "meta_title": _meta_title(lang, ctx, "About", "درباره ما", "من نحن"),
+        "meta_title": _meta_title(lang, ctx, "About", "درباره ما", "من نحن", page_key="about"),
         "meta_description": say(
             request,
             "AM Business is an integrated business growth and transformation company "
             "based in the Sultanate of Oman, serving businesses, founders, organizations "
             "and institutions across the GCC.",
             "ای ام بیزینس یک شرکت یکپارچه رشد و تحول کسب‌وکار در سلطنت عمان است که به "
-            "کسب‌وکارها، بنیان‌گذاران، سازمان‌ها و نهادها در سراسخ کشورهای خلیج فارسی خدمات ارائه می‌دهد.",
+            "کسب‌وکارها، بنیان‌گذاران، سازمان‌ها و نهادها در سراسر کشورهای خلیج فارس خدمات ارائه می‌دهد.",
             "إي إم بيزنس شركة متكاملة لنمو الأعمال وتحويلها في سلطنة عُمان، تخدم الشركات "
             "والمؤسسين والمؤسسات في دول مجلس التعاون الخليجي.",
         ),
     })
+    ctx["meta_description"] = _meta_description(lang, "about", ctx.get("meta_description", ""))
     return render(request, "frontend/about.html", ctx)
 
 
@@ -216,7 +375,7 @@ def frontend_services(request):
         "services": services,
         "service_columns": grid_columns(len(services)),
         "about": AboutSection.objects.filter(is_active=True).first(),
-        "meta_title": _meta_title(lang, ctx, "Services", "خدمات", "الخدمات"),
+        "meta_title": _meta_title(lang, ctx, "Services", "خدمات", "الخدمات", page_key="services"),
         "meta_description": say(
             request,
             "Integrated capabilities built around business needs — strategy, creative, "
@@ -227,6 +386,7 @@ def frontend_services(request):
             "والنمو والرقمنة والذكاء الاصطناعي.",
         ),
     })
+    ctx["meta_description"] = _meta_description(lang, "services", ctx.get("meta_description", ""))
     return render(request, "frontend/services.html", ctx)
 
 
@@ -239,7 +399,8 @@ def frontend_solutions(request):
         "hero": HeroSection.objects.filter(page="solutions", is_active=True).first(),
         "solutions": _solution_data(lang, solutions),
         "solution_by_key": {solution.key: solution for solution in solutions},
-        "meta_title": _meta_title(lang, ctx, "Business Solutions", "راهکارهای کسب‌وکار", "حلول الأعمال"),
+        "meta_title": _meta_title(lang, ctx, "Business Solutions", "راهکارهای کسب‌وکار", "حلول الأعمال",
+                                  page_key="solutions"),
         "meta_description": say(
             request,
             "Integrated business solutions designed around specific business challenges, "
@@ -250,6 +411,7 @@ def frontend_solutions(request):
             "AM Launch و AM Boost و AM Next و AM Icon.",
         ),
     })
+    ctx["meta_description"] = _meta_description(lang, "solutions", ctx.get("meta_description", ""))
     return render(request, "frontend/solutions.html", ctx)
 
 
@@ -263,7 +425,7 @@ def frontend_work(request):
         "hero": HeroSection.objects.filter(page="work", is_active=True).first(),
         "work_items": work_items,
         "snapshots": snapshots,
-        "meta_title": _meta_title(lang, ctx, "Work", "نمونه‌کارها", "أعمالنا"),
+        "meta_title": _meta_title(lang, ctx, "Work", "نمونه‌کارها", "أعمالنا", page_key="work"),
         "meta_description": say(
             request,
             "A curated view of selected creative work and business engagements across "
@@ -275,7 +437,18 @@ def frontend_work(request):
             "بشكل مجهول للحفاظ على سرية العملاء.",
         ),
     })
+    ctx["meta_description"] = _meta_description(lang, "work", ctx.get("meta_description", ""))
     return render(request, "frontend/work.html", ctx)
+
+
+#: One prefix per route.  All three forms live on one page, so without it
+#: every input would carry the same id ("id_name" three times) and each label
+#: would point at the first form's field instead of its own.
+FORM_PREFIXES = {
+    "project_discussion": "project",
+    "build_request": "build",
+    "general_contact": "general",
+}
 
 
 def frontend_contact(request):
@@ -283,9 +456,12 @@ def frontend_contact(request):
     ctx = frontend_context(request)
     lang = ctx["lang"]
 
-    project_form = localize_form(INQUIRY_FORMS["project_discussion"](), lang)
-    build_form = localize_form(INQUIRY_FORMS["build_request"](), lang)
-    general_form = localize_form(INQUIRY_FORMS["general_contact"](), lang)
+    project_form = localize_form(
+        INQUIRY_FORMS["project_discussion"](prefix=FORM_PREFIXES["project_discussion"]), lang)
+    build_form = localize_form(
+        INQUIRY_FORMS["build_request"](prefix=FORM_PREFIXES["build_request"]), lang)
+    general_form = localize_form(
+        INQUIRY_FORMS["general_contact"](prefix=FORM_PREFIXES["general_contact"]), lang)
 
     ctx.update({
         "hero": HeroSection.objects.filter(page="contact", is_active=True).first(),
@@ -295,7 +471,7 @@ def frontend_contact(request):
         "general_form": general_form,
         "contact_success": request.GET.get("sent") == "1",
         "contact_form_type": request.GET.get("form", ""),
-        "meta_title": _meta_title(lang, ctx, "Contact", "تماس با ما", "اتصل بنا"),
+        "meta_title": _meta_title(lang, ctx, "Contact", "تماس با ما", "اتصل بنا", page_key="contact"),
         "meta_description": say(
             request,
             "Choose the most relevant path — discuss your project, build your request, "
@@ -307,6 +483,7 @@ def frontend_contact(request):
             "سيراجع فريقنا طلبك ويوصي بالخطوة التالية.",
         ),
     })
+    ctx["meta_description"] = _meta_description(lang, "contact", ctx.get("meta_description", ""))
     return render(request, "frontend/contact.html", ctx)
 
 
@@ -339,6 +516,17 @@ def frontend_page(request, slug):
         hero = HeroSection.objects.filter(page="custom", is_active=True).first()
 
     legal = get_copy(f"legal.{slug}", lang) if is_legal else None
+    if legal:
+        # Blocks edited under "Legal Pages" in the dashboard win over the
+        # approved draft that ships in code (review page 7: final wording is
+        # approved by AM Business).
+        rows = list(LegalSection.objects.filter(page=slug, is_active=True).order_by("order", "id"))
+        if rows:
+            legal = dict(legal)
+            legal["sections"] = [
+                {"heading": row.get_heading(lang), "body": row.get_body(lang)}
+                for row in rows
+            ]
     page_body = ""
     if page:
         page_body = page.get_content(lang)
@@ -357,7 +545,7 @@ def frontend_page(request, slug):
         "about": AboutSection.objects.filter(is_active=True).first(),
         "page_body": page_body,
         "legal": legal,
-        "legal_draft_notice": get_copy("legal.draft_notice", lang) if is_legal else "",
+        "legal_notice": get_copy("legal.notice", lang) if is_legal else "",
         "meta_title": f"{meta_title} - {_site_name(ctx, lang)}" if ctx.get("site_settings") else meta_title,
         "meta_description": meta_description,
     })
@@ -382,7 +570,7 @@ def frontend_submit_inquiry(request, form_type):
     if form_class is None:
         return redirect(reverse("frontend_contact"))
 
-    form = form_class(request.POST)
+    form = form_class(request.POST, prefix=FORM_PREFIXES.get(form_type))
 
     if form.is_valid():
         success_url = f"{reverse('frontend_contact')}?sent=1&form={form_type}"
@@ -408,7 +596,10 @@ def frontend_submit_inquiry(request, form_type):
     # visitor keeps everything they typed.
     ctx = frontend_context(request)
     lang = ctx["lang"]
-    forms = {name: localize_form(INQUIRY_FORMS[name](), lang) for name in INQUIRY_FORMS}
+    forms = {
+        name: localize_form(INQUIRY_FORMS[name](prefix=FORM_PREFIXES.get(name)), lang)
+        for name in INQUIRY_FORMS
+    }
     forms[form_type] = localize_form(form, lang)
     ctx.update({
         "hero": HeroSection.objects.filter(page="contact", is_active=True).first(),
@@ -418,7 +609,7 @@ def frontend_submit_inquiry(request, form_type):
         "general_form": forms["general_contact"],
         "contact_success": False,
         "contact_form_type": form_type,
-        "meta_title": _meta_title(lang, ctx, "Contact", "تماس با ما", "اتصل بنا"),
+        "meta_title": _meta_title(lang, ctx, "Contact", "تماس با ما", "اتصل بنا", page_key="contact"),
         "meta_description": "",
     })
     messages.error(request, say(
@@ -462,3 +653,20 @@ def frontend_newsletter_subscribe(request):
     # Redirect back
     referer = request.META.get("HTTP_REFERER", "/")
     return redirect(referer)
+
+
+def robots_txt(request):
+    """A small robots file: index the site, keep the dashboard out."""
+    from django.http import HttpResponse
+
+    lines = [
+        "User-agent: *",
+        "Disallow: /admin-panel/",
+        "Disallow: /accounts/",
+        "Disallow: /api/",
+        "Disallow: /set-language/",
+        "",
+        f"Sitemap: {request.build_absolute_uri('/sitemap.xml')}",
+        "",
+    ]
+    return HttpResponse("\n".join(lines), content_type="text/plain; charset=utf-8")

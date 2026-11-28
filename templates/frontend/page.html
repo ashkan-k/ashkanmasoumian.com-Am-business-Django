@@ -17,10 +17,10 @@
 
 <section class="am-section am-surface-deep am-section--ruled">
     <div class="container am-section-inner" style="max-width:900px;">
-        {% if legal_draft_notice %}
+        {% if legal_notice %}
         <div class="am-note am-mb-3">
             <div class="am-note__icon">i</div>
-            <div><p class="am-note__text">{{ legal_draft_notice }}</p></div>
+            <div><p class="am-note__text">{{ legal_notice }}</p></div>
         </div>
         {% endif %}
 
@@ -38,7 +38,7 @@
         {% endif %}
 
         <div class="am-mt-3">
-            <a href="{% url 'frontend_contact' %}#general-contact" class="am-textlink">{% tr "Questions? Contact AM Business" "پرسشی دارید؟ با ای ام بیزینس تماس بگیرید" "لديك سؤال؟ تواصل مع إي إم بيزنس" %} &rarr;</a>
+            <a href="{% url 'frontend_contact' %}#general-contact" class="am-textlink">{% tr "Questions? Contact AM Business" "پرسشی دارید؟ با ای ام بیزینس تماس بگیرید" "لديك سؤال؟ تواصل مع إي إم بيزنس" %}</a>
         </div>
     </div>
 </section>

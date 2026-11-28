@@ -1,0 +1,66 @@
+{
+ "passed": 10,
+ "total": 10,
+ "results": [
+  {
+   "item": "C-01",
+   "title": "Every page loads in three languages",
+   "status": "PASS",
+   "detail": "24 page responses, no template errors"
+  },
+  {
+   "item": "C-02",
+   "title": "Title, description, canonical, hreflang",
+   "status": "PASS",
+   "detail": "title, description, canonical and hreflang on all 24 pages"
+  },
+  {
+   "item": "C-03",
+   "title": "One h1 per page",
+   "status": "PASS",
+   "detail": "exactly one <h1> on every page"
+  },
+  {
+   "item": "C-04",
+   "title": "Every image has alt text",
+   "status": "PASS",
+   "detail": "every <img> carries alt text"
+  },
+  {
+   "item": "C-05",
+   "title": "No broken internal link",
+   "status": "PASS",
+   "detail": "11 distinct internal targets, all reachable"
+  },
+  {
+   "item": "C-06",
+   "title": "robots.txt and sitemap.xml",
+   "status": "PASS",
+   "detail": "robots.txt + sitemap.xml (8 urls)"
+  },
+  {
+   "item": "C-07",
+   "title": "API endpoints respond",
+   "status": "PASS",
+   "detail": "4 API endpoints respond"
+  },
+  {
+   "item": "C-08",
+   "title": "404 and access control",
+   "status": "PASS",
+   "detail": "unknown pages 404 · dashboard and inbox are closed"
+  },
+  {
+   "item": "C-09",
+   "title": "No leftover placeholders",
+   "status": "PASS",
+   "detail": "none of 10 placeholder patterns remain"
+  },
+  {
+   "item": "C-10",
+   "title": "Static assets reachable",
+   "status": "PASS",
+   "detail": "5 local assets found on disk"
+  }
+ ]
+}

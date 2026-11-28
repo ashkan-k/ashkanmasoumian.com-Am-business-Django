@@ -11,6 +11,10 @@
 
 		jsCloneNavs.forEach(nav => {
 			var navCloned = nav.cloneNode(true);
+			// A clone keeps the source ids, which would leave two elements with
+			// the same id in the document (and confuse every id selector).
+			navCloned.removeAttribute('id');
+			navCloned.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
 			navCloned.setAttribute('class', 'site-nav-wrap');
 			siteMobileMenuBody.appendChild(navCloned);
 		});
@@ -26,6 +30,8 @@
 
 				var newElSpan = document.createElement('span');
 				newElSpan.setAttribute('class', 'arrow-collapse collapsed');
+				newElSpan.setAttribute('role', 'button');
+				newElSpan.setAttribute('tabindex', '0');
 
 				// prepend equivalent to jquery
 				hasChild.insertBefore(newElSpan, refEl);

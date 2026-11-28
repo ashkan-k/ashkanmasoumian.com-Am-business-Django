@@ -1,0 +1,17 @@
+﻿== NAV ==
+1 'Home' | خانه | الرئيسية | url= / | parent= None | active= True | order= 1
+2 'About' | درباره ما | من نحن | url= /about/ | parent= None | active= True | order= 2
+3 'Services' | خدمات | الخدمات | url= /services/ | parent= None | active= True | order= 3
+4 'Solutions' | راهکارها | الحلول | url= /solutions/ | parent= None | active= True | order= 4
+5 'Work' | نمونهکارها | أعمالنا | url= /work/ | parent= None | active= True | order= 5
+6 'Contact' | تماس | اتصل بنا | url= /contact/ | parent= None | active= True | order= 6
+== SITE == 0
+== SOLUTIONS ==
+1 launch AM Launch | AM Launch | AM Launch
+2 boost AM Boost | AM Boost | AM Boost
+3 next AM Next | AM Next | AM Next
+4 icon AM Icon | AM Icon | AM Icon
+== LEADERSHIP ==
+2 Founder & CEO True
+3 Creative Director True
+4 Media Production Director True

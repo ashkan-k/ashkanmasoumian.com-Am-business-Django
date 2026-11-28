@@ -4,17 +4,17 @@ The Build Request "Select Services" step.  Choices are grouped by division
 so the four divisions stay visible as real headings (the handoff's approved
 fallback for a conditional multi-step form).
 {% endcomment %}
-{% with field.services.value as selected %}
+{% with field.services.value as selected %}{% with field.services.html_name as svc_name %}
 <div class="am-field{% if field.services.errors %} has-error{% endif %}">
-    <span class="am-label">{{ field.services.label }}</span>
+    <span class="am-label">{{ field.services.label }}{% if field.services.field.required %} <span class="am-req" aria-hidden="true">*</span>{% endif %}</span>
     {% for group_label, options in field.services.field.choices %}
     <fieldset class="am-fieldset">
         <legend class="am-fieldset__legend">{{ group_label }}</legend>
         <div class="am-checkgroup am-checkgroup--3">
             {% for value, label in options %}
-            <label class="am-check" for="id_services_{{ forloop.parentloop.counter }}_{{ forloop.counter }}">
-                <input type="checkbox" name="services" value="{{ value }}"
-                       id="id_services_{{ forloop.parentloop.counter }}_{{ forloop.counter }}"
+            <label class="am-check" for="id_{{ svc_name }}_{{ forloop.parentloop.counter }}_{{ forloop.counter }}">
+                <input type="checkbox" name="{{ svc_name }}" value="{{ value }}"
+                       id="id_{{ svc_name }}_{{ forloop.parentloop.counter }}_{{ forloop.counter }}"
                        {% if value in selected %}checked{% endif %}>
                 <span>{{ label }}</span>
             </label>
@@ -24,4 +24,4 @@ fallback for a conditional multi-step form).
     {% endfor %}
     {% if field.services.errors %}<ul class="am-errorlist">{% for error in field.services.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
 </div>
-{% endwith %}
+{% endwith %}{% endwith %}

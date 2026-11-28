@@ -32,13 +32,13 @@ NEED_OPTIONS = [
     ("ai_technology", "AI / Technology"),
     ("transformation", "Business Transformation"),
     ("personal_brand", "Personal Brand"),
-    ("not_sure", "Not Sure"),
+    ("not_sure", "Not Sure – Please Recommend"),
 ]
 
 ENGAGEMENT_OPTIONS = [
     ("one_time", "One-Time Project"),
     ("ongoing", "Ongoing / Monthly Support"),
-    ("not_sure", "Not Sure — Please Recommend"),
+    ("not_sure", "Not Sure – Please Recommend"),
 ]
 
 TIMELINE_OPTIONS = [
@@ -398,6 +398,9 @@ class BuildRequestForm(BaseInquiryForm, ConsentMixin):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        # The division labels are looked up under "division_*" so the value
+        # "marketing" (also a need option, labelled "Marketing") cannot win.
+        self.fields["divisions"].choice_prefix = "division_"
         self._all_service_choices = self._flatten_service_choices()
         self.fields["services"].choices = self._all_service_choices
 

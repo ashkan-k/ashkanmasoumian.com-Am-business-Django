@@ -28,7 +28,7 @@
 <section class="am-section am-surface-deep am-section--ruled" id="three-paths">
     <div class="container am-section-inner">
         <div class="am-section-head">
-            <span class="am-eyebrow">{% txt "contact.paths_title" %}</span>
+            <span class="am-eyebrow">{% tr "Three Routes" "سه مسیر" "ثلاثة مسارات" %}</span>
             <h2 class="am-section-title am-section-title--wide">{% txt "contact.paths_title" %}</h2>
         </div>
         <div class="am-paths">
@@ -37,7 +37,7 @@
                 <span class="am-path__num">{{ path.num }}</span>
                 <h3 class="am-path__title">{{ path.name }}</h3>
                 <p class="am-path__text">{{ path.text }}</p>
-                <a href="#{{ path.anchor }}" class="am-textlink">{{ path.link }} &rarr;</a>
+                <a href="#{{ path.anchor }}" class="am-textlink">{{ path.link }}</a>
             </article>
             {% endfor %}
         </div>
@@ -49,8 +49,10 @@
     <div class="am-success" role="status">
         <div class="am-success__icon">&#10003;</div>
         <div>
-            <p class="am-success__title">{% txt "contact.success_title" %}</p>
-            <p class="am-success__text">{% txt "contact.success_text" %}</p>
+            {% site_field "form_success_title" as success_title %}
+            {% site_field "form_success_text" as success_text %}
+            <p class="am-success__title">{% if success_title %}{{ success_title }}{% else %}{% txt "contact.success_title" %}{% endif %}</p>
+            <p class="am-success__text">{% if success_text %}{{ success_text }}{% else %}{% txt "contact.success_text" %}{% endif %}</p>
         </div>
     </div>
 </div>
@@ -130,7 +132,6 @@
                 <fieldset class="am-fieldset">
                     <legend class="am-fieldset__legend">{% tr "Step 1 — Engagement Type" "گام ۱ — نوع همکاری" "الخطوة ١ — نوع التعاقد" %}</legend>
                     {% include "frontend/partials/_field.html" with field=build_form.engagement %}
-                    <p class="am-scope__text" style="font-size:12px;">{% txt "contact.build_step1" %}</p>
                 </fieldset>
 
                 <fieldset class="am-fieldset">

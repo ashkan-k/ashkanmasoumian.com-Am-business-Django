@@ -140,6 +140,9 @@
                     <span>{% tr "Industries" "صنایع" "القطاعات" %}</span>
                 </a>
 
+                <a href="{% url 'admin_content_hub' 'legal' %}" class="nav-item {% if page_title == 'Legal Pages' %}active{% endif %}">
+                    <i class="ph ph-scales"></i> <span>{% tr "Legal Pages" "صفحات حقوقی" "الصفحات القانونية" %}</span>
+                </a>
                 <a href="{% url 'admin_content_hub' 'leadership' %}" class="nav-item {% if page_title == 'Leadership Roles' %}active{% endif %}">
                     <i class="ph ph-users-three"></i>
                     <span>{% tr "Leadership Roles" "نقشهای رهبری" "أدوار القيادة" %}</span>
@@ -157,6 +160,9 @@
                     <span>{% tr "Social Links" "شبکه‌های اجتماعی" "روابط التواصل" %}</span>
                 </a>
 
+                <a href="{% url 'admin_seo' %}" class="nav-item {% if page_title == 'Page SEO' %}active{% endif %}">
+                    <i class="ph ph-magnifying-glass"></i> <span>{% tr "Page SEO" "سئوی صفحات" "SEO الصفحات" %}</span>
+                </a>
                 <a href="{% url 'admin_pages' %}" class="nav-item {% if page_title == 'CMS Pages' %}active{% endif %}">
                     <i class="ph ph-file-text"></i>
                     <span>{% tr "Pages" "صفحات" "الصفحات" %}</span>

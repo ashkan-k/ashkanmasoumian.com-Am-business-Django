@@ -105,22 +105,14 @@ class Command(BaseCommand):
                 created["leadership"] += 1
 
         # ── 4. Six-page navigation ──────────────────────────────────────
-        nav = [
-            ("Home", "خانه", "الرئيسية", "/"),
-            ("About", "درباره ما", "من نحن", "/about/"),
-            ("Services", "خدمات", "الخدمات", "/services/"),
-            ("Solutions", "راهکارها", "الحلول", "/solutions/"),
-            ("Work", "نمونهکارها", "أعمالنا", "/work/"),
-            ("Contact", "تماس", "اتصل بنا", "/contact/"),
-        ]
-        for order, (en, fa, ar, url) in enumerate(nav, start=1):
-            if Navigation.objects.filter(url=url, parent=None).exists():
-                continue
-            Navigation.objects.create(
-                title_en=en, title_fa=fa, title_ar=ar,
-                url=url, order=order, is_active=True,
-            )
-            created["navigation"] += 1
+        # Canonical order Home / About / Services / Solutions / Work / Contact,
+        # plus the four Services anchors.  Shared with ``seed_data`` so the two
+        # commands can no longer create duplicate menu rows (review §03-01).
+        from core.repairs import NAV_CANON, normalize_navigation
+
+        before = Navigation.objects.count()
+        normalize_navigation()
+        created["navigation"] = max(0, Navigation.objects.count() - before)
 
         self.stdout.write(self.style.SUCCESS(
             "Handoff seed complete — solutions: {solutions}, industries: {industries}, "

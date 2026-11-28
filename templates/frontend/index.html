@@ -12,7 +12,7 @@
     {% endif %}
     <div class="container am-section-inner">
         <div class="am-hero__inner">
-            <span class="am-hero__eyebrow">{% tr "Integrated Business Growth & Transformation" "رشد و تحول یکپارچه کسب‌وکار" "نمو الأعمال وتحويلها المتكامل" %}</span>
+            <span class="am-hero__eyebrow">{% tr "Integrated Business Growth & Transformation Company" "شرکت یکپارچه رشد و تحول کسب‌وکار" "شركة متكاملة لنمو الأعمال وتحويلها" %}</span>
             <h1 class="am-hero__title">
                 {% tr "AM BUSINESS" "ای ام بیزینس" "إي إم بيزنس" %}
                 <span class="am-hero__accent">{% tr "From Vision to Success." "از چشم‌انداز تا موفقیت." "من الرؤية إلى النجاح." %}</span>
@@ -43,7 +43,7 @@
                     {% tr "A Strategic Growth Partner for the GCC" "شریک رشد استراتژیک برای خلیج فارس" "شريك نمو استراتيجي لدول الخليج" %}
                 </h2>
                 <p class="am-lead">
-                    {% tr "AM Business is an integrated business growth and transformation company based in the Sultanate of Oman, serving businesses, founders, organizations, and institutions across the GCC." "ای ام بیزینس یک شرکت یکپارچه رشد و تحول کسب‌وکار در سلطنت عمان است که به کسب‌وکارها، بنیان‌گذاران، سازمان‌ها و نهادها در سراسخ کشورهای خلیج فارس خدمات ارائه می‌دهد." "إي إم بيزنس شركة متكاملة لنمو الأعمال وتحويلها في سلطنة عُمان، تخدم الشركات والمؤسسين والمؤسسات في دول مجلس التعاون الخليجي." %}
+                    {% tr "AM Business is an integrated business growth and transformation company based in the Sultanate of Oman, serving businesses, founders, organizations, and institutions across the GCC." "ای ام بیزینس یک شرکت یکپارچه رشد و تحول کسب‌وکار در سلطنت عمان است که به کسب‌وکارها، بنیان‌گذاران، سازمان‌ها و نهادها در سراسر کشورهای خلیج فارس خدمات ارائه می‌دهد." "إي إم بيزنس شركة متكاملة لنمو الأعمال وتحويلها في سلطنة عُمان، تخدم الشركات والمؤسسين والمؤسسات في دول مجلس التعاون الخليجي." %}
                 </p>
                 <p class="am-lead">
                     {% tr "We bring together research, strategy, creativity, marketing, digital capabilities, and AI to help businesses make better decisions, strengthen their market position, and pursue sustainable growth." "ما پژوهش، استراتژی، خلاقیت، بازاریابی، قابلیت‌های دیجیتال و هوش مصنوعی را کنار هم قرار می‌دهیم تا کسب‌وکارها تصمیمات بهتری بگیرند، جایگاه بازار خود را تقویت کنند و رشد پایدار را دنبال کنند." "نجمع بين البحث والاستراتيجية والإبداع والتسويق والقدرات الرقمية والذكاء الاصطناعي لمساعدة الشركات على اتخاذ قرارات أفضل وتقوية موقعها في السوق والسعي نحو نمو مستدام." %}
@@ -52,7 +52,7 @@
                     <a href="{% url 'frontend_about' %}" class="am-textlink">{% tr "Learn More" "بیشتر بدانید" "اعرف المزيد" %}</a>
                 </div>
             </div>
-            <div class="am-split__media">
+            <div class="am-split__media{% if not home_about or not home_about.image %} am-split__media--empty{% endif %}">
                 {% if home_about and home_about.image %}
                 <img src="{{ home_about.image.url }}" alt="{% tr 'AM Business at work' 'ای ام بیزینس در حال کار' 'إي إم بيزنس أثناء العمل' %}" loading="lazy">
                 {% else %}
@@ -136,7 +136,7 @@
 <section class="am-section am-surface-deep am-section--ruled" id="solutions">
     <div class="container am-section-inner">
         <div class="am-section-head">
-            <span class="am-eyebrow">{% tr "Business Solutions" "راهکارهای کسب‌وکار" "حلول الأعمال" %}</span>
+            <span class="am-eyebrow">{% tr "Four Solutions" "چهار راهکار" "أربع حلول" %}</span>
             <h2 class="am-section-title am-section-title--wide">
                 {% tr "Business Solutions" "راهکارهای کسب‌وکار" "حلول الأعمال" %}
             </h2>
@@ -208,7 +208,7 @@
 <section class="am-section am-surface-darker" id="why">
     <div class="container am-section-inner">
         <div class="am-section-head am-section-head--center">
-            <span class="am-eyebrow">{% tr "Why AM Business" "چرا ای ام بیزینس" "لماذا إي إم بيزنس" %}</span>
+            <span class="am-eyebrow">{% tr "Our Principles" "اصول ما" "مبادئنا" %}</span>
             <h2 class="am-section-title" style="margin-left:auto;margin-right:auto;">
                 {% tr "Why AM Business" "چرا ای ام بیزینس" "لماذا إي إم بيزنس" %}
             </h2>
@@ -216,16 +216,16 @@
 
         <div class="am-pillars">
             <article class="am-pillar">
-                <h3 class="am-pillar__title">{% tr "Research Before Recommendation" "پژوهش پیش از توصیه" "البحث قبل على التوصية" %}</h3>
+                <h3 class="am-pillar__title">{% tr "Research Before Recommendation" "پژوهش پیش از توصیه" "البحث قبل التوصية" %}</h3>
                 <p class="am-pillar__text">{% tr "Understand before recommending." "پیش از توصیه، درک کنید." "افهم قبل أن توصي." %}</p>
             </article>
             <article class="am-pillar">
-                <h3 class="am-pillar__title">{% tr "Strategy Before Execution" "استراتژی پیش از اجرا" "الاستراتيجية قبل على التنفيذ" %}</h3>
-                <p class="am-pillar__text">{% tr "Clear direction before action." "جهت روشن پیش از اقدام." "اتجاه واضح قبل من الفعل." %}</p>
+                <h3 class="am-pillar__title">{% tr "Strategy Before Execution" "استراتژی پیش از اجرا" "الاستراتيجية قبل التنفيذ" %}</h3>
+                <p class="am-pillar__text">{% tr "Clear direction before action." "جهت روشن پیش از اقدام." "اتجاه واضح قبل الفعل." %}</p>
             </article>
             <article class="am-pillar">
                 <h3 class="am-pillar__title">{% tr "Integrated Capabilities" "قابلیت‌های یکپارچه" "قدرات متكاملة" %}</h3>
-                <p class="am-pillar__text">{% tr "Bring relevant disciplines together where integration creates greater value." "تخصص‌های مرتبط را کنار هم بگذارید، جایی که یکپارچگی ارزش بیشتری می‌سازد." "اجمع التخصصات ذات الصلة حيث تخلق التكامل قيمة أكبر." %}</p>
+                <p class="am-pillar__text">{% tr "Bring relevant disciplines together where integration creates greater value." "تخصص‌های مرتبط را کنار هم بگذارید، جایی که یکپارچگی ارزش بیشتری می‌سازد." "اجمع التخصصات ذات الصلة حيث يخلق التكامل قيمة أكبر." %}</p>
             </article>
             <article class="am-pillar">
                 <h3 class="am-pillar__title">{% tr "Flexible Engagement Model" "مدل همکاری انعطاف‌پذیر" "نموذج تعاون مرن" %}</h3>
@@ -259,7 +259,7 @@
                 <p class="am-step__text">{% tr "Research • Insight • Context" "پژوهش • بینش • زمینه" "البحث • الرؤية • السياق" %}</p>
             </article>
             <article class="am-step">
-                <h3 class="am-step__title">{% tr "Strategize & Define" "استراتژی و تعریف" "استراتيجي وحدد" %}</h3>
+                <h3 class="am-step__title">{% tr "Strategize & Define" "استراتژی و تعریف" "ضع الاستراتيجية وحدد" %}</h3>
                 <p class="am-step__text">{% tr "Direction • Priorities • Roadmap" "جهت • اولویت‌ها • نقشه راه" "الاتجاه • الأولويات • خارطة الطريق" %}</p>
             </article>
             <article class="am-step">
@@ -278,7 +278,7 @@
 <section class="am-section am-surface-darker" id="who-we-work-with">
     <div class="container am-section-inner">
         <div class="am-section-head">
-            <span class="am-eyebrow">{% tr "Who We Work With" "با چه کسانی کار می‌کنیم" "مع من نعمل" %}</span>
+            <span class="am-eyebrow">{% tr "Our Clients" "مشتریان ما" "عملاؤنا" %}</span>
             <h2 class="am-section-title am-section-title--wide">
                 {% tr "Who We Work With" "با چه کسانی کار می‌کنیم" "مع من نعمل" %}
             </h2>
@@ -301,7 +301,7 @@
                 <h3 class="am-pillar__title">{% tr "Founders & Entrepreneurs" "بنیان‌گذاران و کارآفرینان" "المؤسسون ورجال الأعمال" %}</h3>
             </article>
             <article class="am-pillar">
-                <h3 class="am-pillar__title">{% tr "International Companies Entering the GCC" "شرکت‌های بین‌المللی ورود به خلیج فارس" "الشركات الدولية الداخلة إلى الخليج" %}</h3>
+                <h3 class="am-pillar__title">{% tr "International Companies Entering the GCC" "شرکت‌های بین‌المللی در حال ورود به بازار خلیج فارس" "الشركات الدولية الداخلة إلى الخليج" %}</h3>
             </article>
         </div>
     </div>
@@ -311,7 +311,7 @@
 <section class="am-section am-surface-deep am-section--ruled" id="gcc">
     <div class="container am-section-inner">
         <div class="am-split am-split--reverse">
-            <div class="am-split__media">
+            <div class="am-split__media am-split__media--empty">
                 <div class="am-split__media--placeholder">{% tr "Muscat, Sultanate of Oman" "مسقط، سلطنت عمان" "مسقط، سلطنة عُمان" %}</div>
             </div>
             <div class="am-split__body">
@@ -320,7 +320,7 @@
                     {% tr "Oman-Based. GCC-Focused." "مستقر در عمان. متمرکز بر خلیج فارس." "قاعدة في عُمان. تركيز على الخليج." %}
                 </h2>
                 <p class="am-lead">
-                    {% tr "Based in the Sultanate of Oman, AM Business operates with a strategic focus on opportunities, relationships, and growth across the GCC." "ای ام بیزینس در سلطنت عمان مستقر است و با تمرکز استراتژیک بر فرصت‌ها، روابط و رشد در سراسخ خلیج فارس فعالیت می‌کند." "يقع مقر إي إم بيزنس في سلطنة عُمان ويعمل بتركيز استراتيجي على الفرص والعلاقات والنمو في دول الخليج." %}
+                    {% tr "Based in the Sultanate of Oman, AM Business operates with a strategic focus on opportunities, relationships, and growth across the GCC." "ای ام بیزینس در سلطنت عمان مستقر است و با تمرکز استراتژیک بر فرصت‌ها، روابط و رشد در سراسر خلیج فارس فعالیت می‌کند." "يقع مقر إي إم بيزنس في سلطنة عُمان ويعمل بتركيز استراتيجي على الفرص والعلاقات والنمو في دول الخليج." %}
                 </p>
             </div>
         </div>
@@ -328,16 +328,18 @@
 </section>
 
 <!-- ══════════════ 09 — WORK PREVIEW ══════════════ -->
-{% if work_items %}
 <section class="am-section am-surface-darker" id="work-preview">
     <div class="container am-section-inner">
         <div class="am-section-head">
-            <span class="am-eyebrow">{% tr "Selected Creative Work" "آثار خلاقانه منتخب" "أعمال إبداعية مختارة" %}</span>
+            <span class="am-eyebrow">{% tr "Portfolio" "نمونه‌کارها" "الأعمال" %}</span>
             <h2 class="am-section-title am-section-title--wide">
                 {% tr "Selected Creative Work" "آثار خلاقانه منتخب" "أعمال إبداعية مختارة" %}
             </h2>
             <p class="am-section-subtitle">
                 {% tr "A curated selection of creative and production work from AM Creative Studio." "گزیده‌ای از آثار خلاقانه و تولیدی استودیو خلاقیت ای ام." "مجموعة مختارة من أعمال الإبداع والإنتاج من استوديو إي إم الإبداعي." %}
+            </p>
+            <p class="am-section-subtitle">
+                {% tr "Some engagements cannot be published for confidentiality reasons; relevant examples are shared in a qualified business discussion." "برخی همکاری‌ها به دلایل محرمانگی قابل انتشار نیستند؛ نمونه‌های مرتبط در گفتگوی تجاری واجد شرایط به اشتراک گذاشته می‌شود." "لا يمكن نشر بعض التعاقدات لأسباب تتعلق بالسرية؛ وتُشارك الأمثلة ذات الصلة في مناقشة أعمال مؤهلة." %}
             </p>
         </div>
 
@@ -358,6 +360,10 @@
                     {% if work_title %}<span class="am-work-tile__label" style="color:var(--am-gold);font-weight:600;text-transform:none;letter-spacing:0;">{{ work_title }}</span>{% endif %}
                 </div>
             </article>
+            {% empty %}
+            <article class="am-work-tile am-work-tile--pending">
+                <div class="am-work-tile__placeholder">{% tr "Approved project material is published here as it is released." "مواد پروژه تأییدشده به‌تدریج که برای انتشار آزاد شود، اینجا منتشر می‌شود." "تُنشر مواد المشاريع المعتمدة هنا عند الإفراج عنها." %}</div>
+            </article>
             {% endfor %}
         </div>
 
@@ -366,7 +372,6 @@
         </div>
     </div>
 </section>
-{% endif %}
 
 <!-- ══════════════ 10 — FINAL CTA ══════════════ -->
 {% include "frontend/partials/_cta.html" %}
