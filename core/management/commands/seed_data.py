@@ -55,18 +55,18 @@ class Command(BaseCommand):
             "site_name_ar": "إي إم بيزنس",
             "phone": "+968 94 749 749",
             "email": "info@ambusinessintl.com",
-            "address_en": "Murtafaat Al Matar, Al Seeb, Muscat Governorate",
-            "address_fa": "مطورفات المطار، السیب، استان مسقط",
-            "address_ar": "مرتفعات المطار، السيب، محافظة مسقط",
-            "copyright_text_en": "By Am Business Creative Division",
-            "copyright_text_fa": "توسط تیم خلاق ای ام بیزینس",
-            "copyright_text_ar": "من فريق إي إم بيزنس الإبداعي",
+            "address_en": "Muscat, Sultanate of Oman",
+            "address_fa": "مسقط، سلطنت عمان",
+            "address_ar": "مسقط، سلطنة عُمان",
+            "copyright_text_en": "All rights reserved.",
+            "copyright_text_fa": "همه حقوق محفوظ است.",
+            "copyright_text_ar": "جميع الحقوق محفوظة.",
             "meta_description_en": "Integrated business growth and transformation company based in Muscat, Oman.",
             "meta_description_fa": "شرکت یکپارچه رشد و تحول کسب و کار در مسقط، عمان.",
             "meta_description_ar": "شركة متكاملة لنمو الأعمال والتحول مقرها مسقط، عُمان.",
             "footer_phone": "+968 94 749 749",
-            "footer_location": "Murtafaat Al Matar, Al Seeb, Muscat Governorate",
-            "footer_linkedin": "ambusinessintl",
+            "footer_location": "Muscat, Sultanate of Oman",
+            "footer_linkedin": "showcase/ambusinessintl",
             "footer_whatsapp": "+968 94 749 749",
             "footer_instagram": "ambusinessintl",
             "footer_email": "info@ambusinessintl.com",
@@ -80,9 +80,13 @@ class Command(BaseCommand):
             self.stdout.write("  Site Settings: kept")
 
         # ── Social Links ──
+        # Rev 1.2: the approved LinkedIn destination is the showcase page, and
+        # WhatsApp uses the business number. The Instagram row is kept only as
+        # an editable placeholder — it is not rendered until the owner
+        # confirms the exact profile (see views_frontend.INSTAGRAM_CONFIRMED).
         for i, (platform, url) in enumerate([
-            ("linkedin", "https://linkedin.com/company/ambusinessintl"),
-            ("instagram", "https://instagram.com/ambusinessintl"),
+            ("linkedin", "https://www.linkedin.com/showcase/ambusinessintl"),
+            ("instagram", "https://www.instagram.com/ambusinessintl"),
             ("whatsapp", "https://wa.me/96894749749"),
             ("email", "mailto:info@ambusinessintl.com"),
         ]):
@@ -445,4 +449,13 @@ Outcome-Oriented Partnership: We focus on business value and meaningful outcomes
         if backfilled:
             self.stdout.write(self.style.WARNING(
                 f"\n{backfilled} empty translation field(s) filled in on existing rows."))
+
+        # Rev 1.2: this legacy seeder also predates the brand palette, the
+        # approved social destinations and the single-founder roster, so run
+        # the canonical repairs afterwards.  Idempotent and safe to repeat.
+        from core import repairs
+        repairs.normalize_site_settings()
+        repairs.normalize_brand_colours()
+        repairs.normalize_leadership_roster()
+        repairs.normalize_social_profiles()
         self.stdout.write(self.style.SUCCESS("Done! Database seeded with AM Business content."))

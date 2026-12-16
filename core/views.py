@@ -26,8 +26,8 @@ from django.forms import modelform_factory
 
 #: Palette offered next to every colour input (brand colours first).
 COLOR_PALETTE = [
-    "#530e69", "#3a0a4a", "#6d1a8a", "#8b2fa8",
-    "#e2a83e", "#c4912e", "#f5d68a", "#fdf3dd",
+    "#400a56", "#2c0739", "#5a1276", "#7a2395",
+    "#ebcd6a", "#b4751b", "#f4e3a6", "#fdf8e7",
     "#222222", "#111827", "#475569", "#94a3b8",
     "#ffffff", "#f8f9fa", "#efefef", "#e2e8f0",
     "#0f766e", "#1d4ed8", "#b91c1c", "#15803d",

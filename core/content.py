@@ -1,9 +1,14 @@
 """Approved website copy for AM Business.
 
-The English strings below are transcribed verbatim from the client handoff
-``AM_Business_Website_FINAL_Visual_NoCode_Designer_Handoff_FA.pdf`` (v1.0,
-16 October 2026, pages 12–32).  The handoff states that the approved English
-copy is authoritative and must not be edited or expanded by the implementer.
+The English strings below are transcribed from the client handoff
+``AM_Business_Website_FINAL_Designer_Handoff_2027_REV1.2_FA_EN.pdf``
+(Rev 1.2, 08 December 2026), which supersedes the earlier v1.0 document.
+The handoff states that the approved English copy is authoritative and must
+not be edited or expanded by the implementer.
+
+Where Rev 1.2 itself is internally inconsistent (for example the p.19 "How We
+Work" mockup, which contradicts the p.26 approved copy), the approved copy
+wins and the deviation is noted at the point of use.
 
 Persian and Arabic are translations of that approved copy.  When a
 translation is omitted the English string is used as the fallback, so the
@@ -284,36 +289,35 @@ ABOUT = {
         "والوعي الثقافي وفرص النمو.",
     ),
 
-    "leadership_title": t("Leadership & Management Structure", "ساختار رهبری و مدیریت", "هيكل القيادة والإدارة"),
+    # ── 09 — FOUNDER & CEO ──────────────────────────────────────────────
+    # Rev 1.2, A-06: only the founder is presented on the site. The former
+    # "Creative Director" / "Media Production Director" / "Functional
+    # Leadership Across" cards were removed because they implied a management
+    # roster the client never approved. That is a *scope* decision, not a
+    # statement that other roles are illustrative or fictitious: Mr. Payam is
+    # a real person with an official portrait in the Company Profile, he is
+    # simply not introduced in this section.
+    "leadership_title": t("Founder & CEO", "بنیان‌گذار و مدیرعامل", "المؤسس والرئيس التنفيذي"),
     "leadership_note": t(
-        "The leadership team sets direction, keeps every division aligned to one business objective, and stays accountable for the quality of the work delivered.",
-        "تیم رهبری جهت‌گیری را تعیین می‌کند، همه بخش‌ها را هم‌راستا با یک هدف کسب‌وکاری نگه می‌دارد و در قبال کیفیت کار ارائه‌شده پاسخ‌گو است.",
-        "يحدد فريق القيادة التوجه، ويحافظ على مواءمة جميع الأقسام مع هدف أعمال واحد، ويبقى مسؤولاً عن جودة العمل المُسلَّم.",
+        "AM Business is led by its founder, supported by specialist expertise configured around each engagement.",
+        "ای ام بیزینس توسط بنیان‌گذار خود رهبری می‌شود و تخصص‌های تخصصی متناسب با هر پروژه پیرامون او گرد می‌آیند.",
+        "يقود إي إم بيزنس مؤسسها، بدعم من خبرات متخصصة تُهيَّأ حول كل ارتباط.",
     ),
     "leadership_roles": [
         obj(
-            name=t("Founder & CEO", "بنیانگذار و مدیرعامل", "المؤسس والرئيس التنفيذي"),
-            text=t("Strategic Direction / Corporate Growth / Business Development / Partnerships / GCC Expansion",
-                   "جهتگیری استراتژیک / رشد سازمانی / توسعه کسبوکار / مشارکتها / گسترش در خلیج فارس",
-                   "التوجه الاستراتيجي / نمو الشركة / تطوير الأعمال / الشراكات / التوسع الخليجي"),
-        ),
-        obj(
-            name=t("Creative Director", "مدیر خلاقیت", "المدير الإبداعي"),
-            text=t("Creative Direction / Brand Standards / Visual Communication / Design Quality",
-                   "جهتدهی خلاقانه / استانداردهای برند / ارتباط بصری / کیفیت طراحی",
-                   "التوجيه الإبداعي / معايير العلامة / التواصل البصري / جودة التصميم"),
-        ),
-        obj(
-            name=t("Media Production Director", "مدیر تولید رسانه", "مدير إنتاج الوسائط"),
-            text=t("Photography / Videography / Production / Editing / Post-Production Quality",
-                   "عکاسی / فیلمبرداری / تولید / تدوین / کیفیت پساتولید",
-                   "التصوير / الفيديو / الإنتاج / المونتاج / جودة ما بعد الإنتاج"),
+            name=t("Dr. Ashkan Masoumian", "دکتر اشکان معصومیان", "د. أشكان معصوميان"),
+            text=t(
+                "Business Strategy · Strategic Advisory · Business Development · Strategic Partnerships · GCC Growth",
+                "استراتژی کسب‌وکار · مشاوره استراتژیک · توسعه کسب‌وکار · مشارکت‌های استراتژیک · رشد در خلیج فارس",
+                "استراتيجية الأعمال · الاستشارات الاستراتيجية · تطوير الأعمال · الشراكات الاستراتيجية · النمو الخليجي",
+            ),
+            bio=t(
+                "Leads the strategic direction, growth, major client relationships, and overall development of AM Business.",
+                "رهبری جهت‌گیری استراتژیک، رشد، روابط با مشتریان کلیدی و توسعه کلی ای ام بیزینس.",
+                "يقود التوجه الاستراتيجي والنمو وعلاقات العملاء الرئيسيين والتطوير الشامل لإي إم بيزنس.",
+            ),
         ),
     ],
-    "leadership_functional_label": t("Functional Leadership Across", "رهبری کارکردی در حوزههای", "قيادة وظيفية عبر"),
-    "leadership_functional": t("Strategy / Marketing / Digital / AI / Technology / Research / Professional Advisory",
-                               "استراتژی / بازاریابی / دیجیتال / هوش مصنوعی / فناوری / پژوهش / مشاوره حرفهای",
-                               "الاستراتيجية / التسويق / الرقمنة / الذكاء الاصطناعي / التقنية / البحث / الاستشارات المهنية"),
 
     "standards_title": t("The Standard We Work By.", "استانداردی که با آن کار میکنیم.", "المعيار الذي نعمل به."),
     "standards_items": [
@@ -340,6 +344,44 @@ ABOUT = {
 
     "cta_title": t("Have a Business Challenge or Growth Opportunity?", "چالش کسبوکاری یا فرصت رشدی دارید؟", "لديك تحدٍّ في أعمالك أو فرصة نمو؟"),
     "cta_text": t("Let's start with a conversation.", "بیایید با یک گفتگو آغاز کنیم.", "لنبدأ بمحادثة."),
+}
+
+# ────────────────────────────────────────────────────────────────────────
+#  HOME (pages 25–27)
+# ────────────────────────────────────────────────────────────────────────
+
+HOME = {
+    # Rev 1.2, correction 02: the approved four steps are the ones printed on
+    # p.26.  The p.19 mockup (Research / Strategy / Execution / Measure) is
+    # superseded and must never be reintroduced.  Templates render this list,
+    # so the wording has exactly one source.
+    "how_we_work_title": t(
+        "From Understanding to Growth.",
+        "از درک تا رشد.",
+        "من الفهم إلى النمو.",
+    ),
+    "steps": [
+        obj(
+            num="01",
+            name=t("Understand & Diagnose", "درک و تشخیص", "افهم وحلل"),
+            text=t("Research • Insight • Context", "پژوهش • بینش • زمینه", "البحث • الرؤية • السياق"),
+        ),
+        obj(
+            num="02",
+            name=t("Strategize & Define", "استراتژی و تعریف", "ضع الاستراتيجية وحدد"),
+            text=t("Direction • Priorities • Roadmap", "جهت • اولویت‌ها • نقشه راه", "الاتجاه • الأولويات • خارطة الطريق"),
+        ),
+        obj(
+            num="03",
+            name=t("Create, Build & Activate", "خلق، ساخت و فعال‌سازی", "أنشئ وابنِ وفعّل"),
+            text=t("Creative • Marketing • Digital • AI", "خلاقیت • بازاریابی • دیجیتال • هوش مصنوعی", "الإبداع • التسويق • الرقمنة • الذكاء الاصطناعي"),
+        ),
+        obj(
+            num="04",
+            name=t("Measure, Improve & Grow", "اندازه‌گیری، بهبود و رشد", "قِس وحسّن و انمُ"),
+            text=t("Performance • Optimization • Opportunity", "عملکرد • بهینه‌سازی • فرصت", "الأداء • التحسين • الفرصة"),
+        ),
+    ],
 }
 
 # ────────────────────────────────────────────────────────────────────────
@@ -1218,6 +1260,7 @@ LEGAL = {
 
 COPY = {
     "common": COMMON,
+    "home": HOME,
     "home_cta": HOME_CTA,
     "about": ABOUT,
     "services": SERVICES,

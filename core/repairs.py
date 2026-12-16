@@ -388,6 +388,204 @@ def normalize_leadership(dry_run=False):
     return report
 
 
+def normalize_social_profiles(dry_run=False):
+    """Publish the approved social destinations (Rev 1.2, correction 03).
+
+    LinkedIn is a *showcase* page (``showcase/ambusinessintl``), not a company
+    page, and WhatsApp is the business number.  Instagram is deliberately left
+    alone: its exact URL is still awaiting the owner's confirmation, and the
+    footer hides the legacy handle until then.
+    """
+    from .models import SiteSettings, SocialLink
+
+    report = {"updated": []}
+    site = SiteSettings.objects.first()
+    if site is not None:
+        changed = []
+        linkedin = (site.footer_linkedin or "").strip()
+        if not linkedin or "company/ambusinessintl" in linkedin.lower() or linkedin.lower() == "ambusinessintl":
+            site.footer_linkedin = "showcase/ambusinessintl"
+            changed.append("footer_linkedin")
+        if not (site.footer_whatsapp or "").strip():
+            site.footer_whatsapp = "+968 94 749 749"
+            changed.append("footer_whatsapp")
+        if changed:
+            report["updated"].extend(f"SiteSettings.{f}" for f in changed)
+            if not dry_run:
+                site.save(update_fields=changed)
+
+    for row in SocialLink.objects.filter(platform__iexact="linkedin"):
+        url = (row.url or "").strip()
+        if "linkedin.com/company/ambusinessintl" in url.lower():
+            row.url = "https://www.linkedin.com/showcase/ambusinessintl"
+            report["updated"].append(f"SocialLink#{row.pk}.url")
+            if not dry_run:
+                row.save(update_fields=["url"])
+
+    if not SocialLink.objects.filter(platform__iexact="whatsapp", url__icontains="96894749749").exists():
+        report["updated"].append("SocialLink.whatsapp")
+        if not dry_run:
+            SocialLink.objects.create(
+                platform="whatsapp", url="https://wa.me/96894749749",
+                is_active=True, order=2,
+            )
+    return report
+
+
+#: Legacy leadership cards removed by Rev 1.2 (A-06).  Matched by title so an
+#: editor's own row is never deleted by accident.
+LEGACY_LEADERSHIP_TITLES = (
+    "Creative Director",
+    "Media Production Director",
+    "Functional Leadership Across",
+)
+
+#: Approved Founder & CEO copy (handoff p.29 / Company Profile p.5).
+FOUNDER = {
+    "title_en": "Founder & CEO",
+    "title_fa": "بنیان‌گذار و مدیرعامل",
+    "title_ar": "المؤسس والرئيس التنفيذي",
+    "name_en": "Dr. Ashkan Masoumian",
+    "name_fa": "دکتر اشکان معصومیان",
+    "name_ar": "د. أشكان معصوميان",
+    "bio_en": ("Leads the strategic direction, growth, major client relationships, and overall "
+               "development of AM Business."),
+    "bio_fa": ("رهبری جهت‌گیری استراتژیک، رشد، روابط با مشتریان کلیدی و توسعه کلی ای ام بیزینس."),
+    "bio_ar": ("يقود التوجه الاستراتيجي والنمو وعلاقات العملاء الرئيسيين والتطوير الشامل لإي إم بيزنس."),
+    "responsibilities_en": ("Business Strategy · Strategic Advisory · Business Development · "
+                            "Strategic Partnerships · GCC Growth"),
+    "responsibilities_fa": ("استراتژی کسب‌وکار · مشاوره استراتژیک · توسعه کسب‌وکار · "
+                            "مشارکت‌های استراتژیک · رشد در خلیج فارس"),
+    "responsibilities_ar": ("استراتيجية الأعمال · الاستشارات الاستراتيجية · تطوير الأعمال · "
+                            "الشراكات الاستراتيجية · النمو الخليجي"),
+}
+
+
+#: Responsibilities strings written by the pre-1.2 seeds.  Only these are
+#: replaced; anything an editor typed by hand is left alone.
+LEGACY_FOUNDER_RESPONSIBILITIES = {
+    "Strategic Direction / Corporate Growth / Business Development / Partnerships / GCC Expansion",
+}
+
+#: Founder biographies written by the pre-1.2 seeds.  Matched by prefix so a
+#: seed that only differs in trailing punctuation still receives the approved
+#: p.29 sentence ("Leads the strategic direction, growth, major client
+#: relationships, and overall development of AM Business.").
+LEGACY_FOUNDER_BIOS = (
+    "Founder and CEO of AM Business.",
+    "بنیان‌گذار و مدیرعامل ای ام بیزینس.",
+    "المؤسس والرئيس التنفيذي لإي إم بيزنس.",
+)
+
+
+def normalize_leadership_roster(dry_run=False):
+    """Leave exactly one leadership card: the Founder & CEO.
+
+    Rev 1.2 (A-06) removes the unnamed role cards.  Only the founder's real
+    name, portrait and approved description are shown; no other manager is
+    introduced in this section.  That is a presentation decision — it does not
+    claim the other roles are fictitious, so no "hypothetical manager" wording
+    is used anywhere.
+    """
+    from .models import LeadershipRole
+
+    report = {"updated": [], "deleted": [], "created": False}
+
+    removed = LeadershipRole.objects.filter(title_en__in=LEGACY_LEADERSHIP_TITLES)
+    for row in removed:
+        report["deleted"].append({"id": row.pk, "title_en": row.title_en})
+        if not dry_run:
+            row.delete()
+
+    founder = (LeadershipRole.objects.filter(title_en__icontains="CEO").order_by("order", "id").first()
+               or LeadershipRole.objects.filter(name_en__icontains="Masoumian").order_by("order", "id").first())
+    if founder is None:
+        report["created"] = True
+        if not dry_run:
+            LeadershipRole.objects.create(
+                role="executive", order=0, is_active=True, **FOUNDER
+            )
+        return report
+
+    changed = []
+    for field, value in FOUNDER.items():
+        current = (getattr(founder, field, "") or "").strip()
+        replace = not current or current in LEGACY_FOUNDER_RESPONSIBILITIES
+        if field.startswith("bio_"):
+            replace = not current or current.startswith(LEGACY_FOUNDER_BIOS)
+        # The card label is always the approved one; prose is only filled when
+        # blank (or when it is the superseded seed text).
+        if field.startswith("title_"):
+            replace = True
+        if replace and current != value:
+            setattr(founder, field, value)
+            changed.append(field)
+    if founder.role != "executive":
+        founder.role = "executive"
+        changed.append("role")
+    if founder.order != 0:
+        founder.order = 0
+        changed.append("order")
+    if not founder.is_active:
+        founder.is_active = True
+        changed.append("is_active")
+    if changed:
+        report["updated"] = changed
+        if not dry_run:
+            founder.save(update_fields=changed)
+    return report
+
+
+#: Legacy brand hexes → official Company Profile colours (Rev 1.2, correction
+#: 01).  The handoff's own note says its proposed values are only suggestions
+#: and the brand file has priority, so every stored colour is migrated here.
+BRAND_COLOUR_MAP = {
+    "#530e69": "#400a56",
+    "#3a0a4a": "#2c0739",
+    "#2b0736": "#1c0424",
+    "#e2a83e": "#ebcd6a",
+    "#c4912e": "#b4751b",
+    "#f0c477": "#f4e3a6",
+    "#6d1a8a": "#5a1276",
+    "#8b2fa8": "#7a2395",
+    "#f5d68a": "#f4e3a6",
+    "#fdf3dd": "#fdf8e7",
+}
+
+
+def normalize_brand_colours(dry_run=False):
+    """Rewrite stored theme colours to the official brand palette."""
+    from .models import SectionStyle, SiteSettings
+
+    report = {"updated": []}
+    fields = ("background_color", "overlay_color", "text_color", "heading_color",
+              "card_background", "card_text_color")
+
+    for row in SectionStyle.objects.all():
+        changed = []
+        for field in fields:
+            value = (getattr(row, field, "") or "").strip()
+            replacement = BRAND_COLOUR_MAP.get(value.lower())
+            if replacement:
+                setattr(row, field, replacement)
+                changed.append(field)
+        if changed:
+            report["updated"].extend(f"SectionStyle[{row.section}].{f}" for f in changed)
+            if not dry_run:
+                row.save(update_fields=changed)
+
+    site = SiteSettings.objects.first()
+    if site is not None:
+        value = (site.footer_background_color or "").strip()
+        replacement = BRAND_COLOUR_MAP.get(value.lower())
+        if replacement:
+            site.footer_background_color = replacement
+            report["updated"].append("SiteSettings.footer_background_color")
+            if not dry_run:
+                site.save(update_fields=["footer_background_color"])
+    return report
+
+
 @transaction.atomic
 def repair_review_findings(dry_run=False, backup_dir=None, force_labels=True):
     """Run every repair; safe to call on every deploy."""
@@ -408,4 +606,7 @@ def _run_all(dry_run=False, backup_dir=None, force_labels=True):
                                            force_labels=force_labels),
         "site_settings": normalize_site_settings(dry_run=dry_run),
         "leadership": normalize_leadership(dry_run=dry_run),
+        "leadership_roster": normalize_leadership_roster(dry_run=dry_run),
+        "brand_colours": normalize_brand_colours(dry_run=dry_run),
+        "social_profiles": normalize_social_profiles(dry_run=dry_run),
     }

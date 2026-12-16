@@ -255,8 +255,12 @@
                 <div>
                     <p class="am-direct__label">{% tr "Social" "شبکههای اجتماعی" "وسائل التواصل" %}</p>
                     <p class="am-direct__value">
-                        {% if site_settings.footer_linkedin %}<a href="https://linkedin.com/company/{{ site_settings.footer_linkedin }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
-                        {% if site_settings.footer_instagram %}<a href="https://instagram.com/{{ site_settings.footer_instagram }}" target="_blank" rel="noopener">Instagram</a>{% endif %}
+                        {% comment %}
+                        Same normalised, de-duplicated list as the footer, so
+                        the approved LinkedIn showcase and WhatsApp appear here
+                        too and an unconfirmed Instagram profile stays hidden.
+                        {% endcomment %}
+                        {% for social in footer_socials %}{% if social.label != "Email" %}<a href="{{ social.url }}" target="_blank" rel="noopener">{{ social.label }}</a> {% endif %}{% endfor %}
                     </p>
                 </div>
             </div>

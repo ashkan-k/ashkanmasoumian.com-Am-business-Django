@@ -230,13 +230,22 @@ class BaseInquiryForm(forms.ModelForm):
             required=False, widget=forms.HiddenInput(),
             help_text="Leave this field empty.",
         )
+        # Lead context (LE-05): filled in by a tiny script on the page and
+        # always overwritten server-side when empty, so a missing value can
+        # never block a submission.
+        for name in ("source_page", "cta_id", "selected_solution"):
+            self.fields[name] = forms.CharField(
+                required=False, widget=forms.HiddenInput(),
+            )
         # Explicit consent, attached here because Field attributes on a plain
         # mixin are not collected by Django's DeclarativeFieldsMetaclass.
         self.fields["consent"] = forms.BooleanField(
             label=CONSENT_LABEL, required=True,
         )
         self.order_fields(["name", "company", "role", "email", "country_code",
-                           "phone", "country", "website", "website_url", "consent"])
+                           "phone", "country", "website", "website_url",
+                           "source_page", "cta_id", "selected_solution",
+                           "consent"])
         for field in self.fields.values():
             if isinstance(field.widget, (forms.TextInput, forms.Textarea,
                                          forms.EmailInput, forms.Select,

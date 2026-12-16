@@ -166,7 +166,8 @@ class SiteSettings(TimestampedModel):
     footer_location = models.CharField(max_length=500, blank=True, default="Muscat, Sultanate of Oman", verbose_name="Footer Location")
     footer_location_fa = models.CharField(max_length=500, blank=True, default="مسقط، سلطنت عمان", verbose_name="Footer Location (FA)")
     footer_location_ar = models.CharField(max_length=500, blank=True, default="مسقط، سلطنة عُمان", verbose_name="Footer Location (AR)")
-    footer_linkedin = models.CharField(max_length=200, blank=True, default="ambusinessintl", verbose_name="LinkedIn Username")
+    footer_linkedin = models.CharField(max_length=200, blank=True, default="showcase/ambusinessintl", verbose_name="LinkedIn Username or Path",
+                                       help_text="A handle, a path such as showcase/ambusinessintl, or a full URL")
     footer_whatsapp = models.CharField(max_length=50, blank=True, default="+968 94 749 749", verbose_name="WhatsApp Number")
     footer_instagram = models.CharField(max_length=200, blank=True, default="ambusinessintl", verbose_name="Instagram Username")
     footer_email = models.EmailField(blank=True, default="info@ambusinessintl.com", verbose_name="Footer Email")
@@ -965,7 +966,7 @@ class SectionStyle(TimestampedModel):
 
     # ── Background & colours ──
     background_color = models.CharField(max_length=50, blank=True, default="", verbose_name="Background Colour",
-                                        help_text="Pick from the palette or type a value such as #530e69")
+                                        help_text="Pick from the palette or type a value such as #400a56")
     background_image = models.ImageField(upload_to="sections/backgrounds/", blank=True, null=True,
                                          verbose_name="Background Image",
                                          help_text="Overrides the background colour")
@@ -1346,10 +1347,11 @@ class Industry(TimestampedModel):
 
 
 class LeadershipRole(TimestampedModel):
-    """A leadership / management role shown on the About page.
+    """One leadership card on the About page.
 
-    The handoff lists roles only — no names, photos or biographies — so
-    this model intentionally has no name or image field.
+    Rev 1.2 (A-06) presents the founder only.  A row may be role-only (the
+    v1.0 behaviour) or carry a person's name, short profile and portrait; the
+    template adapts via :attr:`has_profile`.
     """
 
     ROLE_CHOICES = [
@@ -1436,6 +1438,11 @@ class InquirySubmission(TimestampedModel):
         ("new", "New"),
         ("in_review", "In Review"),
         ("contacted", "Contacted"),
+        # Rev 1.2, OP-02 — the pipeline the owner follows after first contact.
+        ("discovery_scope", "Discovery / Scope"),
+        ("proposal", "Proposal"),
+        ("won", "Won"),
+        ("lost", "Lost"),
     ]
 
     form_type = models.CharField(max_length=30, choices=FORM_TYPES, default="general_contact",
@@ -1476,6 +1483,24 @@ class InquirySubmission(TimestampedModel):
     is_replied = models.BooleanField(default=False, verbose_name="Is Replied")
     notes = models.TextField(blank=True, default="", verbose_name="Internal Notes")
 
+    # ── Lead context (Rev 1.2, LE-05 / SOL-10 / OP-01) ──
+    # Recorded best-effort: a missing value never blocks a submission.
+    source_page = models.CharField(max_length=300, blank=True, default="",
+                                   verbose_name="Source Page")
+    cta_id = models.CharField(max_length=120, blank=True, default="",
+                              verbose_name="CTA / Entry Point")
+    selected_solution = models.CharField(max_length=120, blank=True, default="",
+                                         verbose_name="Selected Solution")
+    language = models.CharField(max_length=8, blank=True, default="",
+                                verbose_name="Submission Language")
+
+    # ── Notification outcome (Rev 1.2, LE-12) ──
+    notification_sent = models.BooleanField(default=False, verbose_name="Notification Sent")
+    notification_error = models.TextField(blank=True, default="",
+                                          verbose_name="Notification Error")
+    notification_at = models.DateTimeField(null=True, blank=True,
+                                           verbose_name="Notification Attempted At")
+
     class Meta:
         verbose_name = "Inquiry Submission"
         verbose_name_plural = "Inquiry Submissions"
@@ -1512,11 +1537,17 @@ class InquirySubmission(TimestampedModel):
     def get_status_display_label(self, lang='en'):
         labels = {
             "en": {"unassigned": "Unassigned", "new": "New",
-                   "in_review": "In Review", "contacted": "Contacted"},
+                   "in_review": "In Review", "contacted": "Contacted",
+                   "discovery_scope": "Discovery / Scope", "proposal": "Proposal",
+                   "won": "Won", "lost": "Lost"},
             "fa": {"unassigned": "تخصیص‌نیافته", "new": "جدید",
-                   "in_review": "در حال بررسی", "contacted": "تماس گرفته شد"},
+                   "in_review": "در حال بررسی", "contacted": "تماس گرفته شد",
+                   "discovery_scope": "کشف نیاز / دامنه", "proposal": "پیشنهاد",
+                   "won": "برنده", "lost": "از دست رفته"},
             "ar": {"unassigned": "غير مخصص", "new": "جديد",
-                   "in_review": "قيد المراجعة", "contacted": "تم التواصل"},
+                   "in_review": "قيد المراجعة", "contacted": "تم التواصل",
+                   "discovery_scope": "الاستكشاف / النطاق", "proposal": "العرض",
+                   "won": "مكسوب", "lost": "مفقود"},
         }
         return labels.get(lang, labels["en"]).get(self.status, self.status)
 

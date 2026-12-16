@@ -83,6 +83,27 @@ class Command(BaseCommand):
             "Leadership profile: " + (", ".join(leader["updated"]) if leader["updated"] else "none needed")
         )
 
+        roster = report["leadership_roster"]
+        self.stdout.write(
+            "Leadership roster: {u} field(s) updated, {d} legacy card(s) removed{created}".format(
+                u=len(roster.get("updated") or []),
+                d=len(roster.get("deleted") or []),
+                created=", founder card created" if roster.get("created") else "",
+            )
+        )
+        for item in roster.get("deleted") or []:
+            self.stdout.write(f"  - #{item['id']} {item['title_en']!r}")
+
+        colours = report["brand_colours"]["updated"]
+        self.stdout.write(
+            "Brand colours (Rev 1.2): " + (f"{len(colours)} value(s) {prefix}" if colours else "none needed")
+        )
+
+        social = report["social_profiles"]["updated"]
+        self.stdout.write(
+            "Social profiles (Rev 1.2): " + (", ".join(social) if social else "none needed")
+        )
+
         if dry_run:
             self.stdout.write(self.style.WARNING("Dry run — nothing was written."))
         else:

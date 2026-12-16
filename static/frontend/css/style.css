@@ -18,7 +18,7 @@
   --bs-white: #fff;
   --bs-gray: #6c757d;
   --bs-gray-dark: #343a40;
-  --bs-primary: #e2a83e;
+  --bs-primary: #ebcd6a;
   --bs-secondary: #52565e;
   --bs-success: #198754;
   --bs-info: #0dcaf0;
@@ -146,7 +146,7 @@ sup {
   top: -.5em; }
 
 a {
-  color: #e2a83e;
+  color: #ebcd6a;
   text-decoration: underline; }
   a:hover {
     color: #b8862a; }
@@ -492,7 +492,7 @@ progress {
   .form-control:focus {
     color: #212529;
     background-color: #fff;
-    border-color: #e2a83e40;
+    border-color: #ebcd6a40;
     outline: 0;
     -webkit-box-shadow: 0 0 0 0.25rem rgba(116, 58, 213, 0.25);
     box-shadow: 0 0 0 0.25rem rgba(116, 58, 213, 0.25); }
@@ -763,7 +763,7 @@ textarea.form-control {
   .dropdown-item.active, .dropdown-item:active {
     color: #fff;
     text-decoration: none;
-    background-color: #e2a83e; }
+    background-color: #ebcd6a; }
   .dropdown-item.disabled, .dropdown-item:disabled {
     color: #6c757d;
     pointer-events: none;
@@ -897,8 +897,8 @@ textarea.form-control {
   .list-group-item.active {
     z-index: 2;
     color: #fff;
-    background-color: #e2a83e;
-    border-color: #e2a83e; }
+    background-color: #ebcd6a;
+    border-color: #ebcd6a; }
   .list-group-item + .list-group-item {
     border-top-width: 0; }
     .list-group-item + .list-group-item.active {
@@ -1467,7 +1467,7 @@ textarea.form-control {
           transition: 0s all;
           color: #000; }
         .site-nav .site-navigation .site-menu .has-children .dropdown .active a {
-          color: #e2a83e !important; }
+          color: #ebcd6a !important; }
         .site-nav .site-navigation .site-menu .has-children .dropdown > li {
           list-style: none;
           padding: 0;
@@ -1477,7 +1477,7 @@ textarea.form-control {
             padding: 5px 20px;
             display: block; }
             .site-nav .site-navigation .site-menu .has-children .dropdown > li > a:hover {
-              color: #e2a83e; }
+              color: #ebcd6a; }
           .site-nav .site-navigation .site-menu .has-children .dropdown > li.has-children > a:before {
             content: "\e315";
             right: 20px; }
@@ -1485,9 +1485,9 @@ textarea.form-control {
             left: 100%;
             top: 0; }
             .site-nav .site-navigation .site-menu .has-children .dropdown > li.has-children > .dropdown li a:hover, .site-nav .site-navigation .site-menu .has-children .dropdown > li.has-children > ul li a:hover {
-              color: #e2a83e; }
+              color: #ebcd6a; }
           .site-nav .site-navigation .site-menu .has-children .dropdown > li.has-children:hover > a, .site-nav .site-navigation .site-menu .has-children .dropdown > li.has-children:active > a, .site-nav .site-navigation .site-menu .has-children .dropdown > li.has-children:focus > a {
-            color: #e2a83e; }
+            color: #ebcd6a; }
       .site-nav .site-navigation .site-menu .has-children:hover > a, .site-nav .site-navigation .site-menu .has-children:focus > a, .site-nav .site-navigation .site-menu .has-children:active > a {
         color: #fff; }
       .site-nav .site-navigation .site-menu .has-children:hover, .site-nav .site-navigation .site-menu .has-children:focus, .site-nav .site-navigation .site-menu .has-children:active {
@@ -1585,12 +1585,12 @@ textarea.form-control {
       position: relative;
       color: #000; }
       .site-mobile-menu .site-nav-wrap a:hover {
-        color: #e2a83e; }
+        color: #ebcd6a; }
     .site-mobile-menu .site-nav-wrap li {
       position: relative;
       display: block; }
       .site-mobile-menu .site-nav-wrap li.active > a {
-        color: #e2a83e; }
+        color: #ebcd6a; }
     .site-mobile-menu .site-nav-wrap .arrow-collapse {
       position: absolute;
       right: 0px;
@@ -1817,15 +1817,15 @@ a {
     bottom: 0;
     right: 0;
     z-index: -2;
-    background: #e2a83e;
-    background: -moz-linear-gradient(left, #e2a83e 0%, #c4912e 100%);
-    background: -webkit-gradient(linear, left top, right top, color-stop(0%, #e2a83e), color-stop(100%, #c4912e));
-    background: -webkit-linear-gradient(left, #e2a83e 0%, #c4912e 100%);
-    background: -o-linear-gradient(left, #e2a83e 0%, #c4912e 100%);
-    background: -ms-linear-gradient(left, #e2a83e 0%, #c4912e 100%);
-    background: -webkit-gradient(linear, left top, right top, from(#e2a83e), to(#c4912e));
-    background: linear-gradient(to right, #e2a83e 0%, #c4912e 100%);
-    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#e2a83e', endColorstr='#c4912e',GradientType=1 ); }
+    background: #ebcd6a;
+    background: -moz-linear-gradient(left, #ebcd6a 0%, #b4751b 100%);
+    background: -webkit-gradient(linear, left top, right top, color-stop(0%, #ebcd6a), color-stop(100%, #b4751b));
+    background: -webkit-linear-gradient(left, #ebcd6a 0%, #b4751b 100%);
+    background: -o-linear-gradient(left, #ebcd6a 0%, #b4751b 100%);
+    background: -ms-linear-gradient(left, #ebcd6a 0%, #b4751b 100%);
+    background: -webkit-gradient(linear, left top, right top, from(#ebcd6a), to(#b4751b));
+    background: linear-gradient(to right, #ebcd6a 0%, #b4751b 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ebcd6a', endColorstr='#b4751b',GradientType=1 ); }
   .btn-primary-gradient:after, .btn-primary-gradient-white-bg:after, .btn-bg-darker:after {
     top: 2px;
     bottom: 2px;
@@ -1857,7 +1857,7 @@ a {
     border-color: rgba(255, 255, 255, 0.2); }
   .btn.btn-primary-outline:hover {
     background: #fff;
-    color: #e2a83e; }
+    color: #ebcd6a; }
 
 .btn.btn-black {
   background-color: #222;
@@ -1932,7 +1932,7 @@ a {
   .feature .svg-wrap {
     font-size: 40px;
     margin-bottom: 20px;
-    color: #e2a83e; }
+    color: #ebcd6a; }
   .feature h3, .feature .h3 {
     font-size: 20px;
     font-weight: 700; }
@@ -1950,15 +1950,15 @@ a {
     top: 0;
     opacity: 0;
     visibility: hidden;
-    background: #e2a83e;
-    background: -moz-linear-gradient(left, #e2a83e 0%, #c4912e 100%);
-    background: -webkit-gradient(linear, left top, right top, color-stop(0%, #e2a83e), color-stop(100%, #c4912e));
-    background: -webkit-linear-gradient(left, #e2a83e 0%, #c4912e 100%);
-    background: -o-linear-gradient(left, #e2a83e 0%, #c4912e 100%);
-    background: -ms-linear-gradient(left, #e2a83e 0%, #c4912e 100%);
-    background: -webkit-gradient(linear, left top, right top, from(#e2a83e), to(#c4912e));
-    background: linear-gradient(to right, #e2a83e 0%, #c4912e 100%);
-    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#e2a83e', endColorstr='#c4912e',GradientType=1 );
+    background: #ebcd6a;
+    background: -moz-linear-gradient(left, #ebcd6a 0%, #b4751b 100%);
+    background: -webkit-gradient(linear, left top, right top, color-stop(0%, #ebcd6a), color-stop(100%, #b4751b));
+    background: -webkit-linear-gradient(left, #ebcd6a 0%, #b4751b 100%);
+    background: -o-linear-gradient(left, #ebcd6a 0%, #b4751b 100%);
+    background: -ms-linear-gradient(left, #ebcd6a 0%, #b4751b 100%);
+    background: -webkit-gradient(linear, left top, right top, from(#ebcd6a), to(#b4751b));
+    background: linear-gradient(to right, #ebcd6a 0%, #b4751b 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ebcd6a', endColorstr='#b4751b',GradientType=1 );
     -webkit-box-shadow: 0 15px 30px 0 rgba(0, 0, 0, 0.2);
     box-shadow: 0 15px 30px 0 rgba(0, 0, 0, 0.2); }
   .feature:hover > div {
@@ -1989,15 +1989,15 @@ a {
     .feature.dark:hover p {
       color: white; }
     .feature.dark:hover:before {
-      background: #e2a83e;
-      background: -moz-linear-gradient(left, #e2a83e 0%, #c4912e 100%);
-      background: -webkit-gradient(linear, left top, right top, color-stop(0%, #e2a83e), color-stop(100%, #c4912e));
-      background: -webkit-linear-gradient(left, #e2a83e 0%, #c4912e 100%);
-      background: -o-linear-gradient(left, #e2a83e 0%, #c4912e 100%);
-      background: -ms-linear-gradient(left, #e2a83e 0%, #c4912e 100%);
-      background: -webkit-gradient(linear, left top, right top, from(#e2a83e), to(#c4912e));
-      background: linear-gradient(to right, #e2a83e 0%, #c4912e 100%);
-      filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#e2a83e', endColorstr='#c4912e',GradientType=1 );
+      background: #ebcd6a;
+      background: -moz-linear-gradient(left, #ebcd6a 0%, #b4751b 100%);
+      background: -webkit-gradient(linear, left top, right top, color-stop(0%, #ebcd6a), color-stop(100%, #b4751b));
+      background: -webkit-linear-gradient(left, #ebcd6a 0%, #b4751b 100%);
+      background: -o-linear-gradient(left, #ebcd6a 0%, #b4751b 100%);
+      background: -ms-linear-gradient(left, #ebcd6a 0%, #b4751b 100%);
+      background: -webkit-gradient(linear, left top, right top, from(#ebcd6a), to(#b4751b));
+      background: linear-gradient(to right, #ebcd6a 0%, #b4751b 100%);
+      filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ebcd6a', endColorstr='#b4751b',GradientType=1 );
       -webkit-box-shadow: 0 15px 30px 0 rgba(0, 0, 0, 0.2);
       box-shadow: 0 15px 30px 0 rgba(0, 0, 0, 0.2); }
 
@@ -2005,7 +2005,7 @@ a {
   background-color: #000; }
   .section-4 .pricing, .section-pricing .pricing {
     padding: 40px;
-    background-color: #e2a83e;
+    background-color: #ebcd6a;
     text-align: center;
     border-radius: 7px; }
     .section-4 .pricing h3, .section-4 .pricing .h3, .section-pricing .pricing h3, .section-pricing .pricing .h3 {
@@ -2109,7 +2109,7 @@ a {
     background: #efefef;
     color: #000; }
     .social li a:hover {
-      background: #e2a83e;
+      background: #ebcd6a;
       color: #fff; }
     .social li a > span {
       position: absolute;
@@ -2154,7 +2154,7 @@ a {
       transition: .3s all ease;
       background-color: #efefef; }
     .testimonial-wrap .tns-nav button:hover:before, .testimonial-wrap .tns-nav button.tns-nav-active:before {
-      background-color: #e2a83e; }
+      background-color: #ebcd6a; }
 
 .section-counter {
   padding-top: 7rem;
@@ -2163,7 +2163,7 @@ a {
 .counter-wrap .number-wrap {
   font-size: 50px;
   font-weight: bold;
-  color: #e2a83e; }
+  color: #ebcd6a; }
 
 .counter-wrap .caption {
   font-size: 16px; }

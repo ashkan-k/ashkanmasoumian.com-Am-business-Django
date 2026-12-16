@@ -244,32 +244,23 @@
 </section>
 
 <!-- ══════════════ 06 — HOW WE WORK ══════════════ -->
+{% txt "home.steps" as how_steps %}
 <section class="am-section am-surface-deep am-section--ruled" id="how-we-work">
     <div class="container am-section-inner">
         <div class="am-section-head am-section-head--center">
             <span class="am-eyebrow">{% tr "How We Work" "روش کار ما" "كيف نعمل" %}</span>
             <h2 class="am-section-title" style="margin-left:auto;margin-right:auto;">
-                {% tr "From Understanding to Growth." "از درک تا رشد." "من الفهم إلى النمو." %}
+                {% txt "home.how_we_work_title" %}
             </h2>
         </div>
 
         <div class="am-steps">
+            {% for step in how_steps %}
             <article class="am-step">
-                <h3 class="am-step__title">{% tr "Understand & Diagnose" "درک و تشخیص" "افهم وحلل" %}</h3>
-                <p class="am-step__text">{% tr "Research • Insight • Context" "پژوهش • بینش • زمینه" "البحث • الرؤية • السياق" %}</p>
+                <h3 class="am-step__title">{{ step.name }}</h3>
+                <p class="am-step__text">{{ step.text }}</p>
             </article>
-            <article class="am-step">
-                <h3 class="am-step__title">{% tr "Strategize & Define" "استراتژی و تعریف" "ضع الاستراتيجية وحدد" %}</h3>
-                <p class="am-step__text">{% tr "Direction • Priorities • Roadmap" "جهت • اولویت‌ها • نقشه راه" "الاتجاه • الأولويات • خارطة الطريق" %}</p>
-            </article>
-            <article class="am-step">
-                <h3 class="am-step__title">{% tr "Create, Build & Activate" "خلق، ساخت و فعال‌سازی" "أنشئ وابنِ وفعّل" %}</h3>
-                <p class="am-step__text">{% tr "Creative • Marketing • Digital • AI" "خلاقیت • بازاریابی • دیجیتال • هوش مصنوعی" "الإبداع • التسويق • الرقمنة • الذكاء الاصطناعي" %}</p>
-            </article>
-            <article class="am-step">
-                <h3 class="am-step__title">{% tr "Measure, Improve & Grow" "اندازه‌گیری، بهبود و رشد" "قِس وحسّن و انمُ" %}</h3>
-                <p class="am-step__text">{% tr "Performance • Optimization • Opportunity" "عملکرد • بهینه‌سازی • فرصت" "الأداء • التحسين • الفرصة" %}</p>
-            </article>
+            {% endfor %}
         </div>
     </div>
 </section>
@@ -327,7 +318,11 @@
     </div>
 </section>
 
-<!-- ══════════════ 09 — WORK PREVIEW ══════════════ -->
+<!-- ══════════════ 09 — WORK PREVIEW ══════════════
+     Rev 1.2, W-04/H-10: until at least one real, licensed project is in the
+     CMS the whole preview — and its "View Work" link — stays hidden. No
+     "coming soon" placeholder is shown to visitors. -->
+{% if work_items %}
 <section class="am-section am-surface-darker" id="work-preview">
     <div class="container am-section-inner">
         <div class="am-section-head">
@@ -360,10 +355,6 @@
                     {% if work_title %}<span class="am-work-tile__label" style="color:var(--am-gold);font-weight:600;text-transform:none;letter-spacing:0;">{{ work_title }}</span>{% endif %}
                 </div>
             </article>
-            {% empty %}
-            <article class="am-work-tile am-work-tile--pending">
-                <div class="am-work-tile__placeholder">{% tr "Approved project material is published here as it is released." "مواد پروژه تأییدشده به‌تدریج که برای انتشار آزاد شود، اینجا منتشر می‌شود." "تُنشر مواد المشاريع المعتمدة هنا عند الإفراج عنها." %}</div>
-            </article>
             {% endfor %}
         </div>
 
@@ -372,6 +363,7 @@
         </div>
     </div>
 </section>
+{% endif %}
 
 <!-- ══════════════ 10 — FINAL CTA ══════════════ -->
 {% include "frontend/partials/_cta.html" %}

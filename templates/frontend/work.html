@@ -53,21 +53,15 @@
             </article>
             {% endfor %}
         </div>
-        {% else %}
-        <div class="am-note am-mt-3">
-            <div class="am-note__icon">i</div>
-            <div>
-                <p class="am-note__title">{% txt "work.gallery_title" %}</p>
-                <p class="am-note__text">{% txt "work.gallery_empty" %}</p>
-            </div>
-        </div>
         {% endif %}
     </div>
 </section>
 
 <!-- ══════════════ 03 — VERIFIED ENGAGEMENT SNAPSHOTS (CONDITIONAL) ══════════════
      Per the handoff this whole section is hidden unless genuine, approved
-     engagements exist. No placeholder projects, labels or metrics.        -->
+     engagements exist. No placeholder projects, labels or metrics.
+     The approved copy list jumps from 02 to 04 on purpose: 03 has no text of
+     its own until snapshots are supplied, so its absence is intentional.  -->
 {% if snapshots %}
 <section class="am-section am-surface-darker" id="engagement-snapshots">
     <div class="container am-section-inner">

@@ -84,24 +84,30 @@ class Command(BaseCommand):
             elif fill_empty(obj, {"name_fa": names["fa"], "name_ar": names["ar"]}):
                 created["industries"] += 1
 
-        # ── 3. Leadership roles (titles only — never names or photos) ────
-        for order in range(3):
-            titles = {lang: translated(f"about.leadership_roles.{order}.name", lang) for lang in LANGS}
-            if not titles["en"]:
-                continue
+        # ── 3. Founder & CEO — one card only (Rev 1.2, A-06) ────────────
+        # The card label comes from the approved section heading; the person's
+        # name, profile and focus areas come from the single approved entry.
+        label = {lang: translated("about.leadership_title", lang) for lang in LANGS}
+        names = {lang: translated("about.leadership_roles.0.name", lang) for lang in LANGS}
+        if label["en"] and names["en"]:
             values = {
-                "title_fa": titles["fa"], "title_ar": titles["ar"],
-                "responsibilities_en": translated(f"about.leadership_roles.{order}.text", "en"),
-                "responsibilities_fa": translated(f"about.leadership_roles.{order}.text", "fa"),
-                "responsibilities_ar": translated(f"about.leadership_roles.{order}.text", "ar"),
+                "title_fa": label["fa"], "title_ar": label["ar"],
+                "name_fa": names["fa"], "name_ar": names["ar"],
+                "bio_en": translated("about.leadership_roles.0.bio", "en"),
+                "bio_fa": translated("about.leadership_roles.0.bio", "fa"),
+                "bio_ar": translated("about.leadership_roles.0.bio", "ar"),
+                "responsibilities_en": translated("about.leadership_roles.0.text", "en"),
+                "responsibilities_fa": translated("about.leadership_roles.0.text", "fa"),
+                "responsibilities_ar": translated("about.leadership_roles.0.text", "ar"),
             }
             obj, was_created = LeadershipRole.objects.get_or_create(
-                title_en=titles["en"],
-                defaults={"role": "functional", "order": order, "is_active": True, **values},
+                title_en=label["en"],
+                defaults={"role": "executive", "order": 0, "is_active": True,
+                          "name_en": names["en"], **values},
             )
             if was_created:
                 created["leadership"] += 1
-            elif fill_empty(obj, values):
+            elif fill_empty(obj, {"name_en": names["en"], **values}):
                 created["leadership"] += 1
 
         # ── 4. Six-page navigation ──────────────────────────────────────

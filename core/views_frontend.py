@@ -1,9 +1,17 @@
+import logging
+from datetime import timedelta
+from urllib.parse import urlparse
+
 from django.conf import settings
 from django.core.mail import mail_admins
+from django.db import DatabaseError, transaction
+from django.db.models import Q
 from django.shortcuts import render, redirect
 from django.contrib import messages
 from django.http import JsonResponse
 from django.urls import reverse
+from django.utils import timezone
+from django.utils.http import urlencode
 from django.views.decorators.http import require_POST
 
 from .models import (
@@ -16,6 +24,20 @@ from .models import (
 )
 from .forms import INQUIRY_FORMS
 from .content import get_copy, localize_form
+
+logger = logging.getLogger(__name__)
+
+#: Rev 1.2, correction 03 — social destinations.
+#: The Company Profile already approves the LinkedIn showcase page and the
+#: WhatsApp business number, so those are published as-is.  The exact
+#: Instagram profile is still waiting on the owner's confirmation; while this
+#: flag is False the footer omits Instagram rather than linking to a profile
+#: that may belong to someone else.  Set it to True once the link is signed
+#: off (no other change is needed).
+INSTAGRAM_CONFIRMED = False
+
+#: The unconfirmed Instagram handle that older seeds wrote into the database.
+LEGACY_INSTAGRAM_HANDLE = "ambusinessintl"
 
 
 def _solution_data(lang, db_solutions):
@@ -47,6 +69,15 @@ def _solution_data(lang, db_solutions):
 
 
 def get_lang(request):
+    """Active language for this request.
+
+    ``?lang=xx`` wins so the hreflang alternates and shared links work for
+    visitors and crawlers that cannot keep a cookie; the stored preference is
+    used otherwise.
+    """
+    requested = (request.GET.get("lang") or "").split("-")[0].lower()
+    if requested in SUPPORTED_LANGUAGES:
+        return requested
     lang = request.COOKIES.get("django_language", "en").split("-")[0]
     return lang if lang in SUPPORTED_LANGUAGES else "en"
 
@@ -85,11 +116,37 @@ def apply_limit(items, styles, section_key, fallback=None):
     return items
 
 
+def social_profile_url(value, platform):
+    """Normalise a stored handle, path, or full URL into a profile URL.
+
+    Editors may paste a complete URL, a bare handle, or a path such as
+    ``showcase/ambusinessintl``.  All three must resolve to a working link —
+    the approved LinkedIn destination is a *showcase* page, not a company
+    page, so the stored value carries the path.
+    """
+    value = (value or "").strip()
+    if not value:
+        return ""
+    if value.lower().startswith(("http://", "https://")):
+        return value
+    value = value.lstrip("/")
+    if platform == "linkedin":
+        if "/" in value:
+            return f"https://www.linkedin.com/{value}"
+        return f"https://www.linkedin.com/company/{value}"
+    if platform == "instagram":
+        return f"https://www.instagram.com/{value}"
+    if platform == "whatsapp":
+        digits = "".join(ch for ch in value if ch.isdigit())
+        return f"https://wa.me/{digits}" if digits else ""
+    return value
+
+
 def _footer_socials(site, social_links):
     """One de-duplicated row per social profile.
 
-    The same LinkedIn / Instagram / WhatsApp account can arrive from both the
-    Site Settings shortcuts and the SocialLink table; the footer must show a
+    The same LinkedIn / WhatsApp account can arrive from both the Site
+    Settings shortcuts and the SocialLink table; the footer must show a
     single set, so profiles are collapsed by URL.
     """
     items, seen = [], set()
@@ -101,18 +158,35 @@ def _footer_socials(site, social_links):
         seen.add(key)
         items.append({"url": url, "label": label, "icon": icon})
 
+    def instagram_handle(value):
+        """Last path segment of a handle, path or full profile URL."""
+        value = (value or "").strip()
+        low = value.lower()
+        if "instagram.com/" in low:
+            value = low.split("instagram.com/", 1)[1]
+        value = value.strip("/").lstrip("@")
+        return value.split("?")[0].lower()
+
+    def instagram_allowed(value):
+        """Instagram is hidden until the owner confirms the exact profile."""
+        if INSTAGRAM_CONFIRMED:
+            return True
+        return instagram_handle(value) != LEGACY_INSTAGRAM_HANDLE
+
     if site is not None:
         if site.footer_linkedin:
-            add(f"https://linkedin.com/company/{site.footer_linkedin}", "LinkedIn", "icon-linkedin")
-        if site.footer_instagram:
-            add(f"https://instagram.com/{site.footer_instagram}", "Instagram", "icon-instagram")
+            add(social_profile_url(site.footer_linkedin, "linkedin"), "LinkedIn", "icon-linkedin")
+        if site.footer_instagram and instagram_allowed(site.footer_instagram):
+            add(social_profile_url(site.footer_instagram, "instagram"), "Instagram", "icon-instagram")
         if site.footer_whatsapp:
-            digits = site.footer_whatsapp.replace(" ", "").replace("+", "").replace("-", "")
-            add(f"https://wa.me/{digits}", "WhatsApp", "icon-whatsapp")
+            add(social_profile_url(site.footer_whatsapp, "whatsapp"), "WhatsApp", "icon-whatsapp")
         if getattr(site, "footer_email", ""):
             add(f"mailto:{site.footer_email}", "Email", "icon-envelope")
 
     for link in social_links or []:
+        if (link.platform or "").strip().lower() == "instagram":
+            if not instagram_allowed(link.url):
+                continue
         add(link.url, link.platform, link.icon_class or "icon-globe")
 
     return items
@@ -200,6 +274,7 @@ def frontend_context(request):
         site = None
     nav_items = _menu_rows(lang)
     social_links = SocialLink.objects.filter(is_active=True)
+    page_url = request.build_absolute_uri(request.path)
     return {
         "lang": lang,
         "site_settings": site,
@@ -208,6 +283,16 @@ def frontend_context(request):
         "social_links": social_links,
         "footer_socials": _footer_socials(site, social_links),
         "footer_location": site.get_footer_location(lang) if site else "",
+        # Search-engine behaviour (Rev 1.2, QA-05).  The demo deployment sets
+        # SITE_INDEXABLE = False so it never enters a public index; production
+        # keeps the default and is indexable.
+        "site_indexable": getattr(settings, "SITE_INDEXABLE", True),
+        "canonical_url": request.build_absolute_uri(),
+        "default_url": page_url,
+        "alternate_urls": [
+            {"code": code, "url": f"{page_url}?lang={code}"}
+            for code in ("en", "fa", "ar")
+        ],
         # Backgrounds/headings edited in the "Sections & Backgrounds" page.
         # Sections switched off there are simply missing from this mapping,
         # so the templates fall back to the theme defaults.
@@ -262,13 +347,29 @@ def _site_name(ctx, lang):
 #  Page views
 # ════════════════════════════════════════════════════════════════════════
 
+def _record_notification(instance, sent, error=""):
+    """Persist the notification outcome on the inquiry (LE-12)."""
+    instance.notification_sent = sent
+    instance.notification_error = (error or "")[:2000]
+    instance.notification_at = timezone.now()
+    try:
+        instance.save(update_fields=[
+            "notification_sent", "notification_error", "notification_at",
+        ])
+    except DatabaseError:
+        logger.exception("Could not record notification outcome for %s",
+                         instance.submission_id)
+
+
 def _notify_new_inquiry(instance):
     """Best-effort e-mail notification for a stored inquiry.
 
     Recipients come from the "Inquiry Notification Email" field in Site
     Settings plus ``settings.ADMINS``.  With no mailbox configured the
     function is silent: the dashboard inbox is the primary store either way,
-    and the handoff forbids inventing contact details.
+    and the handoff forbids inventing contact details.  Whatever happens, the
+    outcome is written back onto the record so the owner and the technical
+    contact can see why a notification did not arrive (LE-12).
     """
     from django.core.mail import send_mail
 
@@ -280,28 +381,46 @@ def _notify_new_inquiry(instance):
         if address:
             recipients.append(address)
     if not recipients:
+        _record_notification(
+            instance, False,
+            "No notification recipient configured (Site Settings → Inquiry "
+            "Notification Email or settings.ADMINS).",
+        )
         return
 
-    subject = f"New website inquiry {instance.submission_id} — {instance.get_form_type_display()}"
+    subject = f"New website inquiry {instance.submission_id} - {instance.get_form_type_display()}"
     body = (
         f"Form: {instance.get_form_type_display()}\n"
+        f"Reference: {instance.submission_id}\n"
         f"Name: {instance.name}\nEmail: {instance.email}\n"
         f"Phone: {instance.country_code} {instance.phone}\n"
         f"Company: {instance.company}\nCountry: {instance.country}\n\n"
         f"Request:\n{instance.goal or instance.services or instance.message}\n\n"
+        f"Source: {instance.source_page or 'unknown'} | CTA: {instance.cta_id or 'unknown'}\n"
         f"Open the admin panel to review and assign this inquiry."
     )
     try:
-        send_mail(
+        sent = send_mail(
             subject,
             body,
             getattr(settings, "DEFAULT_FROM_EMAIL", None),
             recipients,
-            fail_silently=True,
+            fail_silently=False,
         )
-    except Exception:
+    except Exception as exc:  # noqa: BLE001 - any mail failure is recorded
         # Never let a mail outage break a submission that is already stored.
-        pass
+        logger.warning("Inquiry notification failed for %s: %s",
+                       instance.submission_id, exc)
+        _record_notification(instance, False, f"{type(exc).__name__}: {exc}")
+        return
+
+    if sent:
+        _record_notification(instance, True, "")
+    else:
+        _record_notification(
+            instance, False,
+            "The mail backend reported that no message was sent.",
+        )
 
 
 def frontend_home(request):
@@ -556,44 +675,19 @@ def frontend_page(request, slug):
 #  Inquiry submissions
 # ════════════════════════════════════════════════════════════════════════
 
-@require_POST
-def frontend_submit_inquiry(request, form_type):
-    """Handle one of the three contact routes.
+#: How long a resubmitted, identical request is treated as the same lead
+#: (LE-08 / LE-11: a double click or a retry must not create a duplicate).
+DUPLICATE_WINDOW_MINUTES = 10
 
-    On success the submission is stored in the CRM inbox (an
-    :class:`InquirySubmission`) and the visitor is redirected back to the
-    contact page with a success flag.  On failure the visitor stays on the
-    page, every value they typed is preserved, and the first invalid
-    field is flagged.
-    """
-    form_class = INQUIRY_FORMS.get(form_type)
-    if form_class is None:
-        return redirect(reverse("frontend_contact"))
+STORAGE_ERROR_TEXT = (
+    "We couldn't submit your request. Please try again, or contact us directly.",
+    "درخواست شما ثبت نشد. لطفاً دوباره تلاش کنید یا مستقیماً با ما تماس بگیرید.",
+    "تعذّر إرسال طلبك. يرجى المحاولة مرة أخرى أو التواصل معنا مباشرة.",
+)
 
-    form = form_class(request.POST, prefix=FORM_PREFIXES.get(form_type))
 
-    if form.is_valid():
-        success_url = f"{reverse('frontend_contact')}?sent=1&form={form_type}"
-        # A bot filled the honeypot: pretend it worked and store NOTHING.
-        if form.honeypot_triggered:
-            return redirect(success_url)
-        instance = form.save(commit=False)
-        instance.status = "new"
-        instance.save()
-        _notify_new_inquiry(instance)
-        messages.success(request, say(
-                request,
-                "Thank you. Your request has been received. Our team will review the "
-                "information and contact you regarding the appropriate next step.",
-                "متشکریم. درخواست شما دریافت شد. تیم ما اطلاعات را بررسی کرده و درباره "
-                "قدم بعدی مناسب با شما تماس می‌گیرد.",
-                "شكراً لك. تم استلام طلبك. سيراجع فريقنا المعلومات ويتواصل معك بشأن الخطوة "
-                "التالية المناسبة.",
-            ))
-        return redirect(success_url)
-
-    # Invalid — re-render the contact page with the bound form so the
-    # visitor keeps everything they typed.
+def _contact_form_context(request, form, form_type, error_message=None):
+    """Render the contact page with one bound form and everything preserved."""
     ctx = frontend_context(request)
     lang = ctx["lang"]
     forms = {
@@ -612,12 +706,133 @@ def frontend_submit_inquiry(request, form_type):
         "meta_title": _meta_title(lang, ctx, "Contact", "تماس با ما", "اتصل بنا", page_key="contact"),
         "meta_description": "",
     })
-    messages.error(request, say(
-        request,
-        "Please review the highlighted fields and submit again.",
-        "لطفاً فیلدهای مشخص‌شده را بررسی و دوباره ارسال کنید.",
-        "يرجى مراجعة الحقول المميزة وإعادة الإرسال.",
-    ))
+    if error_message:
+        messages.error(request, say(request, *error_message))
+    return ctx
+
+
+def _recent_duplicate(form_type, form):
+    """The same request submitted twice inside the retry window, if any."""
+    email = (form.cleaned_data.get("email") or "").strip().lower()
+    if not email:
+        return None
+    text = (form.cleaned_data.get("goal")
+            or form.cleaned_data.get("message")
+            or form.cleaned_data.get("services")
+            or "").strip()
+    cutoff = timezone.now() - timedelta(minutes=DUPLICATE_WINDOW_MINUTES)
+    rows = InquirySubmission.objects.filter(
+        form_type=form_type, email=email, created_at__gte=cutoff,
+    )
+    if text:
+        rows = rows.filter(Q(goal=text) | Q(message=text) | Q(services=text))
+    return rows.order_by("-created_at").first()
+
+
+def _lead_context(request, form):
+    """Best-effort source/CTA/solution context (LE-05, SOL-10).
+
+    Client hints win; otherwise the referrer path, the query string and the
+    active language are used.  Nothing here can block a submission.
+    """
+    referer = request.META.get("HTTP_REFERER", "") or ""
+    parsed = urlparse(referer)
+    referer_path = parsed.path or ""
+    source = (form.cleaned_data.get("source_page") or "").strip() or referer_path
+    cta = (form.cleaned_data.get("cta_id") or "").strip() or request.GET.get("cta", "")
+    solution = (form.cleaned_data.get("selected_solution") or "").strip() \
+        or request.GET.get("solution", "")
+    return {
+        "source_page": source[:300],
+        "cta_id": cta[:120],
+        "selected_solution": solution[:120],
+        "language": get_lang(request),
+    }
+
+
+def _success_url(instance):
+    query = urlencode({
+        "sent": "1",
+        "form": instance.form_type,
+        "ref": instance.submission_id,
+    })
+    return f"{reverse('frontend_contact')}?{query}"
+
+
+@require_POST
+def frontend_submit_inquiry(request, form_type):
+    """Handle one of the three contact routes.
+
+    On success the submission is stored in the CRM inbox (an
+    :class:`InquirySubmission`) and the visitor is redirected back to the
+    contact page with a success flag and the reference id.  On failure the
+    visitor stays on the page, every value they typed is preserved, and the
+    first invalid field is flagged.
+    """
+    form_class = INQUIRY_FORMS.get(form_type)
+    if form_class is None:
+        return redirect(reverse("frontend_contact"))
+
+    form = form_class(request.POST, prefix=FORM_PREFIXES.get(form_type))
+
+    if form.is_valid():
+        # A bot filled the honeypot: pretend it worked and store NOTHING.
+        if form.honeypot_triggered:
+            return redirect(f"{reverse('frontend_contact')}?sent=1&form={form_type}")
+
+        duplicate = _recent_duplicate(form_type, form)
+        if duplicate is not None:
+            # Retry / double click: never create a second row, but still show
+            # the confirmation the visitor expects.
+            messages.info(request, say(
+                request,
+                f"This request was already received (reference {duplicate.submission_id}). "
+                "Our team will review it and contact you.",
+                f"این درخواست قبلاً دریافت شده است (شناسه {duplicate.submission_id}). "
+                "تیم ما آن را بررسی کرده و با شما تماس می‌گیرد.",
+                f"تم استلام هذا الطلب سابقاً (المرجع {duplicate.submission_id}). "
+                "سيراجعه فريقنا ويتواصل معك.",
+            ))
+            return redirect(_success_url(duplicate))
+
+        instance = form.save(commit=False)
+        instance.status = "new"
+        for field, value in _lead_context(request, form).items():
+            setattr(instance, field, value)
+        try:
+            with transaction.atomic():
+                instance.save()
+        except DatabaseError:
+            # LE-11: no fake success, the typed data stays on screen.
+            logger.exception("Inquiry could not be stored (form=%s)", form_type)
+            ctx = _contact_form_context(
+                request, form, form_type,
+                error_message=STORAGE_ERROR_TEXT,
+            )
+            return render(request, "frontend/contact.html", ctx, status=503)
+
+        _notify_new_inquiry(instance)
+        messages.success(request, say(
+                request,
+                "Thank you. Your request has been received. Our team will review the "
+                "information and contact you regarding the appropriate next step.",
+                "متشکریم. درخواست شما دریافت شد. تیم ما اطلاعات را بررسی کرده و درباره "
+                "قدم بعدی مناسب با شما تماس می‌گیرد.",
+                "شكراً لك. تم استلام طلبك. سيراجع فريقنا المعلومات ويتواصل معك بشأن الخطوة "
+                "التالية المناسبة.",
+            ))
+        return redirect(_success_url(instance))
+
+    # Invalid — re-render the contact page with the bound form so the
+    # visitor keeps everything they typed.
+    ctx = _contact_form_context(
+        request, form, form_type,
+        error_message=(
+            "Please review the highlighted fields and submit again.",
+            "لطفاً فیلدهای مشخص‌شده را بررسی و دوباره ارسال کنید.",
+            "يرجى مراجعة الحقول المميزة وإعادة الإرسال.",
+        ),
+    )
     return render(request, "frontend/contact.html", ctx, status=400)
 
 
@@ -656,8 +871,23 @@ def frontend_newsletter_subscribe(request):
 
 
 def robots_txt(request):
-    """A small robots file: index the site, keep the dashboard out."""
+    """Robots file.
+
+    Indexable (production): index the site, keep the dashboard out.
+    Not indexable (the demo/staging deployment): exclude everything, so the
+    review build never competes with the real domain in search results
+    (Rev 1.2, QA-05).
+    """
     from django.http import HttpResponse
+
+    if not getattr(settings, "SITE_INDEXABLE", True):
+        lines = [
+            "# Review / staging deployment: not for public indexing.",
+            "User-agent: *",
+            "Disallow: /",
+            "",
+        ]
+        return HttpResponse("\n".join(lines), content_type="text/plain; charset=utf-8")
 
     lines = [
         "User-agent: *",
