@@ -473,13 +473,14 @@ def run_checks(client):
                  if f'name="{p}_en"' in form}
         live = rendered_prefixes.get(style.section, set())
         if not live:
-            # Rev 1.2 moved the six public pages onto core/content.py copy, so
-            # these legacy heading slots are not rendered anywhere.  Kept in
-            # the dashboard for the CMS-driven blocks; reported as a known gap.
-            print(f"KNOWN {style.section:12} form={sorted(shown)} — copy is code-owned")
-            notes.append(
-                f"sections {style.section}: heading fields exist in the dashboard "
-                f"but the Rev 1.2 pages render approved copy from core/content.py")
+            # Rev 1.2 public pages render approved copy from core/content.py,
+            # so unused heading inputs must stay hidden in the dashboard.
+            ok = not shown
+            print(f"{'OK  ' if ok else 'FAIL'} {style.section:12} form={sorted(shown)} — copy is code-owned")
+            if not ok:
+                failures.append(
+                    f"sections {style.section}: heading fields {sorted(shown)} "
+                    f"are shown but the Rev 1.2 pages render approved copy")
             continue
         ok = shown == live
         print(f"{'OK  ' if ok else 'FAIL'} {style.section:12} form={sorted(shown)} site={sorted(live)}")

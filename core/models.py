@@ -1493,6 +1493,12 @@ class InquirySubmission(TimestampedModel):
                                          verbose_name="Selected Solution")
     language = models.CharField(max_length=8, blank=True, default="",
                                 verbose_name="Submission Language")
+    utm_source = models.CharField(max_length=120, blank=True, default="",
+                                  verbose_name="UTM Source")
+    utm_medium = models.CharField(max_length=120, blank=True, default="",
+                                  verbose_name="UTM Medium")
+    utm_campaign = models.CharField(max_length=120, blank=True, default="",
+                                    verbose_name="UTM Campaign")
 
     # ── Notification outcome (Rev 1.2, LE-12) ──
     notification_sent = models.BooleanField(default=False, verbose_name="Notification Sent")

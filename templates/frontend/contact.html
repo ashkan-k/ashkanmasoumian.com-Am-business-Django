@@ -53,6 +53,7 @@
             {% site_field "form_success_text" as success_text %}
             <p class="am-success__title">{% if success_title %}{{ success_title }}{% else %}{% txt "contact.success_title" %}{% endif %}</p>
             <p class="am-success__text">{% if success_text %}{{ success_text }}{% else %}{% txt "contact.success_text" %}{% endif %}</p>
+            {% if contact_reference %}<p class="am-success__text">{% tr "Reference" "شناسه" "المرجع" %}: {{ contact_reference }}</p>{% endif %}
         </div>
     </div>
 </div>
@@ -99,7 +100,7 @@
 
                 {% include "frontend/partials/_field.html" with field=project_form.notes %}
                 {% include "frontend/partials/_consent.html" with field=project_form.consent %}
-                {{ project_form.website_url }}
+                {% for hidden in project_form.hidden_fields %}{{ hidden }}{% endfor %}
                 <p class="am-scope__text" style="font-size:12px;margin:0 0 1.25rem;">{{ privacy_microcopy }}</p>
                 <button type="submit" class="am-btn am-btn--gold am-btn--block">{% txt "common.btn_discuss_my_project" %}</button>
             </form>
@@ -174,7 +175,7 @@
                 </fieldset>
 
                 {% include "frontend/partials/_consent.html" with field=build_form.consent %}
-                {{ build_form.website_url }}
+                {% for hidden in build_form.hidden_fields %}{{ hidden }}{% endfor %}
                 <p class="am-scope__text" style="font-size:12px;margin:0 0 1.25rem;">{{ privacy_microcopy }}</p>
                 <button type="submit" class="am-btn am-btn--gold am-btn--block">{% txt "common.btn_request_proposal" %}</button>
             </form>
@@ -213,7 +214,7 @@
                 {% include "frontend/partials/_field.html" with field=general_form.message %}
 
                 {% include "frontend/partials/_consent.html" with field=general_form.consent %}
-                {{ general_form.website_url }}
+                {% for hidden in general_form.hidden_fields %}{{ hidden }}{% endfor %}
                 <p class="am-scope__text" style="font-size:12px;margin:0 0 1.25rem;">{{ privacy_microcopy }}</p>
                 <button type="submit" class="am-btn am-btn--gold am-btn--block">{% txt "common.btn_send_message" %}</button>
             </form>
@@ -232,7 +233,7 @@
             <div class="am-direct__item">
                 <span class="am-direct__icon"><span class="icon-pin_drop"></span></span>
                 <div>
-                    <p class="am-direct__label">{% tr "Location" "موقعیت" "الموقع" %}</p>
+                    <p class="am-direct__label">{% txt "contact.direct_location_label" %}</p>
                     <p class="am-direct__value">{{ direct_location }}</p>
                 </div>
             </div>
@@ -253,7 +254,7 @@
             <div class="am-direct__item">
                 <span class="am-direct__icon"><span class="icon-linkedin"></span></span>
                 <div>
-                    <p class="am-direct__label">{% tr "Social" "شبکههای اجتماعی" "وسائل التواصل" %}</p>
+                    <p class="am-direct__label">{% txt "contact.direct_social_label" %}</p>
                     <p class="am-direct__value">
                         {% comment %}
                         Same normalised, de-duplicated list as the footer, so

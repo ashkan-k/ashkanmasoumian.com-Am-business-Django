@@ -104,6 +104,11 @@ class Command(BaseCommand):
             "Social profiles (Rev 1.2): " + (", ".join(social) if social else "none needed")
         )
 
+        solutions = report["solution_copy"]["updated"]
+        self.stdout.write(
+            "Solution copy (Rev 1.2): " + (", ".join(solutions) if solutions else "none needed")
+        )
+
         if dry_run:
             self.stdout.write(self.style.WARNING("Dry run — nothing was written."))
         else:

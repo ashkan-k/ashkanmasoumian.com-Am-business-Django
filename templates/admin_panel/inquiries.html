@@ -18,7 +18,11 @@
                 <option value="{{ value }}" {% if form_filter == value %}selected{% endif %}>{{ label }}</option>
                 {% endfor %}
             </select>
+            <input type="text" name="owner" class="form-control" style="width:140px" value="{{ owner_filter }}" placeholder="{% tr 'Owner' 'مسئول' 'المسؤول' %}">
+            <input type="date" name="from" class="form-control" style="width:auto" value="{{ date_from }}">
+            <input type="date" name="to" class="form-control" style="width:auto" value="{{ date_to }}">
             <button type="submit" class="btn btn-outline btn-sm">{% tr "Filter" "فیلتر" "تصفية" %}</button>
+            <a class="btn btn-outline btn-sm" href="?export=csv&status={{ status_filter }}&form={{ form_filter }}&owner={{ owner_filter }}&from={{ date_from }}&to={{ date_to }}">{% tr "Export CSV" "خروجی CSV" "تصدير CSV" %}</a>
         </form>
     </div>
     <div class="table-wrapper">

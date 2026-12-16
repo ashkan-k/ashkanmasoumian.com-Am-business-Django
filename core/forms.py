@@ -83,6 +83,7 @@ SERVICE_CATALOG = {
         ("reels", "Reels"),
         ("corporate_video", "Corporate / Commercial Video"),
         ("motion_graphics", "Motion Graphics"),
+        ("ai_video", "AI-Powered Video Production"),
     ],
     "marketing": [
         ("marketing_strategy", "Marketing Strategy"),
@@ -233,7 +234,8 @@ class BaseInquiryForm(forms.ModelForm):
         # Lead context (LE-05): filled in by a tiny script on the page and
         # always overwritten server-side when empty, so a missing value can
         # never block a submission.
-        for name in ("source_page", "cta_id", "selected_solution"):
+        for name in ("source_page", "cta_id", "selected_solution",
+                     "utm_source", "utm_medium", "utm_campaign"):
             self.fields[name] = forms.CharField(
                 required=False, widget=forms.HiddenInput(),
             )
@@ -245,6 +247,7 @@ class BaseInquiryForm(forms.ModelForm):
         self.order_fields(["name", "company", "role", "email", "country_code",
                            "phone", "country", "website", "website_url",
                            "source_page", "cta_id", "selected_solution",
+                           "utm_source", "utm_medium", "utm_campaign",
                            "consent"])
         for field in self.fields.values():
             if isinstance(field.widget, (forms.TextInput, forms.Textarea,

@@ -41,6 +41,19 @@
         </div>
         {% if obj.consent_purpose %}<div class="form-group"><label class="form-label">{% tr "Consent Purpose" "هدف رضایت" "غرض الموافقة" %}</label><div>{{ obj.consent_purpose }}</div></div>{% endif %}
 
+        <div class="form-row">
+            <div class="form-group"><label class="form-label">{% tr "Language" "زبان" "اللغة" %}</label><div>{{ obj.language|default:"—" }}</div></div>
+            <div class="form-group"><label class="form-label">{% tr "Source Page" "صفحه مبدأ" "صفحة المصدر" %}</label><div>{{ obj.source_page|default:"—" }}</div></div>
+        </div>
+        <div class="form-row">
+            <div class="form-group"><label class="form-label">{% tr "CTA / Entry Point" "نقطه ورود" "نقطة الدخول" %}</label><div>{{ obj.cta_id|default:"—" }}</div></div>
+            <div class="form-group"><label class="form-label">{% tr "Selected Solution" "راهکار انتخابی" "الحل المختار" %}</label><div>{{ obj.selected_solution|default:"—" }}</div></div>
+        </div>
+        <div class="form-row">
+            <div class="form-group"><label class="form-label">UTM</label><div>{{ obj.utm_source|default:"—" }} / {{ obj.utm_medium|default:"—" }} / {{ obj.utm_campaign|default:"—" }}</div></div>
+            <div class="form-group"><label class="form-label">{% tr "Notification" "اعلان" "الإشعار" %}</label><div>{% if obj.notification_sent %}<span class="badge badge-success">{% tr "Sent" "ارسال شد" "أُرسل" %}</span>{% else %}<span class="badge badge-warning">{% tr "Not sent" "ارسال نشد" "لم يُرسل" %}</span>{% endif %}{% if obj.notification_error %}<div style="font-size:12px;margin-top:6px">{{ obj.notification_error }}</div>{% endif %}</div></div>
+        </div>
+
         <hr style="margin:24px 0;border-color:var(--border-color)">
         <form method="post">
             {% csrf_token %}

@@ -26,7 +26,7 @@ import os
 from datetime import datetime
 
 from django.apps import apps
-from django.db import transaction
+from django.db import connection, transaction
 
 # ════════════════════════════════════════════════════════════════════════
 #  1. Canonical navigation
@@ -143,6 +143,17 @@ def _norm_url(url):
     return url.rstrip("/") or "/"
 
 
+def _existing_columns(model):
+    """Column names currently present for ``model`` in the live database.
+
+    Data migrations call this module with the *current* models, which may
+    already declare columns that a later migration has not created yet.
+    """
+    table = model._meta.db_table
+    with connection.cursor() as cursor:
+        return {col.name for col in connection.introspection.get_table_description(cursor, table)}
+
+
 def apply_string_fixes(dry_run=False):
     """Replace every reviewed phrase in every text column.
 
@@ -152,7 +163,8 @@ def apply_string_fixes(dry_run=False):
     """
     changes = []
     for model in apps.get_app_config("core").get_models():
-        fields = [f.name for f in _text_fields(model)]
+        present = _existing_columns(model)
+        fields = [f.name for f in _text_fields(model) if f.column in present]
         if not fields:
             continue
         for row in model.objects.all().only("pk", *fields):
@@ -553,6 +565,86 @@ BRAND_COLOUR_MAP = {
 }
 
 
+#: Arabic solution fields that were filled with leftover menu labels or an
+#: unfinished-translation marker instead of the approved solution copy.
+KNOWN_BAD_SOLUTION_COPY = {
+    ("launch", "tagline_ar"): {"الاستراتيجية والاستشارات"},
+    ("boost", "tagline_ar"): {"هذه الصفحة قيد الترجمة"},
+}
+LAUNCH_SIGNS_AR_LEFTOVER = (
+    "البحث قبل التوصية\n"
+    "الاستراتيجية قبل التنفيذ\n"
+    "اتجاه واضح قبل الفعل\n"
+    "حيث يخلق التكامل\n"
+    "ضع الاستراتيجية وحدد"
+)
+
+
+def _approved_solution_value(key, field):
+    """Approved FA/AR/EN solution copy from :mod:`core.content`."""
+    from .content import get_copy
+
+    order = {"launch": 0, "boost": 1, "next": 2, "icon": 3}[key]
+    name, lang = field.rsplit("_", 1)
+    base = f"solutions.solutions.{order}"
+    if name == "signs":
+        return "\n".join(get_copy(f"{base}.signals", lang) or [])
+    if name == "approach":
+        return " → ".join(get_copy(f"{base}.flow", lang) or [])
+    if name == "capabilities":
+        return "; ".join(get_copy(f"{base}.caps", lang) or [])
+    return get_copy(f"{base}.{name}", lang, "")
+
+
+def normalize_solution_copy(dry_run=False):
+    """Replace known-bad Arabic solution fields with the approved copy.
+
+    Editor-written translations are left alone. Only the leftover menu label,
+    the unfinished-translation marker, and the homepage why-list pasted into
+    AM Launch signals are rewritten.
+    """
+    from .models import Solution
+
+    report = {"updated": []}
+    if "core_solution" not in connection.introspection.table_names():
+        return report
+
+    for solution in Solution.objects.all():
+        changed = []
+        for (key, field), bad_values in KNOWN_BAD_SOLUTION_COPY.items():
+            if solution.key != key:
+                continue
+            current = (getattr(solution, field, "") or "").strip()
+            if current in bad_values:
+                setattr(solution, field, _approved_solution_value(key, field))
+                changed.append(field)
+        if solution.key == "launch":
+            current_signs = (solution.signs_ar or "").strip()
+            if current_signs == LAUNCH_SIGNS_AR_LEFTOVER or (
+                "البحث قبل التوصية" in current_signs
+                and "تبدأ عملاً جديداً" not in current_signs
+            ):
+                solution.signs_ar = _approved_solution_value("launch", "signs_ar")
+                changed.append("signs_ar")
+        english_caps = (solution.capabilities_en or "").strip()
+        for lang in ("fa", "ar"):
+            field = f"capabilities_{lang}"
+            current = (getattr(solution, field, "") or "").strip()
+            approved = _approved_solution_value(solution.key, field)
+            # Seeded FA/AR rows were copies of the English labels. Replace only
+            # those leftovers; an editor-written translation stays untouched.
+            if approved and (not current or current == english_caps):
+                setattr(solution, field, approved)
+                changed.append(field)
+        if changed:
+            report["updated"].extend(
+                f"Solution[{solution.key}].{field}" for field in changed
+            )
+            if not dry_run:
+                solution.save(update_fields=changed)
+    return report
+
+
 def normalize_brand_colours(dry_run=False):
     """Rewrite stored theme colours to the official brand palette."""
     from .models import SectionStyle, SiteSettings
@@ -608,5 +700,6 @@ def _run_all(dry_run=False, backup_dir=None, force_labels=True):
         "leadership": normalize_leadership(dry_run=dry_run),
         "leadership_roster": normalize_leadership_roster(dry_run=dry_run),
         "brand_colours": normalize_brand_colours(dry_run=dry_run),
+        "solution_copy": normalize_solution_copy(dry_run=dry_run),
         "social_profiles": normalize_social_profiles(dry_run=dry_run),
     }

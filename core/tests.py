@@ -81,7 +81,7 @@ class HandoffTestCase(SiteTestBase):
     def test_01_header_cta_links_straight_to_project_form(self):
         r = self.get("frontend_home")
         self.assertContains(r, "am-header-cta")
-        self.assertContains(r, "/contact/#project-discussion")
+        self.assertContains(r, "/contact/?cta=header#project-discussion")
 
     def test_01_rtl_direction_for_persian_and_arabic(self):
         for lang in ("fa", "ar"):
@@ -95,7 +95,7 @@ class HandoffTestCase(SiteTestBase):
     def test_01_language_switcher_offers_three_languages(self):
         r = self.get("frontend_home")
         for lang in LANGS:
-            self.assertContains(r, "/set-language/{}/".format(lang))
+            self.assertContains(r, "?lang={}".format(lang))
 
     def test_01_mobile_menu_markup_present(self):
         r = self.get("frontend_home")
@@ -116,8 +116,8 @@ class HandoffTestCase(SiteTestBase):
 
     def test_02_home_cta_routes_are_correct(self):
         r = self.get("frontend_home")
-        self.assertContains(r, "/contact/#project-discussion")
-        self.assertContains(r, "/contact/#build-request")
+        self.assertContains(r, "/contact/?cta=home-hero#project-discussion")
+        self.assertContains(r, "/contact/?cta=home-scope#build-request")
         self.assertContains(r, "/solutions/")
 
     def test_02_home_cta_copy_matches_handoff(self):
@@ -263,7 +263,8 @@ class HandoffTestCase(SiteTestBase):
 
     def test_07_build_form_exposes_all_30_catalogue_services(self):
         r = self.get("frontend_contact", "en")
-        self.assertEqual(self.text(r).count('name="build-services"'), 30)
+        self.assertEqual(self.text(r).count('name="build-services"'), 31)
+        self.assertContains(r, "AI-Powered Video Production")
         self.assertContains(r, "AM Marketing &amp; Growth")
         self.assertContains(r, "Request a Proposal")
 
@@ -373,7 +374,7 @@ class HandoffTestCase(SiteTestBase):
     def test_11_sticky_mobile_bar_has_real_buttons(self):
         r = self.get("frontend_home")
         self.assertContains(r, "am-mobile-bar")
-        self.assertContains(r, "/contact/#project-discussion")
+        self.assertContains(r, "/contact/?cta=mobile-bar#project-discussion")
 
     def test_11_theme_has_mobile_breakpoints(self):
         from pathlib import Path
@@ -525,6 +526,9 @@ class HandoffTestCase(SiteTestBase):
         self.assertContains(r, "qa@example.com")
 
     def test_16_public_api_index_has_no_pricing_or_newsletter(self):
+        self.assertEqual(self.client.get("/api/").status_code, 403)
+        user = User.objects.create_superuser("apiindex", "index@example.com", "pass12345")
+        self.client.force_login(user)
         r = self.client.get("/api/")
         self.assertEqual(r.status_code, 200)
         body = r.content.decode("utf-8").lower()

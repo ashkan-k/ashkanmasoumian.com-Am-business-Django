@@ -265,6 +265,38 @@ def _nav_tree(lang):
     return tree
 
 
+#: Campaign parameters kept across pages so a later form submit can still
+#: record where the visitor arrived from (LE-05 / LE-17).  No personal data.
+ATTRIBUTION_SESSION_KEY = "lead_attribution"
+UTM_KEYS = ("utm_source", "utm_medium", "utm_campaign")
+DEMO_HOSTS = ("am-business-demo.ashkanmasoumian.com",)
+
+
+def site_is_indexable(request=None):
+    """Whether this deployment may appear in a public search index."""
+    if not getattr(settings, "SITE_INDEXABLE", True):
+        return False
+    if request is not None:
+        host = request.get_host().split(":")[0].lower()
+        if host in DEMO_HOSTS or host.startswith("am-business-demo."):
+            return False
+    return True
+
+
+def capture_attribution(request):
+    """Remember UTM parameters for the rest of the visit."""
+    stored = dict(request.session.get(ATTRIBUTION_SESSION_KEY) or {})
+    changed = False
+    for key in UTM_KEYS:
+        value = (request.GET.get(key) or "").strip()[:120]
+        if value:
+            stored[key] = value
+            changed = True
+    if changed:
+        request.session[ATTRIBUTION_SESSION_KEY] = stored
+    return stored
+
+
 def frontend_context(request):
     """Common context for all frontend pages"""
     lang = get_lang(request)
@@ -275,6 +307,7 @@ def frontend_context(request):
     nav_items = _menu_rows(lang)
     social_links = SocialLink.objects.filter(is_active=True)
     page_url = request.build_absolute_uri(request.path)
+    capture_attribution(request)
     return {
         "lang": lang,
         "site_settings": site,
@@ -283,12 +316,11 @@ def frontend_context(request):
         "social_links": social_links,
         "footer_socials": _footer_socials(site, social_links),
         "footer_location": site.get_footer_location(lang) if site else "",
-        # Search-engine behaviour (Rev 1.2, QA-05).  The demo deployment sets
-        # SITE_INDEXABLE = False so it never enters a public index; production
-        # keeps the default and is indexable.
-        "site_indexable": getattr(settings, "SITE_INDEXABLE", True),
-        "canonical_url": request.build_absolute_uri(),
-        "default_url": page_url,
+        # Search-engine behaviour (Rev 1.2, QA-05).  The demo host is never
+        # indexed; production keeps the default and is indexable.
+        "site_indexable": site_is_indexable(request),
+        "canonical_url": f"{page_url}?lang={lang}",
+        "default_url": f"{page_url}?lang=en",
         "alternate_urls": [
             {"code": code, "url": f"{page_url}?lang={code}"}
             for code in ("en", "fa", "ar")
@@ -570,17 +602,47 @@ FORM_PREFIXES = {
 }
 
 
+def _public_source_path(value):
+    """A visitor-facing path, never a form POST endpoint (LE-05)."""
+    raw = (value or "").strip()
+    if not raw:
+        return ""
+    parsed = urlparse(raw)
+    path = parsed.path if (parsed.scheme or parsed.netloc) else raw.split("?", 1)[0]
+    if path.startswith("/contact/submit/"):
+        return ""
+    return path[:300]
+
+
+def _contact_initial(request):
+    """Prefill hidden lead-context fields from the CTA that opened the page."""
+    referer = _public_source_path(request.META.get("HTTP_REFERER", "") or "")
+    attribution = capture_attribution(request)
+    initial = {
+        "source_page": (_public_source_path(request.GET.get("source")) or referer or "")[:300],
+        "cta_id": (request.GET.get("cta") or "")[:120],
+        "selected_solution": (request.GET.get("solution") or "")[:120],
+    }
+    for key in UTM_KEYS:
+        initial[key] = (request.GET.get(key) or attribution.get(key) or "")[:120]
+    return initial
+
+
 def frontend_contact(request):
     """Contact page — three routes, three forms, one CRM inbox."""
     ctx = frontend_context(request)
     lang = ctx["lang"]
+    initial = _contact_initial(request)
 
     project_form = localize_form(
-        INQUIRY_FORMS["project_discussion"](prefix=FORM_PREFIXES["project_discussion"]), lang)
+        INQUIRY_FORMS["project_discussion"](
+            prefix=FORM_PREFIXES["project_discussion"], initial=initial), lang)
     build_form = localize_form(
-        INQUIRY_FORMS["build_request"](prefix=FORM_PREFIXES["build_request"]), lang)
+        INQUIRY_FORMS["build_request"](
+            prefix=FORM_PREFIXES["build_request"], initial=initial), lang)
     general_form = localize_form(
-        INQUIRY_FORMS["general_contact"](prefix=FORM_PREFIXES["general_contact"]), lang)
+        INQUIRY_FORMS["general_contact"](
+            prefix=FORM_PREFIXES["general_contact"], initial=initial), lang)
 
     ctx.update({
         "hero": HeroSection.objects.filter(page="contact", is_active=True).first(),
@@ -590,6 +652,7 @@ def frontend_contact(request):
         "general_form": general_form,
         "contact_success": request.GET.get("sent") == "1",
         "contact_form_type": request.GET.get("form", ""),
+        "contact_reference": request.GET.get("ref", ""),
         "meta_title": _meta_title(lang, ctx, "Contact", "تماس با ما", "اتصل بنا", page_key="contact"),
         "meta_description": say(
             request,
@@ -716,10 +779,14 @@ def _recent_duplicate(form_type, form):
     email = (form.cleaned_data.get("email") or "").strip().lower()
     if not email:
         return None
-    text = (form.cleaned_data.get("goal")
-            or form.cleaned_data.get("message")
-            or form.cleaned_data.get("services")
-            or "").strip()
+    raw = (form.cleaned_data.get("goal")
+           or form.cleaned_data.get("message")
+           or form.cleaned_data.get("services")
+           or "")
+    if isinstance(raw, (list, tuple)):
+        text = ", ".join(str(item) for item in raw).strip()
+    else:
+        text = str(raw).strip()
     cutoff = timezone.now() - timedelta(minutes=DUPLICATE_WINDOW_MINUTES)
     rows = InquirySubmission.objects.filter(
         form_type=form_type, email=email, created_at__gte=cutoff,
@@ -735,19 +802,26 @@ def _lead_context(request, form):
     Client hints win; otherwise the referrer path, the query string and the
     active language are used.  Nothing here can block a submission.
     """
-    referer = request.META.get("HTTP_REFERER", "") or ""
-    parsed = urlparse(referer)
-    referer_path = parsed.path or ""
-    source = (form.cleaned_data.get("source_page") or "").strip() or referer_path
+    referer_path = _public_source_path(request.META.get("HTTP_REFERER", "") or "")
+    source = _public_source_path(form.cleaned_data.get("source_page")) \
+        or referer_path \
+        or "/contact/"
     cta = (form.cleaned_data.get("cta_id") or "").strip() or request.GET.get("cta", "")
     solution = (form.cleaned_data.get("selected_solution") or "").strip() \
         or request.GET.get("solution", "")
-    return {
+    attribution = capture_attribution(request)
+    context = {
         "source_page": source[:300],
         "cta_id": cta[:120],
         "selected_solution": solution[:120],
         "language": get_lang(request),
     }
+    for key in UTM_KEYS:
+        value = (form.cleaned_data.get(key) or "").strip() \
+            or request.GET.get(key, "") \
+            or attribution.get(key, "")
+        context[key] = value[:120]
+    return context
 
 
 def _success_url(instance):
@@ -880,7 +954,7 @@ def robots_txt(request):
     """
     from django.http import HttpResponse
 
-    if not getattr(settings, "SITE_INDEXABLE", True):
+    if not site_is_indexable(request):
         lines = [
             "# Review / staging deployment: not for public indexing.",
             "User-agent: *",

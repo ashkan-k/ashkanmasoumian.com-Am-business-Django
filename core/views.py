@@ -71,7 +71,7 @@ def set_language_view(request, lang):
     if lang not in supported:
         lang = settings.LANGUAGE_CODE
 
-    response = redirect(_safe_referer(request, "admin_dashboard"))
+    response = redirect(_safe_referer(request, "frontend_home"))
     response.set_cookie(
         settings.LANGUAGE_COOKIE_NAME,
         lang,
@@ -98,7 +98,7 @@ def set_theme_view(request, theme):
     """Set theme preference via cookie"""
     if theme not in ("light", "dark"):
         theme = "light"
-    response = redirect(request.META.get("HTTP_REFERER", "/admin-panel/"))
+    response = redirect(_safe_referer(request, "frontend_home"))
     response.set_cookie("theme", theme, max_age=365 * 24 * 60 * 60)
     return response
 
@@ -1247,26 +1247,27 @@ ALL_SECTION_TEXT_FIELDS = SECTION_TEXT_FIELDS
 #: Description; settings that only one section has (the countdown date, image
 #: and CTA, or a home block's picture) stay on that section's own page.
 SECTION_FEATURES = {
+    # Only the countdown block still prints dashboard headings on the public
+    # site.  The six Rev 1.2 pages render approved copy from core/content.py,
+    # so their heading inputs stay hidden and cannot mislead an editor.
     "countdown": {"headings": True, "cards": False, "background": True, "icon": "ph-buildings",
                   "text_fields": SECTION_TEXT_FIELDS},
-    "pricing": {"headings": True, "cards": True, "background": True, "icon": "ph-currency-dollar",
-                "text_fields": SECTION_TEXT_FIELDS},
-    "features": {"headings": True, "cards": True, "background": True, "icon": "ph-star",
-                 "text_fields": SECTION_TEXT_FIELDS},
-    "testimonials": {"headings": True, "cards": True, "background": True, "icon": "ph-quotes",
-                     "text_fields": SECTION_TEXT_FIELDS},
-    "why": {"headings": True, "cards": False, "background": True, "icon": "ph-question",
-            "text_fields": SECTION_TEXT_FIELDS},
-    "team": {"headings": True, "cards": False, "background": True, "icon": "ph-users",
-             "text_fields": SECTION_TEXT_FIELDS},
-    "services": {"headings": True, "cards": True, "background": True, "icon": "ph-wrench",
-                 "text_fields": SECTION_TEXT_FIELDS},
-    "about_home": {"headings": True, "cards": False, "background": True, "icon": "ph-buildings",
-                   "text_fields": SECTION_TEXT_FIELDS},
-    # The newsletter block prints an <h2> and one paragraph — there is no
-    # subheading element, so that input is not offered.
-    "newsletter": {"headings": True, "cards": False, "background": True, "icon": "ph-megaphone",
-                   "text_fields": ("title", "subtitle")},
+    "pricing": {"headings": False, "cards": True, "background": True, "icon": "ph-currency-dollar",
+                "text_fields": ()},
+    "features": {"headings": False, "cards": True, "background": True, "icon": "ph-star",
+                 "text_fields": ()},
+    "testimonials": {"headings": False, "cards": True, "background": True, "icon": "ph-quotes",
+                     "text_fields": ()},
+    "why": {"headings": False, "cards": False, "background": True, "icon": "ph-question",
+            "text_fields": ()},
+    "team": {"headings": False, "cards": False, "background": True, "icon": "ph-users",
+             "text_fields": ()},
+    "services": {"headings": False, "cards": True, "background": True, "icon": "ph-wrench",
+                 "text_fields": ()},
+    "about_home": {"headings": False, "cards": False, "background": True, "icon": "ph-buildings",
+                   "text_fields": ()},
+    "newsletter": {"headings": False, "cards": False, "background": True, "icon": "ph-megaphone",
+                   "text_fields": ()},
 }
 
 #: Which text fields a home block still owns.  Every heading lives on the
@@ -1358,10 +1359,10 @@ def sections_view(request):
     for style in items:
         opts = SECTION_FEATURES.get(style.section, {})
         style.ui_cards = bool(opts.get("cards"))
-        style.ui_headings = bool(opts.get("headings", True))
+        style.ui_headings = bool(opts.get("headings", False))
         style.ui_icon = opts.get("icon", "ph-square")
         # Only these heading slots reach the website; the form hides the rest.
-        style.ui_text_fields = opts.get("text_fields", SECTION_TEXT_FIELDS)
+        style.ui_text_fields = opts.get("text_fields", ())
 
     return render(request, "admin_panel/sections.html", {
         "lang": lang,
@@ -1518,7 +1519,7 @@ def message_detail_view(request, pk):
 #  Inquiry inbox (CRM-lite) — added for the v1.0 handoff
 # ════════════════════════════════════════════════════════════════════════
 
-INQUIRY_STATUSES = ("unassigned", "new", "in_review", "contacted")
+INQUIRY_STATUSES = tuple(value for value, _label in InquirySubmission.STATUS_CHOICES)
 
 
 @login_required(login_url="/accounts/login/")
@@ -1527,11 +1528,41 @@ def inquiries_view(request):
     lang = get_lang(request)
     status_filter = request.GET.get("status", "")
     form_filter = request.GET.get("form", "")
+    owner_filter = request.GET.get("owner", "").strip()
+    date_from = request.GET.get("from", "").strip()
+    date_to = request.GET.get("to", "").strip()
     items = InquirySubmission.objects.all()
     if status_filter in INQUIRY_STATUSES:
         items = items.filter(status=status_filter)
     if form_filter in ("project_discussion", "build_request", "general_contact"):
         items = items.filter(form_type=form_filter)
+    if owner_filter:
+        items = items.filter(owner__icontains=owner_filter)
+    if date_from:
+        items = items.filter(created_at__date__gte=date_from)
+    if date_to:
+        items = items.filter(created_at__date__lte=date_to)
+
+    if request.GET.get("export") == "csv":
+        response = HttpResponse(content_type="text/csv; charset=utf-8")
+        response["Content-Disposition"] = 'attachment; filename="inquiries.csv"'
+        writer = csv.writer(response)
+        writer.writerow([
+            "Submission ID", "Received", "Route", "Language", "Status", "Owner",
+            "Name", "Email", "Phone", "Company", "Country", "Source", "CTA",
+            "Solution", "UTM Source", "UTM Medium", "UTM Campaign",
+            "Notification Sent", "Notification Error",
+        ])
+        for row in items:
+            writer.writerow([
+                row.submission_id, row.created_at.isoformat(), row.form_type,
+                row.language, row.status, row.owner, row.name, row.email,
+                f"{row.country_code} {row.phone}".strip(), row.company, row.country,
+                row.source_page, row.cta_id, row.selected_solution,
+                row.utm_source, row.utm_medium, row.utm_campaign,
+                "yes" if row.notification_sent else "no", row.notification_error,
+            ])
+        return response
 
     if request.method == "POST":
         action = request.POST.get("action", "")
@@ -1563,6 +1594,7 @@ def inquiries_view(request):
     return render(request, "admin_panel/inquiries.html", {
         "lang": lang, "items": items, "page_title": "Inquiry Inbox",
         "status_filter": status_filter, "form_filter": form_filter,
+        "owner_filter": owner_filter, "date_from": date_from, "date_to": date_to,
         "status_choices": InquirySubmission.STATUS_CHOICES,
         "form_choices": InquirySubmission.FORM_TYPES,
         "total_count": InquirySubmission.objects.count(),

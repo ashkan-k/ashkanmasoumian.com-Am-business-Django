@@ -130,6 +130,10 @@ SWAGGER_SETTINGS = {
     },
 }
 
+# Search indexing (Rev 1.2, QA-05). Production stays indexable. The demo
+# host is excluded automatically; set AM_SITE_INDEXABLE=0 to force noindex.
+SITE_INDEXABLE = os.environ.get("AM_SITE_INDEXABLE", "1") == "1"
+
 # Auth
 LOGIN_URL = "/accounts/login/"
 LOGIN_REDIRECT_URL = "/admin-panel/"

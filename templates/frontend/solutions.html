@@ -106,7 +106,7 @@
         </div>
 
         <div class="am-mt-3">
-            <a href="{% url 'frontend_contact' %}#project-discussion" class="am-btn am-btn--outline">{{ btn_discuss }}</a>
+            <a href="{% url 'frontend_contact' %}?cta=solutions-{{ solution.key }}&solution={{ solution.key }}#project-discussion" class="am-btn am-btn--outline">{{ btn_discuss }}</a>
         </div>
     </div>
 </section>
@@ -156,7 +156,7 @@
             {% endfor %}
         </div>
         <div class="am-mt-3">
-            <a href="{% url 'frontend_contact' %}#project-discussion" class="am-btn am-btn--gold">{{ btn_find_solution }}</a>
+            <a href="{% url 'frontend_contact' %}?cta=solutions-discovery#project-discussion" class="am-btn am-btn--gold">{{ btn_find_solution }}</a>
         </div>
     </div>
 </section>
@@ -172,7 +172,7 @@
             {% for row in guide_rows %}
             <div class="am-guide__row">
                 <span class="am-guide__from">{{ row.from_text }}</span>
-                <span class="am-guide__to">{{ row.to }} &rarr;</span>
+                <a href="#{{ row.anchor }}" class="am-guide__to">{{ row.to }} &rarr;</a>
             </div>
             {% endfor %}
         </div>
@@ -183,6 +183,6 @@
 <!-- ══════════════ 11 — FINAL CTA (section 10 is internal-only) ══════════════ -->
 {% txt "solutions.cta_title" as sol_cta_title %}
 {% txt "solutions.cta_text" as sol_cta_text %}
-{% include "frontend/partials/_cta.html" with cta_title=sol_cta_title cta_text=sol_cta_text cta_button=btn_find_solution %}
+{% include "frontend/partials/_cta.html" with cta_title=sol_cta_title cta_text=sol_cta_text cta_button=btn_find_solution cta_id="solutions-final" %}
 
 {% endblock %}

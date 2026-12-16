@@ -224,7 +224,8 @@ def c08_404_and_guard():
 # ══════════════════════════════════════════════════════════════════════
 
 PLACEHOLDERS = ["ddddddd", "Lorem ipsum", "TODO", "FIXME", "بيت", "مَلَف", "سراسخ",
-                ">Not Sure<", "Role titles", "Murtafaat"]
+                ">Not Sure<", "Role titles", "Murtafaat",
+                "هذه الصفحة قيد الترجمة", "قيد الترجمة"]
 
 
 def c09_placeholders():

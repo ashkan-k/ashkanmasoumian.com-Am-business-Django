@@ -21,7 +21,7 @@
                 {% tr "Strategy • Creative • Marketing & Growth • Digital & AI" "استراتژی • خلاقیت • بازاریابی و رشد • دیجیتال و هوش مصنوعی" "الاستراتيجية • الإبداع • التسويق والنمو • الرقمنة والذكاء الاصطناعي" %}
             </p>
             <div class="am-hero__actions">
-                <a href="{% url 'frontend_contact' %}#project-discussion" class="am-btn am-btn--gold">{% tr "Discuss Your Project" "گفتگوی پروژه" "ناقش مشروعك" %}</a>
+                <a href="{% url 'frontend_contact' %}?cta=home-hero#project-discussion" class="am-btn am-btn--gold">{% tr "Discuss Your Project" "گفتگوی پروژه" "ناقش مشروعك" %}</a>
                 <a href="{% url 'frontend_solutions' %}" class="am-btn am-btn--outline">{% tr "Explore Solutions" "مشاهده راهکارها" "استكشف الحلول" %}</a>
             </div>
             <div class="am-hero__meta">
@@ -198,7 +198,7 @@
                 </p>
             </div>
             <div>
-                <a href="{% url 'frontend_contact' %}#build-request" class="am-btn am-btn--gold am-btn--block">{% tr "Build Your Request" "درخواست خود را بسازید" "أنشئ طلبك" %}</a>
+                <a href="{% url 'frontend_contact' %}?cta=home-scope#build-request" class="am-btn am-btn--gold am-btn--block">{% tr "Build Your Request" "درخواست خود را بسازید" "أنشئ طلبك" %}</a>
             </div>
         </div>
     </div>
@@ -366,6 +366,6 @@
 {% endif %}
 
 <!-- ══════════════ 10 — FINAL CTA ══════════════ -->
-{% include "frontend/partials/_cta.html" %}
+{% include "frontend/partials/_cta.html" with cta_id="home-final" %}
 
 {% endblock %}

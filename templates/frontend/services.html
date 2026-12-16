@@ -61,7 +61,6 @@
         <div class="am-note am-mt-3">
             <div class="am-note__icon">&#128161;</div>
             <div>
-                <p class="am-note__title">{% tr "Note for Marketing" "نکتهای درباره بازاریابی" "ملاحظة حول التسويق" %}</p>
                 <p class="am-note__text">{{ division.note }}</p>
             </div>
         </div>
@@ -85,6 +84,7 @@
             </article>
             {% endfor %}
         </div>
+        <p class="am-lead am-mt-3" style="max-width:900px;">{% txt "services.engagement_note" %}</p>
         <div class="am-mt-3">
             <a href="{% url 'frontend_solutions' %}" class="am-textlink">{{ btn_explore_solutions }}</a>
         </div>
@@ -101,7 +101,7 @@
                 <p class="am-scope__text">{% txt "services.specific_text" %}</p>
             </div>
             <div>
-                <a href="{% url 'frontend_contact' %}#build-request" class="am-btn am-btn--gold am-btn--block">{{ btn_build }}</a>
+                <a href="{% url 'frontend_contact' %}?cta=services-scope#build-request" class="am-btn am-btn--gold am-btn--block">{{ btn_build }}</a>
             </div>
         </div>
     </div>
@@ -110,6 +110,6 @@
 <!-- ══════════════ 09 — FINAL CTA ══════════════ -->
 {% txt "services.cta_title" as svc_cta_title %}
 {% txt "services.cta_text" as svc_cta_text %}
-{% include "frontend/partials/_cta.html" with cta_title=svc_cta_title cta_text=svc_cta_text cta_button=btn_discuss %}
+{% include "frontend/partials/_cta.html" with cta_title=svc_cta_title cta_text=svc_cta_text cta_button=btn_discuss cta_id="services-final" %}
 
 {% endblock %}
