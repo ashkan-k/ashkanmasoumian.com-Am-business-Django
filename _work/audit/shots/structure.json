@@ -1,0 +1,6353 @@
+{
+ "en:home": {
+  "title": "Home - AM Business",
+  "nav": [
+   {
+    "text": "Home",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "About",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "Services",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "Solutions",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "Work",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "Contact",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "English",
+    "href": "#",
+    "children": [
+     {
+      "text": "🇬🇧 English",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "🇮🇷 فارسی",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "🇸🇦 العربية",
+      "href": "/set-language/ar/"
+     }
+    ]
+   },
+   {
+    "text": "Home",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "About",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "Services",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "Solutions",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "Work",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "Contact",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "English",
+    "href": "#",
+    "children": [
+     {
+      "text": "",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/ar/"
+     }
+    ]
+   }
+  ],
+  "secs": [
+   {
+    "id": null,
+    "eyebrow": "INTEGRATED BUSINESS GROWTH & TRANSFORMATION",
+    "h1": "AM BUSINESS From Vision to Success.",
+    "h2": null,
+    "h3": null
+   },
+   {
+    "id": "about",
+    "eyebrow": "ABOUT AM BUSINESS",
+    "h1": null,
+    "h2": "A Strategic Growth Partner for the GCC",
+    "h3": null
+   },
+   {
+    "id": "divisions",
+    "eyebrow": "ONE PARTNER",
+    "h1": null,
+    "h2": "One Partner. Four Integrated Divisions.",
+    "h3": "AM Strategy & Advisory"
+   },
+   {
+    "id": "solutions",
+    "eyebrow": "BUSINESS SOLUTIONS",
+    "h1": null,
+    "h2": "Business Solutions",
+    "h3": "AM Launch"
+   },
+   {
+    "id": "why",
+    "eyebrow": "WHY AM BUSINESS",
+    "h1": null,
+    "h2": "Why AM Business",
+    "h3": "Research Before Recommendation"
+   },
+   {
+    "id": "how-we-work",
+    "eyebrow": "HOW WE WORK",
+    "h1": null,
+    "h2": "From Understanding to Growth.",
+    "h3": "Understand & Diagnose"
+   },
+   {
+    "id": "who-we-work-with",
+    "eyebrow": "WHO WE WORK WITH",
+    "h1": null,
+    "h2": "Who We Work With",
+    "h3": "Government & Public Sector"
+   },
+   {
+    "id": "gcc",
+    "eyebrow": "REGIONAL PERSPECTIVE",
+    "h1": null,
+    "h2": "Oman-Based. GCC-Focused.",
+    "h3": null
+   },
+   {
+    "id": null,
+    "eyebrow": "LET'S START",
+    "h1": null,
+    "h2": "Ready to Move Your Business Forward?",
+    "h3": null
+   }
+  ],
+  "footLinks": [
+   {
+    "text": "Home",
+    "href": "/"
+   },
+   {
+    "text": "About",
+    "href": "/about/"
+   },
+   {
+    "text": "Services",
+    "href": "/services/"
+   },
+   {
+    "text": "Solutions",
+    "href": "/solutions/"
+   },
+   {
+    "text": "Work",
+    "href": "/work/"
+   },
+   {
+    "text": "Contact",
+    "href": "/contact/"
+   }
+  ],
+  "social": [],
+  "tels": [
+   "tel:"
+  ],
+  "inputs": [],
+  "copyright": "© 2026 AM Business",
+  "dir": "ltr",
+  "lang": "en",
+  "url": "http://127.0.0.1:8011/"
+ },
+ "en:about": {
+  "title": "About - AM Business",
+  "nav": [
+   {
+    "text": "Home",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "About",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "Services",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "Solutions",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "Work",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "Contact",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "English",
+    "href": "#",
+    "children": [
+     {
+      "text": "🇬🇧 English",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "🇮🇷 فارسی",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "🇸🇦 العربية",
+      "href": "/set-language/ar/"
+     }
+    ]
+   },
+   {
+    "text": "Home",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "About",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "Services",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "Solutions",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "Work",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "Contact",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "English",
+    "href": "#",
+    "children": [
+     {
+      "text": "",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/ar/"
+     }
+    ]
+   }
+  ],
+  "secs": [
+   {
+    "id": null,
+    "eyebrow": "ABOUT AM BUSINESS",
+    "h1": "Built for Better Business.",
+    "h2": null,
+    "h3": null
+   },
+   {
+    "id": "who-we-are",
+    "eyebrow": "WHO WE ARE",
+    "h1": null,
+    "h2": "A Strategic Growth Partner for the GCC.",
+    "h3": null
+   },
+   {
+    "id": "our-role",
+    "eyebrow": "OUR ROLE",
+    "h1": null,
+    "h2": "One Integrated Strategic Growth Partner.",
+    "h3": null
+   },
+   {
+    "id": "vision-mission",
+    "eyebrow": "VISION & MISSION",
+    "h1": null,
+    "h2": "The Direction That Guides Us.",
+    "h3": null
+   },
+   {
+    "id": "organization",
+    "eyebrow": "OUR ORGANIZATION",
+    "h1": null,
+    "h2": "One Company. Multiple Specialist Functions.",
+    "h3": "AM BUSINESS — EXECUTIVE LEADERSHIP"
+   },
+   {
+    "id": "delivery",
+    "eyebrow": "HOW WE DELIVER",
+    "h1": null,
+    "h2": "Integrated Delivery. One Business Direction.",
+    "h3": null
+   },
+   {
+    "id": "industries",
+    "eyebrow": "INDUSTRY FOCUS",
+    "h1": null,
+    "h2": "Selected Industry Focus",
+    "h3": "Energy, Oil & Gas"
+   },
+   {
+    "id": "gcc",
+    "eyebrow": "REGIONAL PERSPECTIVE",
+    "h1": null,
+    "h2": "Oman-Based. GCC-Focused.",
+    "h3": null
+   },
+   {
+    "id": "leadership",
+    "eyebrow": "LEADERSHIP",
+    "h1": null,
+    "h2": "Leadership & Management Structure",
+    "h3": "Founder & CEO"
+   },
+   {
+    "id": "standards",
+    "eyebrow": "OUR STANDARD",
+    "h1": null,
+    "h2": "The Standard We Work By.",
+    "h3": null
+   },
+   {
+    "id": "closing",
+    "eyebrow": null,
+    "h1": null,
+    "h2": "Different businesses need different combinations of expertise.",
+    "h3": null
+   },
+   {
+    "id": null,
+    "eyebrow": "LET'S START",
+    "h1": null,
+    "h2": "Have a Business Challenge or Growth Opportunity?",
+    "h3": null
+   }
+  ],
+  "footLinks": [
+   {
+    "text": "Home",
+    "href": "/"
+   },
+   {
+    "text": "About",
+    "href": "/about/"
+   },
+   {
+    "text": "Services",
+    "href": "/services/"
+   },
+   {
+    "text": "Solutions",
+    "href": "/solutions/"
+   },
+   {
+    "text": "Work",
+    "href": "/work/"
+   },
+   {
+    "text": "Contact",
+    "href": "/contact/"
+   }
+  ],
+  "social": [],
+  "tels": [
+   "tel:"
+  ],
+  "inputs": [],
+  "copyright": "© 2026 AM Business",
+  "dir": "ltr",
+  "lang": "en",
+  "url": "http://127.0.0.1:8011/about/"
+ },
+ "en:services": {
+  "title": "Services - AM Business",
+  "nav": [
+   {
+    "text": "Home",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "About",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "Services",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "Solutions",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "Work",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "Contact",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "English",
+    "href": "#",
+    "children": [
+     {
+      "text": "🇬🇧 English",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "🇮🇷 فارسی",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "🇸🇦 العربية",
+      "href": "/set-language/ar/"
+     }
+    ]
+   },
+   {
+    "text": "Home",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "About",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "Services",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "Solutions",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "Work",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "Contact",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "English",
+    "href": "#",
+    "children": [
+     {
+      "text": "",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/ar/"
+     }
+    ]
+   }
+  ],
+  "secs": [
+   {
+    "id": null,
+    "eyebrow": "SERVICES & CAPABILITIES",
+    "h1": "Integrated Capabilities. Built Around Business Needs.",
+    "h2": null,
+    "h3": null
+   },
+   {
+    "id": "strategy",
+    "eyebrow": "01 — AM STRATEGY & ADVISORY",
+    "h1": null,
+    "h2": "Clearer Decisions. Stronger Direction.",
+    "h3": "Research & Intelligence"
+   },
+   {
+    "id": "creative",
+    "eyebrow": "02 — AM CREATIVE STUDIO",
+    "h1": null,
+    "h2": "Creative Work With Business Purpose.",
+    "h3": "Brand & Identity"
+   },
+   {
+    "id": "marketing",
+    "eyebrow": "03 — AM MARKETING & GROWTH",
+    "h1": null,
+    "h2": "Turn Attention Into Growth.",
+    "h3": "Marketing Strategy & Planning"
+   },
+   {
+    "id": "digital",
+    "eyebrow": "04 — AM DIGITAL & AI SOLUTIONS",
+    "h1": null,
+    "h2": "Smarter Systems. Stronger Capabilities.",
+    "h3": "Digital Products & Platforms"
+   },
+   {
+    "id": "engagement",
+    "eyebrow": "ENGAGEMENT",
+    "h1": null,
+    "h2": "Flexible Engagement. One Business Standard.",
+    "h3": "Focused Service"
+   },
+   {
+    "id": "specific-service",
+    "eyebrow": "NEED SOMETHING SPECIFIC?",
+    "h1": null,
+    "h2": "Know Exactly What You Need?",
+    "h3": null
+   },
+   {
+    "id": null,
+    "eyebrow": "LET'S START",
+    "h1": null,
+    "h2": "Not Sure Which Service Is Right for Your Business?",
+    "h3": null
+   }
+  ],
+  "footLinks": [
+   {
+    "text": "Home",
+    "href": "/"
+   },
+   {
+    "text": "About",
+    "href": "/about/"
+   },
+   {
+    "text": "Services",
+    "href": "/services/"
+   },
+   {
+    "text": "Solutions",
+    "href": "/solutions/"
+   },
+   {
+    "text": "Work",
+    "href": "/work/"
+   },
+   {
+    "text": "Contact",
+    "href": "/contact/"
+   }
+  ],
+  "social": [],
+  "tels": [
+   "tel:"
+  ],
+  "inputs": [],
+  "copyright": "© 2026 AM Business",
+  "dir": "ltr",
+  "lang": "en",
+  "url": "http://127.0.0.1:8011/services/"
+ },
+ "en:solutions": {
+  "title": "Business Solutions - AM Business",
+  "nav": [
+   {
+    "text": "Home",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "About",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "Services",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "Solutions",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "Work",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "Contact",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "English",
+    "href": "#",
+    "children": [
+     {
+      "text": "🇬🇧 English",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "🇮🇷 فارسی",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "🇸🇦 العربية",
+      "href": "/set-language/ar/"
+     }
+    ]
+   },
+   {
+    "text": "Home",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "About",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "Services",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "Solutions",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "Work",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "Contact",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "English",
+    "href": "#",
+    "children": [
+     {
+      "text": "",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/ar/"
+     }
+    ]
+   }
+  ],
+  "secs": [
+   {
+    "id": null,
+    "eyebrow": "BUSINESS SOLUTIONS",
+    "h1": "Business Challenges Need More Than Isolated Services.",
+    "h2": null,
+    "h3": null
+   },
+   {
+    "id": "situations",
+    "eyebrow": "FOUR SITUATIONS",
+    "h1": null,
+    "h2": "Which Situation Sounds Like Yours?",
+    "h3": "I'm launching something new."
+   },
+   {
+    "id": "solution-launch",
+    "eyebrow": "03 — AM LAUNCH",
+    "h1": null,
+    "h2": "Launch Smarter. Enter Stronger.",
+    "h3": null
+   },
+   {
+    "id": "solution-boost",
+    "eyebrow": "04 — AM BOOST",
+    "h1": null,
+    "h2": "Find the Problem. Unlock the Growth.",
+    "h3": null
+   },
+   {
+    "id": "solution-next",
+    "eyebrow": "05 — AM NEXT",
+    "h1": null,
+    "h2": "Modernize. Strengthen. Move Forward.",
+    "h3": null
+   },
+   {
+    "id": "solution-icon",
+    "eyebrow": "06 — AM ICON",
+    "h1": null,
+    "h2": "Build Your Name. Own Your Position.",
+    "h3": null
+   },
+   {
+    "id": "service-vs-solution",
+    "eyebrow": "SERVICE VS SOLUTION",
+    "h1": null,
+    "h2": "When Is a Service Enough — and When Do You Need a Solution?",
+    "h3": null
+   },
+   {
+    "id": "discovery",
+    "eyebrow": "HOW WE RECOMMEND",
+    "h1": null,
+    "h2": "We Diagnose Before We Prescribe.",
+    "h3": "Discovery"
+   },
+   {
+    "id": "quick-guide",
+    "eyebrow": "QUICK GUIDE",
+    "h1": null,
+    "h2": "Quick Solution Guide",
+    "h3": null
+   },
+   {
+    "id": null,
+    "eyebrow": "LET'S START",
+    "h1": null,
+    "h2": "Not Sure Which Solution Fits Your Business?",
+    "h3": null
+   }
+  ],
+  "footLinks": [
+   {
+    "text": "Home",
+    "href": "/"
+   },
+   {
+    "text": "About",
+    "href": "/about/"
+   },
+   {
+    "text": "Services",
+    "href": "/services/"
+   },
+   {
+    "text": "Solutions",
+    "href": "/solutions/"
+   },
+   {
+    "text": "Work",
+    "href": "/work/"
+   },
+   {
+    "text": "Contact",
+    "href": "/contact/"
+   }
+  ],
+  "social": [],
+  "tels": [
+   "tel:"
+  ],
+  "inputs": [],
+  "copyright": "© 2026 AM Business",
+  "dir": "ltr",
+  "lang": "en",
+  "url": "http://127.0.0.1:8011/solutions/"
+ },
+ "en:work": {
+  "title": "Work - AM Business",
+  "nav": [
+   {
+    "text": "Home",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "About",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "Services",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "Solutions",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "Work",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "Contact",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "English",
+    "href": "#",
+    "children": [
+     {
+      "text": "🇬🇧 English",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "🇮🇷 فارسی",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "🇸🇦 العربية",
+      "href": "/set-language/ar/"
+     }
+    ]
+   },
+   {
+    "text": "Home",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "About",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "Services",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "Solutions",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "Work",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "Contact",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "English",
+    "href": "#",
+    "children": [
+     {
+      "text": "",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/ar/"
+     }
+    ]
+   }
+  ],
+  "secs": [
+   {
+    "id": null,
+    "eyebrow": "WORK",
+    "h1": "Selected Work. Real Business Context.",
+    "h2": null,
+    "h3": null
+   },
+   {
+    "id": "selected-work",
+    "eyebrow": "AM CREATIVE STUDIO",
+    "h1": null,
+    "h2": "Selected Creative Work",
+    "h3": null
+   },
+   {
+    "id": "confidentiality",
+    "eyebrow": null,
+    "h1": null,
+    "h2": "Confidentiality Matters.",
+    "h3": null
+   },
+   {
+    "id": null,
+    "eyebrow": "LET'S START",
+    "h1": null,
+    "h2": "Looking for Relevant Work?",
+    "h3": null
+   }
+  ],
+  "footLinks": [
+   {
+    "text": "Home",
+    "href": "/"
+   },
+   {
+    "text": "About",
+    "href": "/about/"
+   },
+   {
+    "text": "Services",
+    "href": "/services/"
+   },
+   {
+    "text": "Solutions",
+    "href": "/solutions/"
+   },
+   {
+    "text": "Work",
+    "href": "/work/"
+   },
+   {
+    "text": "Contact",
+    "href": "/contact/"
+   }
+  ],
+  "social": [],
+  "tels": [
+   "tel:"
+  ],
+  "inputs": [],
+  "copyright": "© 2026 AM Business",
+  "dir": "ltr",
+  "lang": "en",
+  "url": "http://127.0.0.1:8011/work/"
+ },
+ "en:contact": {
+  "title": "Contact - AM Business",
+  "nav": [
+   {
+    "text": "Home",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "About",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "Services",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "Solutions",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "Work",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "Contact",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "English",
+    "href": "#",
+    "children": [
+     {
+      "text": "🇬🇧 English",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "🇮🇷 فارسی",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "🇸🇦 العربية",
+      "href": "/set-language/ar/"
+     }
+    ]
+   },
+   {
+    "text": "Home",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "About",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "Services",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "Solutions",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "Work",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "Contact",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "English",
+    "href": "#",
+    "children": [
+     {
+      "text": "",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/ar/"
+     }
+    ]
+   }
+  ],
+  "secs": [
+   {
+    "id": null,
+    "eyebrow": "CONTACT AM BUSINESS",
+    "h1": "Let's Start With What Your Business Needs.",
+    "h2": null,
+    "h3": null
+   },
+   {
+    "id": "three-paths",
+    "eyebrow": "CHOOSE YOUR PATH",
+    "h1": null,
+    "h2": "Choose Your Path",
+    "h3": "Discuss Your Project"
+   },
+   {
+    "id": "project-discussion",
+    "eyebrow": "ROUTE 01",
+    "h1": null,
+    "h2": "Tell Us About Your Business",
+    "h3": null
+   },
+   {
+    "id": "build-request",
+    "eyebrow": "ROUTE 02",
+    "h1": null,
+    "h2": "Build Your Request",
+    "h3": null
+   },
+   {
+    "id": "general-contact",
+    "eyebrow": "ROUTE 03",
+    "h1": null,
+    "h2": "General Contact",
+    "h3": null
+   },
+   {
+    "id": "direct-contact",
+    "eyebrow": "DIRECT CONTACT",
+    "h1": null,
+    "h2": "AM BUSINESS",
+    "h3": null
+   },
+   {
+    "id": "next-steps",
+    "eyebrow": "NEXT STEPS",
+    "h1": null,
+    "h2": "What Happens Next?",
+    "h3": "We Review"
+   },
+   {
+    "id": "closing",
+    "eyebrow": null,
+    "h1": null,
+    "h2": "Every Business Starts From a Different Point.",
+    "h3": null
+   }
+  ],
+  "footLinks": [
+   {
+    "text": "Home",
+    "href": "/"
+   },
+   {
+    "text": "About",
+    "href": "/about/"
+   },
+   {
+    "text": "Services",
+    "href": "/services/"
+   },
+   {
+    "text": "Solutions",
+    "href": "/solutions/"
+   },
+   {
+    "text": "Work",
+    "href": "/work/"
+   },
+   {
+    "text": "Contact",
+    "href": "/contact/"
+   }
+  ],
+  "social": [],
+  "tels": [
+   "tel:",
+   "tel:"
+  ],
+  "inputs": [
+   {
+    "name": "name",
+    "type": "text",
+    "required": true,
+    "label": "Full Name *",
+    "options": null
+   },
+   {
+    "name": "company",
+    "type": "text",
+    "required": true,
+    "label": "Company / Organization *",
+    "options": null
+   },
+   {
+    "name": "role",
+    "type": "text",
+    "required": false,
+    "label": "Position / Role",
+    "options": null
+   },
+   {
+    "name": "email",
+    "type": "email",
+    "required": true,
+    "label": "Email *",
+    "options": null
+   },
+   {
+    "name": "country_code",
+    "type": "select-one",
+    "required": true,
+    "label": "Country Code",
+    "options": [
+     "— Select —",
+     "Oman +968",
+     "UAE +971",
+     "Saudi Arabia +966",
+     "Qatar +974",
+     "Bahrain +973"
+    ]
+   },
+   {
+    "name": "phone",
+    "type": "text",
+    "required": true,
+    "label": "Phone / WhatsApp *",
+    "options": null
+   },
+   {
+    "name": "country",
+    "type": "text",
+    "required": true,
+    "label": "Country / Market *",
+    "options": null
+   },
+   {
+    "name": "website",
+    "type": "text",
+    "required": false,
+    "label": "Website / Social Link",
+    "options": null
+   },
+   {
+    "name": "goal",
+    "type": "textarea",
+    "required": true,
+    "label": "What are you trying to achieve or solve? *",
+    "options": null
+   },
+   {
+    "name": "needs",
+    "type": "checkbox",
+    "required": false,
+    "label": "What Best Describes Your Need?",
+    "options": null
+   },
+   {
+    "name": "needs",
+    "type": "checkbox",
+    "required": false,
+    "label": "What Best Describes Your Need?",
+    "options": null
+   },
+   {
+    "name": "needs",
+    "type": "checkbox",
+    "required": false,
+    "label": "What Best Describes Your Need?",
+    "options": null
+   },
+   {
+    "name": "needs",
+    "type": "checkbox",
+    "required": false,
+    "label": "What Best Describes Your Need?",
+    "options": null
+   },
+   {
+    "name": "needs",
+    "type": "checkbox",
+    "required": false,
+    "label": "What Best Describes Your Need?",
+    "options": null
+   },
+   {
+    "name": "needs",
+    "type": "checkbox",
+    "required": false,
+    "label": "What Best Describes Your Need?",
+    "options": null
+   },
+   {
+    "name": "needs",
+    "type": "checkbox",
+    "required": false,
+    "label": "What Best Describes Your Need?",
+    "options": null
+   },
+   {
+    "name": "needs",
+    "type": "checkbox",
+    "required": false,
+    "label": "What Best Describes Your Need?",
+    "options": null
+   },
+   {
+    "name": "needs",
+    "type": "checkbox",
+    "required": false,
+    "label": "What Best Describes Your Need?",
+    "options": null
+   },
+   {
+    "name": "needs",
+    "type": "checkbox",
+    "required": false,
+    "label": "What Best Describes Your Need?",
+    "options": null
+   },
+   {
+    "name": "needs",
+    "type": "checkbox",
+    "required": false,
+    "label": "What Best Describes Your Need?",
+    "options": null
+   },
+   {
+    "name": "engagement",
+    "type": "select-one",
+    "required": false,
+    "label": "Preferred Engagement",
+    "options": [
+     "— Select —",
+     "One-Time Project",
+     "Ongoing / Monthly Support",
+     "Not Sure"
+    ]
+   },
+   {
+    "name": "timeline",
+    "type": "select-one",
+    "required": false,
+    "label": "Timeline",
+    "options": [
+     "— Select —",
+     "As Soon As Possible",
+     "Within 1 Month",
+     "1–3 Months",
+     "3+ Months",
+     "Flexible / Not Sure"
+    ]
+   },
+   {
+    "name": "notes",
+    "type": "textarea",
+    "required": false,
+    "label": "Anything Else We Should Know?",
+    "options": null
+   },
+   {
+    "name": "consent",
+    "type": "checkbox",
+    "required": true,
+    "label": null,
+    "options": null
+   },
+   {
+    "name": "engagement",
+    "type": "select-one",
+    "required": true,
+    "label": "Preferred Engagement",
+    "options": [
+     "— Select —",
+     "One-Time Project",
+     "Ongoing / Monthly Support",
+     "Not Sure"
+    ]
+   },
+   {
+    "name": "divisions",
+    "type": "checkbox",
+    "required": false,
+    "label": "Divisions *",
+    "options": null
+   },
+   {
+    "name": "divisions",
+    "type": "checkbox",
+    "required": false,
+    "label": "Divisions *",
+    "options": null
+   },
+   {
+    "name": "divisions",
+    "type": "checkbox",
+    "required": false,
+    "label": "Divisions *",
+    "options": null
+   },
+   {
+    "name": "divisions",
+    "type": "checkbox",
+    "required": false,
+    "label": "Divisions *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "Services *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "Services *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "Services *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "Services *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "Services *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "Services *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "Services *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "Services *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "Services *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "Services *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "Services *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "Services *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "Services *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "Services *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "Services *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "Services *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "Services *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "Services *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "Services *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "Services *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "Services *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "Services *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "Services *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "Services *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "Services *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "Services *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "Services *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "Services *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "Services *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "Services *",
+    "options": null
+   },
+   {
+    "name": "scope",
+    "type": "textarea",
+    "required": false,
+    "label": "Scope / Quantity Notes",
+    "options": null
+   },
+   {
+    "name": "name",
+    "type": "text",
+    "required": true,
+    "label": "Full Name *",
+    "options": null
+   },
+   {
+    "name": "company",
+    "type": "text",
+    "required": true,
+    "label": "Company / Organization *",
+    "options": null
+   },
+   {
+    "name": "role",
+    "type": "text",
+    "required": false,
+    "label": "Position / Role",
+    "options": null
+   },
+   {
+    "name": "email",
+    "type": "email",
+    "required": true,
+    "label": "Email *",
+    "options": null
+   },
+   {
+    "name": "country_code",
+    "type": "select-one",
+    "required": true,
+    "label": "Country Code",
+    "options": [
+     "— Select —",
+     "Oman +968",
+     "UAE +971",
+     "Saudi Arabia +966",
+     "Qatar +974",
+     "Bahrain +973"
+    ]
+   },
+   {
+    "name": "phone",
+    "type": "text",
+    "required": true,
+    "label": "Phone / WhatsApp *",
+    "options": null
+   },
+   {
+    "name": "country",
+    "type": "text",
+    "required": true,
+    "label": "Country / Market *",
+    "options": null
+   },
+   {
+    "name": "website",
+    "type": "text",
+    "required": false,
+    "label": "Website / Social Link",
+    "options": null
+   },
+   {
+    "name": "timeline",
+    "type": "select-one",
+    "required": false,
+    "label": "Timeline",
+    "options": [
+     "— Select —",
+     "As Soon As Possible",
+     "Within 1 Month",
+     "1–3 Months",
+     "3+ Months",
+     "Flexible / Not Sure"
+    ]
+   },
+   {
+    "name": "notes",
+    "type": "textarea",
+    "required": false,
+    "label": "Anything Else We Should Know?",
+    "options": null
+   },
+   {
+    "name": "consent",
+    "type": "checkbox",
+    "required": true,
+    "label": null,
+    "options": null
+   },
+   {
+    "name": "name",
+    "type": "text",
+    "required": true,
+    "label": "Full Name *",
+    "options": null
+   },
+   {
+    "name": "company",
+    "type": "text",
+    "required": false,
+    "label": "Company / Organization *",
+    "options": null
+   },
+   {
+    "name": "email",
+    "type": "email",
+    "required": true,
+    "label": "Email *",
+    "options": null
+   },
+   {
+    "name": "role",
+    "type": "text",
+    "required": false,
+    "label": "Position / Role",
+    "options": null
+   },
+   {
+    "name": "country_code",
+    "type": "select-one",
+    "required": false,
+    "label": "Country Code",
+    "options": [
+     "— Select —",
+     "Oman +968",
+     "UAE +971",
+     "Saudi Arabia +966",
+     "Qatar +974",
+     "Bahrain +973"
+    ]
+   },
+   {
+    "name": "phone",
+    "type": "text",
+    "required": false,
+    "label": "Phone / WhatsApp *",
+    "options": null
+   },
+   {
+    "name": "country",
+    "type": "text",
+    "required": false,
+    "label": "Country / Market *",
+    "options": null
+   },
+   {
+    "name": "website",
+    "type": "text",
+    "required": false,
+    "label": "Website / Social Link",
+    "options": null
+   },
+   {
+    "name": "reason",
+    "type": "select-one",
+    "required": false,
+    "label": "Reason for Contact",
+    "options": [
+     "— Select —",
+     "General Inquiry",
+     "Business Partnership",
+     "Supplier or Specialist Collaboration",
+     "Media / PR",
+     "Other"
+    ]
+   },
+   {
+    "name": "message",
+    "type": "textarea",
+    "required": true,
+    "label": "Message *",
+    "options": null
+   },
+   {
+    "name": "consent",
+    "type": "checkbox",
+    "required": true,
+    "label": null,
+    "options": null
+   }
+  ],
+  "copyright": "© 2026 AM Business",
+  "dir": "ltr",
+  "lang": "en",
+  "url": "http://127.0.0.1:8011/contact/"
+ },
+ "en:privacy": {
+  "title": "Privacy Policy",
+  "nav": [
+   {
+    "text": "Home",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "About",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "Services",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "Solutions",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "Work",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "Contact",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "English",
+    "href": "#",
+    "children": [
+     {
+      "text": "🇬🇧 English",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "🇮🇷 فارسی",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "🇸🇦 العربية",
+      "href": "/set-language/ar/"
+     }
+    ]
+   },
+   {
+    "text": "Home",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "About",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "Services",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "Solutions",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "Work",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "Contact",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "English",
+    "href": "#",
+    "children": [
+     {
+      "text": "",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/ar/"
+     }
+    ]
+   }
+  ],
+  "secs": [
+   {
+    "id": null,
+    "eyebrow": "LEGAL",
+    "h1": "Privacy Policy",
+    "h2": null,
+    "h3": null
+   },
+   {
+    "id": null,
+    "eyebrow": null,
+    "h1": null,
+    "h2": "1. What We Collect",
+    "h3": null
+   }
+  ],
+  "footLinks": [
+   {
+    "text": "Home",
+    "href": "/"
+   },
+   {
+    "text": "About",
+    "href": "/about/"
+   },
+   {
+    "text": "Services",
+    "href": "/services/"
+   },
+   {
+    "text": "Solutions",
+    "href": "/solutions/"
+   },
+   {
+    "text": "Work",
+    "href": "/work/"
+   },
+   {
+    "text": "Contact",
+    "href": "/contact/"
+   }
+  ],
+  "social": [],
+  "tels": [
+   "tel:"
+  ],
+  "inputs": [],
+  "copyright": "© 2026 AM Business",
+  "dir": "ltr",
+  "lang": "en",
+  "url": "http://127.0.0.1:8011/page/privacy/"
+ },
+ "en:terms": {
+  "title": "Terms of Use",
+  "nav": [
+   {
+    "text": "Home",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "About",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "Services",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "Solutions",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "Work",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "Contact",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "English",
+    "href": "#",
+    "children": [
+     {
+      "text": "🇬🇧 English",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "🇮🇷 فارسی",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "🇸🇦 العربية",
+      "href": "/set-language/ar/"
+     }
+    ]
+   },
+   {
+    "text": "Home",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "About",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "Services",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "Solutions",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "Work",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "Contact",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "English",
+    "href": "#",
+    "children": [
+     {
+      "text": "",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/ar/"
+     }
+    ]
+   }
+  ],
+  "secs": [
+   {
+    "id": null,
+    "eyebrow": "LEGAL",
+    "h1": "Terms of Use",
+    "h2": null,
+    "h3": null
+   },
+   {
+    "id": null,
+    "eyebrow": null,
+    "h1": null,
+    "h2": "1. Website Information",
+    "h3": null
+   }
+  ],
+  "footLinks": [
+   {
+    "text": "Home",
+    "href": "/"
+   },
+   {
+    "text": "About",
+    "href": "/about/"
+   },
+   {
+    "text": "Services",
+    "href": "/services/"
+   },
+   {
+    "text": "Solutions",
+    "href": "/solutions/"
+   },
+   {
+    "text": "Work",
+    "href": "/work/"
+   },
+   {
+    "text": "Contact",
+    "href": "/contact/"
+   }
+  ],
+  "social": [],
+  "tels": [
+   "tel:"
+  ],
+  "inputs": [],
+  "copyright": "© 2026 AM Business",
+  "dir": "ltr",
+  "lang": "en",
+  "url": "http://127.0.0.1:8011/page/terms/"
+ },
+ "fa:home": {
+  "title": "خانه - AM Business",
+  "nav": [
+   {
+    "text": "خانه",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "درباره ما",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "خدمات",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "راهکارها",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "نمونهکارها",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "تماس",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "فارسی",
+    "href": "#",
+    "children": [
+     {
+      "text": "🇬🇧 English",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "🇮🇷 فارسی",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "🇸🇦 العربية",
+      "href": "/set-language/ar/"
+     }
+    ]
+   },
+   {
+    "text": "خانه",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "درباره ما",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "خدمات",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "راهکارها",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "نمونهکارها",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "تماس",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "فارسی",
+    "href": "#",
+    "children": [
+     {
+      "text": "",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/ar/"
+     }
+    ]
+   }
+  ],
+  "secs": [
+   {
+    "id": null,
+    "eyebrow": "رشد و تحول یکپارچه کسب‌وکار",
+    "h1": "ای ام بیزینس از چشم‌انداز تا موفقیت.",
+    "h2": null,
+    "h3": null
+   },
+   {
+    "id": "about",
+    "eyebrow": "درباره ای ام بیزینس",
+    "h1": null,
+    "h2": "شریک رشد استراتژیک برای خلیج فارس",
+    "h3": null
+   },
+   {
+    "id": "divisions",
+    "eyebrow": "یک شریک",
+    "h1": null,
+    "h2": "یک شریک. چهار بخش یکپارچه.",
+    "h3": "استراتژی و مشاوره ای ام"
+   },
+   {
+    "id": "solutions",
+    "eyebrow": "راهکارهای کسب‌وکار",
+    "h1": null,
+    "h2": "راهکارهای کسب‌وکار",
+    "h3": "AM Launch"
+   },
+   {
+    "id": "why",
+    "eyebrow": "چرا ای ام بیزینس",
+    "h1": null,
+    "h2": "چرا ای ام بیزینس",
+    "h3": "پژوهش پیش از توصیه"
+   },
+   {
+    "id": "how-we-work",
+    "eyebrow": "روش کار ما",
+    "h1": null,
+    "h2": "از درک تا رشد.",
+    "h3": "درک و تشخیص"
+   },
+   {
+    "id": "who-we-work-with",
+    "eyebrow": "با چه کسانی کار می‌کنیم",
+    "h1": null,
+    "h2": "با چه کسانی کار می‌کنیم",
+    "h3": "دولت و بخش عمومی"
+   },
+   {
+    "id": "gcc",
+    "eyebrow": "نگاه منطقه‌ای",
+    "h1": null,
+    "h2": "مستقر در عمان. متمرکز بر خلیج فارس.",
+    "h3": null
+   },
+   {
+    "id": null,
+    "eyebrow": "آغاز کنیم",
+    "h1": null,
+    "h2": "آمادهاید کسبوکارتان را به جلو ببرید؟",
+    "h3": null
+   }
+  ],
+  "footLinks": [
+   {
+    "text": "خانه",
+    "href": "/"
+   },
+   {
+    "text": "درباره ما",
+    "href": "/about/"
+   },
+   {
+    "text": "خدمات",
+    "href": "/services/"
+   },
+   {
+    "text": "راهکارها",
+    "href": "/solutions/"
+   },
+   {
+    "text": "نمونهکارها",
+    "href": "/work/"
+   },
+   {
+    "text": "تماس",
+    "href": "/contact/"
+   }
+  ],
+  "social": [],
+  "tels": [
+   "tel:"
+  ],
+  "inputs": [],
+  "copyright": "© 2026 AM Business",
+  "dir": "rtl",
+  "lang": "fa",
+  "url": "http://127.0.0.1:8011/"
+ },
+ "fa:about": {
+  "title": "درباره ما - AM Business",
+  "nav": [
+   {
+    "text": "خانه",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "درباره ما",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "خدمات",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "راهکارها",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "نمونهکارها",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "تماس",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "فارسی",
+    "href": "#",
+    "children": [
+     {
+      "text": "🇬🇧 English",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "🇮🇷 فارسی",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "🇸🇦 العربية",
+      "href": "/set-language/ar/"
+     }
+    ]
+   },
+   {
+    "text": "خانه",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "درباره ما",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "خدمات",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "راهکارها",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "نمونهکارها",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "تماس",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "فارسی",
+    "href": "#",
+    "children": [
+     {
+      "text": "",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/ar/"
+     }
+    ]
+   }
+  ],
+  "secs": [
+   {
+    "id": null,
+    "eyebrow": "درباره ای ام بیزینس",
+    "h1": "ساختهشده برای کسبوکاری بهتر.",
+    "h2": null,
+    "h3": null
+   },
+   {
+    "id": "who-we-are",
+    "eyebrow": "ما کیستیم",
+    "h1": null,
+    "h2": "شریک رشد استراتژیک برای خلیج فارس.",
+    "h3": null
+   },
+   {
+    "id": "our-role",
+    "eyebrow": "نقش ما",
+    "h1": null,
+    "h2": "یک شریک یکپارچه رشد استراتژیک.",
+    "h3": null
+   },
+   {
+    "id": "vision-mission",
+    "eyebrow": "چشمانداز و مأموریت",
+    "h1": null,
+    "h2": "جهتی که ما را هدایت میکند.",
+    "h3": null
+   },
+   {
+    "id": "organization",
+    "eyebrow": "ساختار سازمانی ما",
+    "h1": null,
+    "h2": "یک شرکت. چندین کارکرد تخصصی.",
+    "h3": "ای ام بیزینس — رهبری اجرایی"
+   },
+   {
+    "id": "delivery",
+    "eyebrow": "چگونه اجرا میکنیم",
+    "h1": null,
+    "h2": "اجرای یکپارچه. یک جهت کسبوکاری.",
+    "h3": null
+   },
+   {
+    "id": "industries",
+    "eyebrow": "تمرکز صنعتی",
+    "h1": null,
+    "h2": "حوزههای منتخب صنعت",
+    "h3": "انرژی، نفت و گاز"
+   },
+   {
+    "id": "gcc",
+    "eyebrow": "نگاه منطقهای",
+    "h1": null,
+    "h2": "مستقر در عمان. متمرکز بر خلیج فارس.",
+    "h3": null
+   },
+   {
+    "id": "leadership",
+    "eyebrow": "رهبری",
+    "h1": null,
+    "h2": "ساختار رهبری و مدیریت",
+    "h3": "بنیانگذار و مدیرعامل"
+   },
+   {
+    "id": "standards",
+    "eyebrow": "استاندارد ما",
+    "h1": null,
+    "h2": "استانداردی که با آن کار میکنیم.",
+    "h3": null
+   },
+   {
+    "id": "closing",
+    "eyebrow": null,
+    "h1": null,
+    "h2": "هر کسبوکاری به ترکیب متفاوتی از تخصصها نیاز دارد.",
+    "h3": null
+   },
+   {
+    "id": null,
+    "eyebrow": "آغاز کنیم",
+    "h1": null,
+    "h2": "چالش کسبوکاری یا فرصت رشدی دارید؟",
+    "h3": null
+   }
+  ],
+  "footLinks": [
+   {
+    "text": "خانه",
+    "href": "/"
+   },
+   {
+    "text": "درباره ما",
+    "href": "/about/"
+   },
+   {
+    "text": "خدمات",
+    "href": "/services/"
+   },
+   {
+    "text": "راهکارها",
+    "href": "/solutions/"
+   },
+   {
+    "text": "نمونهکارها",
+    "href": "/work/"
+   },
+   {
+    "text": "تماس",
+    "href": "/contact/"
+   }
+  ],
+  "social": [],
+  "tels": [
+   "tel:"
+  ],
+  "inputs": [],
+  "copyright": "© 2026 AM Business",
+  "dir": "rtl",
+  "lang": "fa",
+  "url": "http://127.0.0.1:8011/about/"
+ },
+ "fa:services": {
+  "title": "خدمات - AM Business",
+  "nav": [
+   {
+    "text": "خانه",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "درباره ما",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "خدمات",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "راهکارها",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "نمونهکارها",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "تماس",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "فارسی",
+    "href": "#",
+    "children": [
+     {
+      "text": "🇬🇧 English",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "🇮🇷 فارسی",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "🇸🇦 العربية",
+      "href": "/set-language/ar/"
+     }
+    ]
+   },
+   {
+    "text": "خانه",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "درباره ما",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "خدمات",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "راهکارها",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "نمونهکارها",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "تماس",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "فارسی",
+    "href": "#",
+    "children": [
+     {
+      "text": "",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/ar/"
+     }
+    ]
+   }
+  ],
+  "secs": [
+   {
+    "id": null,
+    "eyebrow": "خدمات و قابلیتها",
+    "h1": "قابلیتهای یکپارچه. ساختهشده حول نیازهای کسبوکار.",
+    "h2": null,
+    "h3": null
+   },
+   {
+    "id": "strategy",
+    "eyebrow": "01 — استراتژی و مشاوره ای ام",
+    "h1": null,
+    "h2": "تصمیمات روشنتر. جهتگیری قویتر.",
+    "h3": "پژوهش و هوش کسبوکار"
+   },
+   {
+    "id": "creative",
+    "eyebrow": "02 — استودیو خلاقیت ای ام",
+    "h1": null,
+    "h2": "کار خلاقانه با هدف کسبوکاری.",
+    "h3": "برند و هویت"
+   },
+   {
+    "id": "marketing",
+    "eyebrow": "03 — بازاریابی و رشد ای ام",
+    "h1": null,
+    "h2": "تبدیل توجه به رشد.",
+    "h3": "استراتژی و برنامه ریزی بازاریابی"
+   },
+   {
+    "id": "digital",
+    "eyebrow": "04 — راهکارهای دیجیتال و هوش مصنوعی ای ام",
+    "h1": null,
+    "h2": "سامانههای هوشمندتر. قابلیتهای قویتر.",
+    "h3": "محصولات و بسترهای دیجیتال"
+   },
+   {
+    "id": "engagement",
+    "eyebrow": "مدل همکاری",
+    "h1": null,
+    "h2": "همکاری انعطافپذیر. یک استاندارد کسبوکاری.",
+    "h3": "خدمت متمرکز"
+   },
+   {
+    "id": "specific-service",
+    "eyebrow": "به چیز مشخصی نیاز دارید؟",
+    "h1": null,
+    "h2": "دقیقاً میدانید چه میخواهید؟",
+    "h3": null
+   },
+   {
+    "id": null,
+    "eyebrow": "آغاز کنیم",
+    "h1": null,
+    "h2": "مطمئن نیستید کدام خدمت برای کسبوکارتان مناسب است؟",
+    "h3": null
+   }
+  ],
+  "footLinks": [
+   {
+    "text": "خانه",
+    "href": "/"
+   },
+   {
+    "text": "درباره ما",
+    "href": "/about/"
+   },
+   {
+    "text": "خدمات",
+    "href": "/services/"
+   },
+   {
+    "text": "راهکارها",
+    "href": "/solutions/"
+   },
+   {
+    "text": "نمونهکارها",
+    "href": "/work/"
+   },
+   {
+    "text": "تماس",
+    "href": "/contact/"
+   }
+  ],
+  "social": [],
+  "tels": [
+   "tel:"
+  ],
+  "inputs": [],
+  "copyright": "© 2026 AM Business",
+  "dir": "rtl",
+  "lang": "fa",
+  "url": "http://127.0.0.1:8011/services/"
+ },
+ "fa:solutions": {
+  "title": "راهکارهای کسب‌وکار - AM Business",
+  "nav": [
+   {
+    "text": "خانه",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "درباره ما",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "خدمات",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "راهکارها",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "نمونهکارها",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "تماس",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "فارسی",
+    "href": "#",
+    "children": [
+     {
+      "text": "🇬🇧 English",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "🇮🇷 فارسی",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "🇸🇦 العربية",
+      "href": "/set-language/ar/"
+     }
+    ]
+   },
+   {
+    "text": "خانه",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "درباره ما",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "خدمات",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "راهکارها",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "نمونهکارها",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "تماس",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "فارسی",
+    "href": "#",
+    "children": [
+     {
+      "text": "",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/ar/"
+     }
+    ]
+   }
+  ],
+  "secs": [
+   {
+    "id": null,
+    "eyebrow": "راهکارهای کسبوکار",
+    "h1": "چالشهای کسبوکار به بیش از خدمات پراکنده نیاز دارند.",
+    "h2": null,
+    "h3": null
+   },
+   {
+    "id": "situations",
+    "eyebrow": "چهار موقعیت",
+    "h1": null,
+    "h2": "کدام موقعیت شبیه وضعیت شماست؟",
+    "h3": "چیز تازهای را راهاندازی میکنم."
+   },
+   {
+    "id": "solution-launch",
+    "eyebrow": "03 — AM LAUNCH",
+    "h1": null,
+    "h2": "هوشمندانهتر راهاندازی کنید. قویتر وارد شوید.",
+    "h3": null
+   },
+   {
+    "id": "solution-boost",
+    "eyebrow": "04 — AM BOOST",
+    "h1": null,
+    "h2": "مشکل را پیدا کنید. رشد را آزاد کنید.",
+    "h3": null
+   },
+   {
+    "id": "solution-next",
+    "eyebrow": "05 — AM NEXT",
+    "h1": null,
+    "h2": "نوسازی کنید. تقویت کنید. به جلو بروید.",
+    "h3": null
+   },
+   {
+    "id": "solution-icon",
+    "eyebrow": "06 — AM ICON",
+    "h1": null,
+    "h2": "نامتان را بسازید. جایگاهتان را از آن خود کنید.",
+    "h3": null
+   },
+   {
+    "id": "service-vs-solution",
+    "eyebrow": "خدمت یا راهکار",
+    "h1": null,
+    "h2": "چه زمانی یک خدمت کافی است — و چه زمانی به راهکار نیاز دارید؟",
+    "h3": null
+   },
+   {
+    "id": "discovery",
+    "eyebrow": "چگونه توصیه میکنیم",
+    "h1": null,
+    "h2": "پیش از تجویز، تشخیص میدهیم.",
+    "h3": "کشف"
+   },
+   {
+    "id": "quick-guide",
+    "eyebrow": "راهنمای سریع",
+    "h1": null,
+    "h2": "راهنمای سریع راهکارها",
+    "h3": null
+   },
+   {
+    "id": null,
+    "eyebrow": "آغاز کنیم",
+    "h1": null,
+    "h2": "مطمئن نیستید کدام راهکار مناسب کسبوکارتان است؟",
+    "h3": null
+   }
+  ],
+  "footLinks": [
+   {
+    "text": "خانه",
+    "href": "/"
+   },
+   {
+    "text": "درباره ما",
+    "href": "/about/"
+   },
+   {
+    "text": "خدمات",
+    "href": "/services/"
+   },
+   {
+    "text": "راهکارها",
+    "href": "/solutions/"
+   },
+   {
+    "text": "نمونهکارها",
+    "href": "/work/"
+   },
+   {
+    "text": "تماس",
+    "href": "/contact/"
+   }
+  ],
+  "social": [],
+  "tels": [
+   "tel:"
+  ],
+  "inputs": [],
+  "copyright": "© 2026 AM Business",
+  "dir": "rtl",
+  "lang": "fa",
+  "url": "http://127.0.0.1:8011/solutions/"
+ },
+ "fa:work": {
+  "title": "نمونه‌کارها - AM Business",
+  "nav": [
+   {
+    "text": "خانه",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "درباره ما",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "خدمات",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "راهکارها",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "نمونهکارها",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "تماس",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "فارسی",
+    "href": "#",
+    "children": [
+     {
+      "text": "🇬🇧 English",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "🇮🇷 فارسی",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "🇸🇦 العربية",
+      "href": "/set-language/ar/"
+     }
+    ]
+   },
+   {
+    "text": "خانه",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "درباره ما",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "خدمات",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "راهکارها",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "نمونهکارها",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "تماس",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "فارسی",
+    "href": "#",
+    "children": [
+     {
+      "text": "",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/ar/"
+     }
+    ]
+   }
+  ],
+  "secs": [
+   {
+    "id": null,
+    "eyebrow": "نمونهکارها",
+    "h1": "آثار منتخب. بستر واقعی کسبوکار.",
+    "h2": null,
+    "h3": null
+   },
+   {
+    "id": "selected-work",
+    "eyebrow": "استودیو خلاقیت ای ام",
+    "h1": null,
+    "h2": "آثار خلاقانه منتخب",
+    "h3": null
+   },
+   {
+    "id": "confidentiality",
+    "eyebrow": null,
+    "h1": null,
+    "h2": "محرمانگی اهمیت دارد.",
+    "h3": null
+   },
+   {
+    "id": null,
+    "eyebrow": "آغاز کنیم",
+    "h1": null,
+    "h2": "به دنبال نمونهکار مرتبط هستید؟",
+    "h3": null
+   }
+  ],
+  "footLinks": [
+   {
+    "text": "خانه",
+    "href": "/"
+   },
+   {
+    "text": "درباره ما",
+    "href": "/about/"
+   },
+   {
+    "text": "خدمات",
+    "href": "/services/"
+   },
+   {
+    "text": "راهکارها",
+    "href": "/solutions/"
+   },
+   {
+    "text": "نمونهکارها",
+    "href": "/work/"
+   },
+   {
+    "text": "تماس",
+    "href": "/contact/"
+   }
+  ],
+  "social": [],
+  "tels": [
+   "tel:"
+  ],
+  "inputs": [],
+  "copyright": "© 2026 AM Business",
+  "dir": "rtl",
+  "lang": "fa",
+  "url": "http://127.0.0.1:8011/work/"
+ },
+ "fa:contact": {
+  "title": "تماس با ما - AM Business",
+  "nav": [
+   {
+    "text": "خانه",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "درباره ما",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "خدمات",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "راهکارها",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "نمونهکارها",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "تماس",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "فارسی",
+    "href": "#",
+    "children": [
+     {
+      "text": "🇬🇧 English",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "🇮🇷 فارسی",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "🇸🇦 العربية",
+      "href": "/set-language/ar/"
+     }
+    ]
+   },
+   {
+    "text": "خانه",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "درباره ما",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "خدمات",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "راهکارها",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "نمونهکارها",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "تماس",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "فارسی",
+    "href": "#",
+    "children": [
+     {
+      "text": "",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/ar/"
+     }
+    ]
+   }
+  ],
+  "secs": [
+   {
+    "id": null,
+    "eyebrow": "تماس با ای ام بیزینس",
+    "h1": "بیایید از نیاز کسبوکارتان آغاز کنیم.",
+    "h2": null,
+    "h3": null
+   },
+   {
+    "id": "three-paths",
+    "eyebrow": "مسیر خود را انتخاب کنید",
+    "h1": null,
+    "h2": "مسیر خود را انتخاب کنید",
+    "h3": "گفتگوی پروژه"
+   },
+   {
+    "id": "project-discussion",
+    "eyebrow": "مسیر ۰۱",
+    "h1": null,
+    "h2": "درباره کسبوکارتان بگویید",
+    "h3": null
+   },
+   {
+    "id": "build-request",
+    "eyebrow": "مسیر ۰۲",
+    "h1": null,
+    "h2": "درخواست خود را بسازید",
+    "h3": null
+   },
+   {
+    "id": "general-contact",
+    "eyebrow": "مسیر ۰۳",
+    "h1": null,
+    "h2": "تماس عمومی",
+    "h3": null
+   },
+   {
+    "id": "direct-contact",
+    "eyebrow": "تماس مستقیم",
+    "h1": null,
+    "h2": "ای ام بیزینس",
+    "h3": null
+   },
+   {
+    "id": "next-steps",
+    "eyebrow": "قدمهای بعدی",
+    "h1": null,
+    "h2": "بعد از ارسال چه میشود؟",
+    "h3": "بررسی میکنیم"
+   },
+   {
+    "id": "closing",
+    "eyebrow": null,
+    "h1": null,
+    "h2": "هر کسبوکاری از نقطهای متفاوت آغاز میکند.",
+    "h3": null
+   }
+  ],
+  "footLinks": [
+   {
+    "text": "خانه",
+    "href": "/"
+   },
+   {
+    "text": "درباره ما",
+    "href": "/about/"
+   },
+   {
+    "text": "خدمات",
+    "href": "/services/"
+   },
+   {
+    "text": "راهکارها",
+    "href": "/solutions/"
+   },
+   {
+    "text": "نمونهکارها",
+    "href": "/work/"
+   },
+   {
+    "text": "تماس",
+    "href": "/contact/"
+   }
+  ],
+  "social": [],
+  "tels": [
+   "tel:",
+   "tel:"
+  ],
+  "inputs": [
+   {
+    "name": "name",
+    "type": "text",
+    "required": true,
+    "label": "نام کامل *",
+    "options": null
+   },
+   {
+    "name": "company",
+    "type": "text",
+    "required": true,
+    "label": "شرکت / سازمان *",
+    "options": null
+   },
+   {
+    "name": "role",
+    "type": "text",
+    "required": false,
+    "label": "سمت / نقش",
+    "options": null
+   },
+   {
+    "name": "email",
+    "type": "email",
+    "required": true,
+    "label": "ایمیل *",
+    "options": null
+   },
+   {
+    "name": "country_code",
+    "type": "select-one",
+    "required": true,
+    "label": "کد کشور",
+    "options": [
+     "— انتخاب کنید —",
+     "Oman +968",
+     "UAE +971",
+     "Saudi Arabia +966",
+     "Qatar +974",
+     "Bahrain +973"
+    ]
+   },
+   {
+    "name": "phone",
+    "type": "text",
+    "required": true,
+    "label": "تلفن / واتساپ *",
+    "options": null
+   },
+   {
+    "name": "country",
+    "type": "text",
+    "required": true,
+    "label": "کشور / بازار *",
+    "options": null
+   },
+   {
+    "name": "website",
+    "type": "text",
+    "required": false,
+    "label": "وبسایت / لینک اجتماعی",
+    "options": null
+   },
+   {
+    "name": "goal",
+    "type": "textarea",
+    "required": true,
+    "label": "میخواهید به چه چیزی برسید یا چه چیزی را حل کنید؟ *",
+    "options": null
+   },
+   {
+    "name": "needs",
+    "type": "checkbox",
+    "required": false,
+    "label": "کدام گزینه بهترین توصیف نیاز شماست؟",
+    "options": null
+   },
+   {
+    "name": "needs",
+    "type": "checkbox",
+    "required": false,
+    "label": "کدام گزینه بهترین توصیف نیاز شماست؟",
+    "options": null
+   },
+   {
+    "name": "needs",
+    "type": "checkbox",
+    "required": false,
+    "label": "کدام گزینه بهترین توصیف نیاز شماست؟",
+    "options": null
+   },
+   {
+    "name": "needs",
+    "type": "checkbox",
+    "required": false,
+    "label": "کدام گزینه بهترین توصیف نیاز شماست؟",
+    "options": null
+   },
+   {
+    "name": "needs",
+    "type": "checkbox",
+    "required": false,
+    "label": "کدام گزینه بهترین توصیف نیاز شماست؟",
+    "options": null
+   },
+   {
+    "name": "needs",
+    "type": "checkbox",
+    "required": false,
+    "label": "کدام گزینه بهترین توصیف نیاز شماست؟",
+    "options": null
+   },
+   {
+    "name": "needs",
+    "type": "checkbox",
+    "required": false,
+    "label": "کدام گزینه بهترین توصیف نیاز شماست؟",
+    "options": null
+   },
+   {
+    "name": "needs",
+    "type": "checkbox",
+    "required": false,
+    "label": "کدام گزینه بهترین توصیف نیاز شماست؟",
+    "options": null
+   },
+   {
+    "name": "needs",
+    "type": "checkbox",
+    "required": false,
+    "label": "کدام گزینه بهترین توصیف نیاز شماست؟",
+    "options": null
+   },
+   {
+    "name": "needs",
+    "type": "checkbox",
+    "required": false,
+    "label": "کدام گزینه بهترین توصیف نیاز شماست؟",
+    "options": null
+   },
+   {
+    "name": "needs",
+    "type": "checkbox",
+    "required": false,
+    "label": "کدام گزینه بهترین توصیف نیاز شماست؟",
+    "options": null
+   },
+   {
+    "name": "engagement",
+    "type": "select-one",
+    "required": false,
+    "label": "نوع همکاری ترجیحی",
+    "options": [
+     "— انتخاب کنید —",
+     "پروژه یکباره",
+     "پشتیبانی مستمر / ماهانه",
+     "مطمئن نیستم"
+    ]
+   },
+   {
+    "name": "timeline",
+    "type": "select-one",
+    "required": false,
+    "label": "زمانبندی",
+    "options": [
+     "— انتخاب کنید —",
+     "هرچه سریعتر",
+     "ظرف یک ماه",
+     "۱ تا ۳ ماه",
+     "بیش از ۳ ماه",
+     "انعطافپذیر / مطمئن نیستم"
+    ]
+   },
+   {
+    "name": "notes",
+    "type": "textarea",
+    "required": false,
+    "label": "نکته دیگری که باید بدانیم؟",
+    "options": null
+   },
+   {
+    "name": "consent",
+    "type": "checkbox",
+    "required": true,
+    "label": null,
+    "options": null
+   },
+   {
+    "name": "engagement",
+    "type": "select-one",
+    "required": true,
+    "label": "نوع همکاری ترجیحی",
+    "options": [
+     "— انتخاب کنید —",
+     "پروژه یکباره",
+     "پشتیبانی مستمر / ماهانه",
+     "مطمئن نیستم"
+    ]
+   },
+   {
+    "name": "divisions",
+    "type": "checkbox",
+    "required": false,
+    "label": "بخشها *",
+    "options": null
+   },
+   {
+    "name": "divisions",
+    "type": "checkbox",
+    "required": false,
+    "label": "بخشها *",
+    "options": null
+   },
+   {
+    "name": "divisions",
+    "type": "checkbox",
+    "required": false,
+    "label": "بخشها *",
+    "options": null
+   },
+   {
+    "name": "divisions",
+    "type": "checkbox",
+    "required": false,
+    "label": "بخشها *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "خدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "خدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "خدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "خدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "خدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "خدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "خدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "خدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "خدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "خدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "خدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "خدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "خدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "خدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "خدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "خدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "خدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "خدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "خدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "خدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "خدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "خدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "خدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "خدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "خدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "خدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "خدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "خدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "خدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "خدمات *",
+    "options": null
+   },
+   {
+    "name": "scope",
+    "type": "textarea",
+    "required": false,
+    "label": "توضیحات دامنه / تعداد",
+    "options": null
+   },
+   {
+    "name": "name",
+    "type": "text",
+    "required": true,
+    "label": "نام کامل *",
+    "options": null
+   },
+   {
+    "name": "company",
+    "type": "text",
+    "required": true,
+    "label": "شرکت / سازمان *",
+    "options": null
+   },
+   {
+    "name": "role",
+    "type": "text",
+    "required": false,
+    "label": "سمت / نقش",
+    "options": null
+   },
+   {
+    "name": "email",
+    "type": "email",
+    "required": true,
+    "label": "ایمیل *",
+    "options": null
+   },
+   {
+    "name": "country_code",
+    "type": "select-one",
+    "required": true,
+    "label": "کد کشور",
+    "options": [
+     "— انتخاب کنید —",
+     "Oman +968",
+     "UAE +971",
+     "Saudi Arabia +966",
+     "Qatar +974",
+     "Bahrain +973"
+    ]
+   },
+   {
+    "name": "phone",
+    "type": "text",
+    "required": true,
+    "label": "تلفن / واتساپ *",
+    "options": null
+   },
+   {
+    "name": "country",
+    "type": "text",
+    "required": true,
+    "label": "کشور / بازار *",
+    "options": null
+   },
+   {
+    "name": "website",
+    "type": "text",
+    "required": false,
+    "label": "وبسایت / لینک اجتماعی",
+    "options": null
+   },
+   {
+    "name": "timeline",
+    "type": "select-one",
+    "required": false,
+    "label": "زمانبندی",
+    "options": [
+     "— انتخاب کنید —",
+     "هرچه سریعتر",
+     "ظرف یک ماه",
+     "۱ تا ۳ ماه",
+     "بیش از ۳ ماه",
+     "انعطافپذیر / مطمئن نیستم"
+    ]
+   },
+   {
+    "name": "notes",
+    "type": "textarea",
+    "required": false,
+    "label": "نکته دیگری که باید بدانیم؟",
+    "options": null
+   },
+   {
+    "name": "consent",
+    "type": "checkbox",
+    "required": true,
+    "label": null,
+    "options": null
+   },
+   {
+    "name": "name",
+    "type": "text",
+    "required": true,
+    "label": "نام کامل *",
+    "options": null
+   },
+   {
+    "name": "company",
+    "type": "text",
+    "required": false,
+    "label": "شرکت / سازمان *",
+    "options": null
+   },
+   {
+    "name": "email",
+    "type": "email",
+    "required": true,
+    "label": "ایمیل *",
+    "options": null
+   },
+   {
+    "name": "role",
+    "type": "text",
+    "required": false,
+    "label": "سمت / نقش",
+    "options": null
+   },
+   {
+    "name": "country_code",
+    "type": "select-one",
+    "required": false,
+    "label": "کد کشور",
+    "options": [
+     "— انتخاب کنید —",
+     "Oman +968",
+     "UAE +971",
+     "Saudi Arabia +966",
+     "Qatar +974",
+     "Bahrain +973"
+    ]
+   },
+   {
+    "name": "phone",
+    "type": "text",
+    "required": false,
+    "label": "تلفن / واتساپ *",
+    "options": null
+   },
+   {
+    "name": "country",
+    "type": "text",
+    "required": false,
+    "label": "کشور / بازار *",
+    "options": null
+   },
+   {
+    "name": "website",
+    "type": "text",
+    "required": false,
+    "label": "وبسایت / لینک اجتماعی",
+    "options": null
+   },
+   {
+    "name": "reason",
+    "type": "select-one",
+    "required": false,
+    "label": "دلیل تماس",
+    "options": [
+     "— انتخاب کنید —",
+     "پرسش عمومی",
+     "مشارکت تجاری",
+     "همکاری تأمینکننده یا متخصص",
+     "رسانه / روابط عمومی",
+     "سایر"
+    ]
+   },
+   {
+    "name": "message",
+    "type": "textarea",
+    "required": true,
+    "label": "پیام *",
+    "options": null
+   },
+   {
+    "name": "consent",
+    "type": "checkbox",
+    "required": true,
+    "label": null,
+    "options": null
+   }
+  ],
+  "copyright": "© 2026 AM Business",
+  "dir": "rtl",
+  "lang": "fa",
+  "url": "http://127.0.0.1:8011/contact/"
+ },
+ "fa:privacy": {
+  "title": "سیاست حفظ حریم خصوصی",
+  "nav": [
+   {
+    "text": "خانه",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "درباره ما",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "خدمات",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "راهکارها",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "نمونهکارها",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "تماس",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "فارسی",
+    "href": "#",
+    "children": [
+     {
+      "text": "🇬🇧 English",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "🇮🇷 فارسی",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "🇸🇦 العربية",
+      "href": "/set-language/ar/"
+     }
+    ]
+   },
+   {
+    "text": "خانه",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "درباره ما",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "خدمات",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "راهکارها",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "نمونهکارها",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "تماس",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "فارسی",
+    "href": "#",
+    "children": [
+     {
+      "text": "",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/ar/"
+     }
+    ]
+   }
+  ],
+  "secs": [
+   {
+    "id": null,
+    "eyebrow": "حقوقی",
+    "h1": "سیاست حفظ حریم خصوصی",
+    "h2": null,
+    "h3": null
+   },
+   {
+    "id": null,
+    "eyebrow": null,
+    "h1": null,
+    "h2": "۱. چه اطلاعاتی گردآوری میکنیم",
+    "h3": null
+   }
+  ],
+  "footLinks": [
+   {
+    "text": "خانه",
+    "href": "/"
+   },
+   {
+    "text": "درباره ما",
+    "href": "/about/"
+   },
+   {
+    "text": "خدمات",
+    "href": "/services/"
+   },
+   {
+    "text": "راهکارها",
+    "href": "/solutions/"
+   },
+   {
+    "text": "نمونهکارها",
+    "href": "/work/"
+   },
+   {
+    "text": "تماس",
+    "href": "/contact/"
+   }
+  ],
+  "social": [],
+  "tels": [
+   "tel:"
+  ],
+  "inputs": [],
+  "copyright": "© 2026 AM Business",
+  "dir": "rtl",
+  "lang": "fa",
+  "url": "http://127.0.0.1:8011/page/privacy/"
+ },
+ "fa:terms": {
+  "title": "شرایط استفاده",
+  "nav": [
+   {
+    "text": "خانه",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "درباره ما",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "خدمات",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "راهکارها",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "نمونهکارها",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "تماس",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "فارسی",
+    "href": "#",
+    "children": [
+     {
+      "text": "🇬🇧 English",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "🇮🇷 فارسی",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "🇸🇦 العربية",
+      "href": "/set-language/ar/"
+     }
+    ]
+   },
+   {
+    "text": "خانه",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "درباره ما",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "خدمات",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "راهکارها",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "نمونهکارها",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "تماس",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "فارسی",
+    "href": "#",
+    "children": [
+     {
+      "text": "",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/ar/"
+     }
+    ]
+   }
+  ],
+  "secs": [
+   {
+    "id": null,
+    "eyebrow": "حقوقی",
+    "h1": "شرایط استفاده",
+    "h2": null,
+    "h3": null
+   },
+   {
+    "id": null,
+    "eyebrow": null,
+    "h1": null,
+    "h2": "۱. اطلاعات وبسایت",
+    "h3": null
+   }
+  ],
+  "footLinks": [
+   {
+    "text": "خانه",
+    "href": "/"
+   },
+   {
+    "text": "درباره ما",
+    "href": "/about/"
+   },
+   {
+    "text": "خدمات",
+    "href": "/services/"
+   },
+   {
+    "text": "راهکارها",
+    "href": "/solutions/"
+   },
+   {
+    "text": "نمونهکارها",
+    "href": "/work/"
+   },
+   {
+    "text": "تماس",
+    "href": "/contact/"
+   }
+  ],
+  "social": [],
+  "tels": [
+   "tel:"
+  ],
+  "inputs": [],
+  "copyright": "© 2026 AM Business",
+  "dir": "rtl",
+  "lang": "fa",
+  "url": "http://127.0.0.1:8011/page/terms/"
+ },
+ "ar:home": {
+  "title": "الرئيسية - AM Business",
+  "nav": [
+   {
+    "text": "الرئيسية",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "من نحن",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "الخدمات",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "الحلول",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "أعمالنا",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "اتصل بنا",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "العربية",
+    "href": "#",
+    "children": [
+     {
+      "text": "🇬🇧 English",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "🇮🇷 فارسی",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "🇸🇦 العربية",
+      "href": "/set-language/ar/"
+     }
+    ]
+   },
+   {
+    "text": "الرئيسية",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "من نحن",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "الخدمات",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "الحلول",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "أعمالنا",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "اتصل بنا",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "العربية",
+    "href": "#",
+    "children": [
+     {
+      "text": "",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/ar/"
+     }
+    ]
+   }
+  ],
+  "secs": [
+   {
+    "id": null,
+    "eyebrow": "نمو الأعمال وتحويلها المتكامل",
+    "h1": "إي إم بيزنس من الرؤية إلى النجاح.",
+    "h2": null,
+    "h3": null
+   },
+   {
+    "id": "about",
+    "eyebrow": "عن إي إم بيزنس",
+    "h1": null,
+    "h2": "شريك نمو استراتيجي لدول الخليج",
+    "h3": null
+   },
+   {
+    "id": "divisions",
+    "eyebrow": "شريك واحد",
+    "h1": null,
+    "h2": "شريك واحد. أربعة أقسام متكاملة.",
+    "h3": "إي إم للاستراتيجية والاستشارات"
+   },
+   {
+    "id": "solutions",
+    "eyebrow": "حلول الأعمال",
+    "h1": null,
+    "h2": "حلول الأعمال",
+    "h3": "AM Launch"
+   },
+   {
+    "id": "why",
+    "eyebrow": "لماذا إي إم بيزنس",
+    "h1": null,
+    "h2": "لماذا إي إم بيزنس",
+    "h3": "البحث قبل على التوصية"
+   },
+   {
+    "id": "how-we-work",
+    "eyebrow": "كيف نعمل",
+    "h1": null,
+    "h2": "من الفهم إلى النمو.",
+    "h3": "افهم وحلل"
+   },
+   {
+    "id": "who-we-work-with",
+    "eyebrow": "مع من نعمل",
+    "h1": null,
+    "h2": "مع من نعمل",
+    "h3": "القطاع الحكومي والعام"
+   },
+   {
+    "id": "gcc",
+    "eyebrow": "منظور إقليمي",
+    "h1": null,
+    "h2": "قاعدة في عُمان. تركيز على الخليج.",
+    "h3": null
+   },
+   {
+    "id": null,
+    "eyebrow": "لنبدأ",
+    "h1": null,
+    "h2": "هل أنت مستعد للمضي بأعمالك قدماً؟",
+    "h3": null
+   }
+  ],
+  "footLinks": [
+   {
+    "text": "الرئيسية",
+    "href": "/"
+   },
+   {
+    "text": "من نحن",
+    "href": "/about/"
+   },
+   {
+    "text": "الخدمات",
+    "href": "/services/"
+   },
+   {
+    "text": "الحلول",
+    "href": "/solutions/"
+   },
+   {
+    "text": "أعمالنا",
+    "href": "/work/"
+   },
+   {
+    "text": "اتصل بنا",
+    "href": "/contact/"
+   }
+  ],
+  "social": [],
+  "tels": [
+   "tel:"
+  ],
+  "inputs": [],
+  "copyright": "© 2026 AM Business",
+  "dir": "rtl",
+  "lang": "ar",
+  "url": "http://127.0.0.1:8011/"
+ },
+ "ar:about": {
+  "title": "من نحن - AM Business",
+  "nav": [
+   {
+    "text": "الرئيسية",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "من نحن",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "الخدمات",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "الحلول",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "أعمالنا",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "اتصل بنا",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "العربية",
+    "href": "#",
+    "children": [
+     {
+      "text": "🇬🇧 English",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "🇮🇷 فارسی",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "🇸🇦 العربية",
+      "href": "/set-language/ar/"
+     }
+    ]
+   },
+   {
+    "text": "الرئيسية",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "من نحن",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "الخدمات",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "الحلول",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "أعمالنا",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "اتصل بنا",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "العربية",
+    "href": "#",
+    "children": [
+     {
+      "text": "",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/ar/"
+     }
+    ]
+   }
+  ],
+  "secs": [
+   {
+    "id": null,
+    "eyebrow": "عن إي إم بيزنس",
+    "h1": "بُنيت لأعمال أفضل.",
+    "h2": null,
+    "h3": null
+   },
+   {
+    "id": "who-we-are",
+    "eyebrow": "من نحن",
+    "h1": null,
+    "h2": "شريك نمو استراتيجي لدول الخليج.",
+    "h3": null
+   },
+   {
+    "id": "our-role",
+    "eyebrow": "دورنا",
+    "h1": null,
+    "h2": "شريك نمو استراتيجي متكامل واحد.",
+    "h3": null
+   },
+   {
+    "id": "vision-mission",
+    "eyebrow": "الرؤية والمهمة",
+    "h1": null,
+    "h2": "الاتجاه الذي يقودنا.",
+    "h3": null
+   },
+   {
+    "id": "organization",
+    "eyebrow": "هيكلنا التنظيمي",
+    "h1": null,
+    "h2": "شركة واحدة. وظائف تخصصية متعددة.",
+    "h3": "إي إم بيزنس — القيادة التنفيذية"
+   },
+   {
+    "id": "delivery",
+    "eyebrow": "كيف نُنفّذ",
+    "h1": null,
+    "h2": "تنفيذ متكامل. اتجاه أعمال واحد.",
+    "h3": null
+   },
+   {
+    "id": "industries",
+    "eyebrow": "التركيز القطاعي",
+    "h1": null,
+    "h2": "قطاعات مختارة",
+    "h3": "الطاقة والنفط والغاز"
+   },
+   {
+    "id": "gcc",
+    "eyebrow": "منظور إقليمي",
+    "h1": null,
+    "h2": "قاعدة في عُمان. تركيز على الخليج.",
+    "h3": null
+   },
+   {
+    "id": "leadership",
+    "eyebrow": "القيادة",
+    "h1": null,
+    "h2": "هيكل القيادة والإدارة",
+    "h3": "المؤسس والرئيس التنفيذي"
+   },
+   {
+    "id": "standards",
+    "eyebrow": "معيارنا",
+    "h1": null,
+    "h2": "المعيار الذي نعمل به.",
+    "h3": null
+   },
+   {
+    "id": "closing",
+    "eyebrow": null,
+    "h1": null,
+    "h2": "تحتاج الأعمال المختلفة إلى تركيبات مختلفة من الخبرات.",
+    "h3": null
+   },
+   {
+    "id": null,
+    "eyebrow": "لنبدأ",
+    "h1": null,
+    "h2": "لديك تحدٍّ في أعمالك أو فرصة نمو؟",
+    "h3": null
+   }
+  ],
+  "footLinks": [
+   {
+    "text": "الرئيسية",
+    "href": "/"
+   },
+   {
+    "text": "من نحن",
+    "href": "/about/"
+   },
+   {
+    "text": "الخدمات",
+    "href": "/services/"
+   },
+   {
+    "text": "الحلول",
+    "href": "/solutions/"
+   },
+   {
+    "text": "أعمالنا",
+    "href": "/work/"
+   },
+   {
+    "text": "اتصل بنا",
+    "href": "/contact/"
+   }
+  ],
+  "social": [],
+  "tels": [
+   "tel:"
+  ],
+  "inputs": [],
+  "copyright": "© 2026 AM Business",
+  "dir": "rtl",
+  "lang": "ar",
+  "url": "http://127.0.0.1:8011/about/"
+ },
+ "ar:services": {
+  "title": "الخدمات - AM Business",
+  "nav": [
+   {
+    "text": "الرئيسية",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "من نحن",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "الخدمات",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "الحلول",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "أعمالنا",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "اتصل بنا",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "العربية",
+    "href": "#",
+    "children": [
+     {
+      "text": "🇬🇧 English",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "🇮🇷 فارسی",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "🇸🇦 العربية",
+      "href": "/set-language/ar/"
+     }
+    ]
+   },
+   {
+    "text": "الرئيسية",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "من نحن",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "الخدمات",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "الحلول",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "أعمالنا",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "اتصل بنا",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "العربية",
+    "href": "#",
+    "children": [
+     {
+      "text": "",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/ar/"
+     }
+    ]
+   }
+  ],
+  "secs": [
+   {
+    "id": null,
+    "eyebrow": "الخدمات والقدرات",
+    "h1": "قدرات متكاملة. مبنية حول احتياجات الأعمال.",
+    "h2": null,
+    "h3": null
+   },
+   {
+    "id": "strategy",
+    "eyebrow": "01 — إي إم للاستراتيجية والاستشارات",
+    "h1": null,
+    "h2": "قرارات أوضح. اتجاه أقوى.",
+    "h3": "البحث وذكاء الأعمال"
+   },
+   {
+    "id": "creative",
+    "eyebrow": "02 — إي إم للاستوديو الإبداعي",
+    "h1": null,
+    "h2": "عمل إبداعي بغرض تجاري.",
+    "h3": "العلامة والهوية"
+   },
+   {
+    "id": "marketing",
+    "eyebrow": "03 — إي إم للتسويق والنمو",
+    "h1": null,
+    "h2": "حوّل الانتباه إلى نمو.",
+    "h3": "استراتيجية التسويق والتخطيط"
+   },
+   {
+    "id": "digital",
+    "eyebrow": "04 — إي إم للحلول الرقمية والذكاء الاصطناعي",
+    "h1": null,
+    "h2": "أنظمة أذكى. قدرات أقوى.",
+    "h3": "المنتجات والمنصات الرقمية"
+   },
+   {
+    "id": "engagement",
+    "eyebrow": "نموذج التعاون",
+    "h1": null,
+    "h2": "تعاون مرن. معيار أعمال واحد.",
+    "h3": "خدمة مركزة"
+   },
+   {
+    "id": "specific-service",
+    "eyebrow": "تحتاج شيئاً محدداً؟",
+    "h1": null,
+    "h2": "تعرف بالضبط ما تحتاجه؟",
+    "h3": null
+   },
+   {
+    "id": null,
+    "eyebrow": "لنبدأ",
+    "h1": null,
+    "h2": "لست متأكداً أي خدمة تناسب أعمالك؟",
+    "h3": null
+   }
+  ],
+  "footLinks": [
+   {
+    "text": "الرئيسية",
+    "href": "/"
+   },
+   {
+    "text": "من نحن",
+    "href": "/about/"
+   },
+   {
+    "text": "الخدمات",
+    "href": "/services/"
+   },
+   {
+    "text": "الحلول",
+    "href": "/solutions/"
+   },
+   {
+    "text": "أعمالنا",
+    "href": "/work/"
+   },
+   {
+    "text": "اتصل بنا",
+    "href": "/contact/"
+   }
+  ],
+  "social": [],
+  "tels": [
+   "tel:"
+  ],
+  "inputs": [],
+  "copyright": "© 2026 AM Business",
+  "dir": "rtl",
+  "lang": "ar",
+  "url": "http://127.0.0.1:8011/services/"
+ },
+ "ar:solutions": {
+  "title": "حلول الأعمال - AM Business",
+  "nav": [
+   {
+    "text": "الرئيسية",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "من نحن",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "الخدمات",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "الحلول",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "أعمالنا",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "اتصل بنا",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "العربية",
+    "href": "#",
+    "children": [
+     {
+      "text": "🇬🇧 English",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "🇮🇷 فارسی",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "🇸🇦 العربية",
+      "href": "/set-language/ar/"
+     }
+    ]
+   },
+   {
+    "text": "الرئيسية",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "من نحن",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "الخدمات",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "الحلول",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "أعمالنا",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "اتصل بنا",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "العربية",
+    "href": "#",
+    "children": [
+     {
+      "text": "",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/ar/"
+     }
+    ]
+   }
+  ],
+  "secs": [
+   {
+    "id": null,
+    "eyebrow": "حلول الأعمال",
+    "h1": "تحتاج تحديات الأعمال إلى أكثر من خدمات معزولة.",
+    "h2": null,
+    "h3": null
+   },
+   {
+    "id": "situations",
+    "eyebrow": "أربع حالات",
+    "h1": null,
+    "h2": "أي حالة تشبه وضعك؟",
+    "h3": "أُطلق شيئاً جديداً."
+   },
+   {
+    "id": "solution-launch",
+    "eyebrow": "03 — AM LAUNCH",
+    "h1": null,
+    "h2": "أطلق بذكاء. ادخل بقوة.",
+    "h3": null
+   },
+   {
+    "id": "solution-boost",
+    "eyebrow": "04 — AM BOOST",
+    "h1": null,
+    "h2": "اعثر على المشكلة. أطلق النمو.",
+    "h3": null
+   },
+   {
+    "id": "solution-next",
+    "eyebrow": "05 — AM NEXT",
+    "h1": null,
+    "h2": "حدّث. قوِّ. تقدّم.",
+    "h3": null
+   },
+   {
+    "id": "solution-icon",
+    "eyebrow": "06 — AM ICON",
+    "h1": null,
+    "h2": "ابنِ اسمك. امتلك موقعك.",
+    "h3": null
+   },
+   {
+    "id": "service-vs-solution",
+    "eyebrow": "الخدمة أم الحل",
+    "h1": null,
+    "h2": "متى تكفي الخدمة — ومتى تحتاج الحل؟",
+    "h3": null
+   },
+   {
+    "id": "discovery",
+    "eyebrow": "كيف نوصي",
+    "h1": null,
+    "h2": "نُشخّص قبل أن نصف.",
+    "h3": "الاكتشاف"
+   },
+   {
+    "id": "quick-guide",
+    "eyebrow": "دليل سريع",
+    "h1": null,
+    "h2": "دليل سريع للحلول",
+    "h3": null
+   },
+   {
+    "id": null,
+    "eyebrow": "لنبدأ",
+    "h1": null,
+    "h2": "لست متأكداً أي حل يناسب أعمالك؟",
+    "h3": null
+   }
+  ],
+  "footLinks": [
+   {
+    "text": "الرئيسية",
+    "href": "/"
+   },
+   {
+    "text": "من نحن",
+    "href": "/about/"
+   },
+   {
+    "text": "الخدمات",
+    "href": "/services/"
+   },
+   {
+    "text": "الحلول",
+    "href": "/solutions/"
+   },
+   {
+    "text": "أعمالنا",
+    "href": "/work/"
+   },
+   {
+    "text": "اتصل بنا",
+    "href": "/contact/"
+   }
+  ],
+  "social": [],
+  "tels": [
+   "tel:"
+  ],
+  "inputs": [],
+  "copyright": "© 2026 AM Business",
+  "dir": "rtl",
+  "lang": "ar",
+  "url": "http://127.0.0.1:8011/solutions/"
+ },
+ "ar:work": {
+  "title": "أعمالنا - AM Business",
+  "nav": [
+   {
+    "text": "الرئيسية",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "من نحن",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "الخدمات",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "الحلول",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "أعمالنا",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "اتصل بنا",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "العربية",
+    "href": "#",
+    "children": [
+     {
+      "text": "🇬🇧 English",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "🇮🇷 فارسی",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "🇸🇦 العربية",
+      "href": "/set-language/ar/"
+     }
+    ]
+   },
+   {
+    "text": "الرئيسية",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "من نحن",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "الخدمات",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "الحلول",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "أعمالنا",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "اتصل بنا",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "العربية",
+    "href": "#",
+    "children": [
+     {
+      "text": "",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/ar/"
+     }
+    ]
+   }
+  ],
+  "secs": [
+   {
+    "id": null,
+    "eyebrow": "أعمالنا",
+    "h1": "أعمال مختارة. سياق أعمال حقيقي.",
+    "h2": null,
+    "h3": null
+   },
+   {
+    "id": "selected-work",
+    "eyebrow": "استوديو إي إم الإبداعي",
+    "h1": null,
+    "h2": "أعمال إبداعية مختارة",
+    "h3": null
+   },
+   {
+    "id": "confidentiality",
+    "eyebrow": null,
+    "h1": null,
+    "h2": "السرية مهمة.",
+    "h3": null
+   },
+   {
+    "id": null,
+    "eyebrow": "لنبدأ",
+    "h1": null,
+    "h2": "تبحث عن أعمال ذات صلة؟",
+    "h3": null
+   }
+  ],
+  "footLinks": [
+   {
+    "text": "الرئيسية",
+    "href": "/"
+   },
+   {
+    "text": "من نحن",
+    "href": "/about/"
+   },
+   {
+    "text": "الخدمات",
+    "href": "/services/"
+   },
+   {
+    "text": "الحلول",
+    "href": "/solutions/"
+   },
+   {
+    "text": "أعمالنا",
+    "href": "/work/"
+   },
+   {
+    "text": "اتصل بنا",
+    "href": "/contact/"
+   }
+  ],
+  "social": [],
+  "tels": [
+   "tel:"
+  ],
+  "inputs": [],
+  "copyright": "© 2026 AM Business",
+  "dir": "rtl",
+  "lang": "ar",
+  "url": "http://127.0.0.1:8011/work/"
+ },
+ "ar:contact": {
+  "title": "اتصل بنا - AM Business",
+  "nav": [
+   {
+    "text": "الرئيسية",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "من نحن",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "الخدمات",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "الحلول",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "أعمالنا",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "اتصل بنا",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "العربية",
+    "href": "#",
+    "children": [
+     {
+      "text": "🇬🇧 English",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "🇮🇷 فارسی",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "🇸🇦 العربية",
+      "href": "/set-language/ar/"
+     }
+    ]
+   },
+   {
+    "text": "الرئيسية",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "من نحن",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "الخدمات",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "الحلول",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "أعمالنا",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "اتصل بنا",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "العربية",
+    "href": "#",
+    "children": [
+     {
+      "text": "",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/ar/"
+     }
+    ]
+   }
+  ],
+  "secs": [
+   {
+    "id": null,
+    "eyebrow": "اتصل بإي إم بيزنس",
+    "h1": "لنبدأ بما تحتاجه أعمالك.",
+    "h2": null,
+    "h3": null
+   },
+   {
+    "id": "three-paths",
+    "eyebrow": "اختر مسارك",
+    "h1": null,
+    "h2": "اختر مسارك",
+    "h3": "ناقش مشروعك"
+   },
+   {
+    "id": "project-discussion",
+    "eyebrow": "المسار ٠١",
+    "h1": null,
+    "h2": "أخبرنا عن أعمالك",
+    "h3": null
+   },
+   {
+    "id": "build-request",
+    "eyebrow": "المسار ٠٢",
+    "h1": null,
+    "h2": "أنشئ طلبك",
+    "h3": null
+   },
+   {
+    "id": "general-contact",
+    "eyebrow": "المسار ٠٣",
+    "h1": null,
+    "h2": "تواصل عام",
+    "h3": null
+   },
+   {
+    "id": "direct-contact",
+    "eyebrow": "تواصل مباشر",
+    "h1": null,
+    "h2": "إي إم بيزنس",
+    "h3": null
+   },
+   {
+    "id": "next-steps",
+    "eyebrow": "الخطوات التالية",
+    "h1": null,
+    "h2": "ماذا يحدث بعد ذلك؟",
+    "h3": "نراجع"
+   },
+   {
+    "id": "closing",
+    "eyebrow": null,
+    "h1": null,
+    "h2": "كل عمل يبدأ من نقطة مختلفة.",
+    "h3": null
+   }
+  ],
+  "footLinks": [
+   {
+    "text": "الرئيسية",
+    "href": "/"
+   },
+   {
+    "text": "من نحن",
+    "href": "/about/"
+   },
+   {
+    "text": "الخدمات",
+    "href": "/services/"
+   },
+   {
+    "text": "الحلول",
+    "href": "/solutions/"
+   },
+   {
+    "text": "أعمالنا",
+    "href": "/work/"
+   },
+   {
+    "text": "اتصل بنا",
+    "href": "/contact/"
+   }
+  ],
+  "social": [],
+  "tels": [
+   "tel:",
+   "tel:"
+  ],
+  "inputs": [
+   {
+    "name": "name",
+    "type": "text",
+    "required": true,
+    "label": "الاسم الكامل *",
+    "options": null
+   },
+   {
+    "name": "company",
+    "type": "text",
+    "required": true,
+    "label": "الشركة / المؤسسة *",
+    "options": null
+   },
+   {
+    "name": "role",
+    "type": "text",
+    "required": false,
+    "label": "المنصب / الدور",
+    "options": null
+   },
+   {
+    "name": "email",
+    "type": "email",
+    "required": true,
+    "label": "البريد الإلكتروني *",
+    "options": null
+   },
+   {
+    "name": "country_code",
+    "type": "select-one",
+    "required": true,
+    "label": "رمز الدولة",
+    "options": [
+     "— اختر —",
+     "Oman +968",
+     "UAE +971",
+     "Saudi Arabia +966",
+     "Qatar +974",
+     "Bahrain +973"
+    ]
+   },
+   {
+    "name": "phone",
+    "type": "text",
+    "required": true,
+    "label": "الهاتف / واتساب *",
+    "options": null
+   },
+   {
+    "name": "country",
+    "type": "text",
+    "required": true,
+    "label": "الدولة / السوق *",
+    "options": null
+   },
+   {
+    "name": "website",
+    "type": "text",
+    "required": false,
+    "label": "الموقع / رابط التواصل",
+    "options": null
+   },
+   {
+    "name": "goal",
+    "type": "textarea",
+    "required": true,
+    "label": "ما الذي تحاول تحقيقه أو حلّه؟ *",
+    "options": null
+   },
+   {
+    "name": "needs",
+    "type": "checkbox",
+    "required": false,
+    "label": "ما الذي يصف احتياجك بأفضل شكل؟",
+    "options": null
+   },
+   {
+    "name": "needs",
+    "type": "checkbox",
+    "required": false,
+    "label": "ما الذي يصف احتياجك بأفضل شكل؟",
+    "options": null
+   },
+   {
+    "name": "needs",
+    "type": "checkbox",
+    "required": false,
+    "label": "ما الذي يصف احتياجك بأفضل شكل؟",
+    "options": null
+   },
+   {
+    "name": "needs",
+    "type": "checkbox",
+    "required": false,
+    "label": "ما الذي يصف احتياجك بأفضل شكل؟",
+    "options": null
+   },
+   {
+    "name": "needs",
+    "type": "checkbox",
+    "required": false,
+    "label": "ما الذي يصف احتياجك بأفضل شكل؟",
+    "options": null
+   },
+   {
+    "name": "needs",
+    "type": "checkbox",
+    "required": false,
+    "label": "ما الذي يصف احتياجك بأفضل شكل؟",
+    "options": null
+   },
+   {
+    "name": "needs",
+    "type": "checkbox",
+    "required": false,
+    "label": "ما الذي يصف احتياجك بأفضل شكل؟",
+    "options": null
+   },
+   {
+    "name": "needs",
+    "type": "checkbox",
+    "required": false,
+    "label": "ما الذي يصف احتياجك بأفضل شكل؟",
+    "options": null
+   },
+   {
+    "name": "needs",
+    "type": "checkbox",
+    "required": false,
+    "label": "ما الذي يصف احتياجك بأفضل شكل؟",
+    "options": null
+   },
+   {
+    "name": "needs",
+    "type": "checkbox",
+    "required": false,
+    "label": "ما الذي يصف احتياجك بأفضل شكل؟",
+    "options": null
+   },
+   {
+    "name": "needs",
+    "type": "checkbox",
+    "required": false,
+    "label": "ما الذي يصف احتياجك بأفضل شكل؟",
+    "options": null
+   },
+   {
+    "name": "engagement",
+    "type": "select-one",
+    "required": false,
+    "label": "التعاقد المفضل",
+    "options": [
+     "— اختر —",
+     "مشروع لمرة واحدة",
+     "دعم مستمر / شهري",
+     "غير متأكد"
+    ]
+   },
+   {
+    "name": "timeline",
+    "type": "select-one",
+    "required": false,
+    "label": "الجدول الزمني",
+    "options": [
+     "— اختر —",
+     "في أقرب وقت ممكن",
+     "خلال شهر",
+     "١–٣ أشهر",
+     "أكثر من ٣ أشهر",
+     "مرن / غير متأكد"
+    ]
+   },
+   {
+    "name": "notes",
+    "type": "textarea",
+    "required": false,
+    "label": "هل هناك شيء آخر يجب أن نعرفه؟",
+    "options": null
+   },
+   {
+    "name": "consent",
+    "type": "checkbox",
+    "required": true,
+    "label": null,
+    "options": null
+   },
+   {
+    "name": "engagement",
+    "type": "select-one",
+    "required": true,
+    "label": "التعاقد المفضل",
+    "options": [
+     "— اختر —",
+     "مشروع لمرة واحدة",
+     "دعم مستمر / شهري",
+     "غير متأكد"
+    ]
+   },
+   {
+    "name": "divisions",
+    "type": "checkbox",
+    "required": false,
+    "label": "الأقسام *",
+    "options": null
+   },
+   {
+    "name": "divisions",
+    "type": "checkbox",
+    "required": false,
+    "label": "الأقسام *",
+    "options": null
+   },
+   {
+    "name": "divisions",
+    "type": "checkbox",
+    "required": false,
+    "label": "الأقسام *",
+    "options": null
+   },
+   {
+    "name": "divisions",
+    "type": "checkbox",
+    "required": false,
+    "label": "الأقسام *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "الخدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "الخدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "الخدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "الخدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "الخدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "الخدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "الخدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "الخدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "الخدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "الخدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "الخدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "الخدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "الخدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "الخدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "الخدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "الخدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "الخدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "الخدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "الخدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "الخدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "الخدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "الخدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "الخدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "الخدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "الخدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "الخدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "الخدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "الخدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "الخدمات *",
+    "options": null
+   },
+   {
+    "name": "services",
+    "type": "checkbox",
+    "required": false,
+    "label": "الخدمات *",
+    "options": null
+   },
+   {
+    "name": "scope",
+    "type": "textarea",
+    "required": false,
+    "label": "ملاحظات النطاق / الكمية",
+    "options": null
+   },
+   {
+    "name": "name",
+    "type": "text",
+    "required": true,
+    "label": "الاسم الكامل *",
+    "options": null
+   },
+   {
+    "name": "company",
+    "type": "text",
+    "required": true,
+    "label": "الشركة / المؤسسة *",
+    "options": null
+   },
+   {
+    "name": "role",
+    "type": "text",
+    "required": false,
+    "label": "المنصب / الدور",
+    "options": null
+   },
+   {
+    "name": "email",
+    "type": "email",
+    "required": true,
+    "label": "البريد الإلكتروني *",
+    "options": null
+   },
+   {
+    "name": "country_code",
+    "type": "select-one",
+    "required": true,
+    "label": "رمز الدولة",
+    "options": [
+     "— اختر —",
+     "Oman +968",
+     "UAE +971",
+     "Saudi Arabia +966",
+     "Qatar +974",
+     "Bahrain +973"
+    ]
+   },
+   {
+    "name": "phone",
+    "type": "text",
+    "required": true,
+    "label": "الهاتف / واتساب *",
+    "options": null
+   },
+   {
+    "name": "country",
+    "type": "text",
+    "required": true,
+    "label": "الدولة / السوق *",
+    "options": null
+   },
+   {
+    "name": "website",
+    "type": "text",
+    "required": false,
+    "label": "الموقع / رابط التواصل",
+    "options": null
+   },
+   {
+    "name": "timeline",
+    "type": "select-one",
+    "required": false,
+    "label": "الجدول الزمني",
+    "options": [
+     "— اختر —",
+     "في أقرب وقت ممكن",
+     "خلال شهر",
+     "١–٣ أشهر",
+     "أكثر من ٣ أشهر",
+     "مرن / غير متأكد"
+    ]
+   },
+   {
+    "name": "notes",
+    "type": "textarea",
+    "required": false,
+    "label": "هل هناك شيء آخر يجب أن نعرفه؟",
+    "options": null
+   },
+   {
+    "name": "consent",
+    "type": "checkbox",
+    "required": true,
+    "label": null,
+    "options": null
+   },
+   {
+    "name": "name",
+    "type": "text",
+    "required": true,
+    "label": "الاسم الكامل *",
+    "options": null
+   },
+   {
+    "name": "company",
+    "type": "text",
+    "required": false,
+    "label": "الشركة / المؤسسة *",
+    "options": null
+   },
+   {
+    "name": "email",
+    "type": "email",
+    "required": true,
+    "label": "البريد الإلكتروني *",
+    "options": null
+   },
+   {
+    "name": "role",
+    "type": "text",
+    "required": false,
+    "label": "المنصب / الدور",
+    "options": null
+   },
+   {
+    "name": "country_code",
+    "type": "select-one",
+    "required": false,
+    "label": "رمز الدولة",
+    "options": [
+     "— اختر —",
+     "Oman +968",
+     "UAE +971",
+     "Saudi Arabia +966",
+     "Qatar +974",
+     "Bahrain +973"
+    ]
+   },
+   {
+    "name": "phone",
+    "type": "text",
+    "required": false,
+    "label": "الهاتف / واتساب *",
+    "options": null
+   },
+   {
+    "name": "country",
+    "type": "text",
+    "required": false,
+    "label": "الدولة / السوق *",
+    "options": null
+   },
+   {
+    "name": "website",
+    "type": "text",
+    "required": false,
+    "label": "الموقع / رابط التواصل",
+    "options": null
+   },
+   {
+    "name": "reason",
+    "type": "select-one",
+    "required": false,
+    "label": "سبب التواصل",
+    "options": [
+     "— اختر —",
+     "استفسار عام",
+     "شراكة أعمال",
+     "تعاون مورد أو متخصص",
+     "الإعلام / العلاقات العامة",
+     "أخرى"
+    ]
+   },
+   {
+    "name": "message",
+    "type": "textarea",
+    "required": true,
+    "label": "الرسالة *",
+    "options": null
+   },
+   {
+    "name": "consent",
+    "type": "checkbox",
+    "required": true,
+    "label": null,
+    "options": null
+   }
+  ],
+  "copyright": "© 2026 AM Business",
+  "dir": "rtl",
+  "lang": "ar",
+  "url": "http://127.0.0.1:8011/contact/"
+ },
+ "ar:privacy": {
+  "title": "سياسة الخصوصية",
+  "nav": [
+   {
+    "text": "الرئيسية",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "من نحن",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "الخدمات",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "الحلول",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "أعمالنا",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "اتصل بنا",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "العربية",
+    "href": "#",
+    "children": [
+     {
+      "text": "🇬🇧 English",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "🇮🇷 فارسی",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "🇸🇦 العربية",
+      "href": "/set-language/ar/"
+     }
+    ]
+   },
+   {
+    "text": "الرئيسية",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "من نحن",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "الخدمات",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "الحلول",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "أعمالنا",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "اتصل بنا",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "العربية",
+    "href": "#",
+    "children": [
+     {
+      "text": "",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/ar/"
+     }
+    ]
+   }
+  ],
+  "secs": [
+   {
+    "id": null,
+    "eyebrow": "قانوني",
+    "h1": "سياسة الخصوصية",
+    "h2": null,
+    "h3": null
+   },
+   {
+    "id": null,
+    "eyebrow": null,
+    "h1": null,
+    "h2": "١. ما الذي نجمعه",
+    "h3": null
+   }
+  ],
+  "footLinks": [
+   {
+    "text": "الرئيسية",
+    "href": "/"
+   },
+   {
+    "text": "من نحن",
+    "href": "/about/"
+   },
+   {
+    "text": "الخدمات",
+    "href": "/services/"
+   },
+   {
+    "text": "الحلول",
+    "href": "/solutions/"
+   },
+   {
+    "text": "أعمالنا",
+    "href": "/work/"
+   },
+   {
+    "text": "اتصل بنا",
+    "href": "/contact/"
+   }
+  ],
+  "social": [],
+  "tels": [
+   "tel:"
+  ],
+  "inputs": [],
+  "copyright": "© 2026 AM Business",
+  "dir": "rtl",
+  "lang": "ar",
+  "url": "http://127.0.0.1:8011/page/privacy/"
+ },
+ "ar:terms": {
+  "title": "شروط الاستخدام",
+  "nav": [
+   {
+    "text": "الرئيسية",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "من نحن",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "الخدمات",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "الحلول",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "أعمالنا",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "اتصل بنا",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "العربية",
+    "href": "#",
+    "children": [
+     {
+      "text": "🇬🇧 English",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "🇮🇷 فارسی",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "🇸🇦 العربية",
+      "href": "/set-language/ar/"
+     }
+    ]
+   },
+   {
+    "text": "الرئيسية",
+    "href": "/",
+    "children": []
+   },
+   {
+    "text": "من نحن",
+    "href": "/about/",
+    "children": []
+   },
+   {
+    "text": "الخدمات",
+    "href": "/services/",
+    "children": []
+   },
+   {
+    "text": "الحلول",
+    "href": "/solutions/",
+    "children": []
+   },
+   {
+    "text": "أعمالنا",
+    "href": "/work/",
+    "children": []
+   },
+   {
+    "text": "اتصل بنا",
+    "href": "/contact/",
+    "children": []
+   },
+   {
+    "text": "العربية",
+    "href": "#",
+    "children": [
+     {
+      "text": "",
+      "href": "/set-language/en/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/fa/"
+     },
+     {
+      "text": "",
+      "href": "/set-language/ar/"
+     }
+    ]
+   }
+  ],
+  "secs": [
+   {
+    "id": null,
+    "eyebrow": "قانوني",
+    "h1": "شروط الاستخدام",
+    "h2": null,
+    "h3": null
+   },
+   {
+    "id": null,
+    "eyebrow": null,
+    "h1": null,
+    "h2": "١. معلومات الموقع",
+    "h3": null
+   }
+  ],
+  "footLinks": [
+   {
+    "text": "الرئيسية",
+    "href": "/"
+   },
+   {
+    "text": "من نحن",
+    "href": "/about/"
+   },
+   {
+    "text": "الخدمات",
+    "href": "/services/"
+   },
+   {
+    "text": "الحلول",
+    "href": "/solutions/"
+   },
+   {
+    "text": "أعمالنا",
+    "href": "/work/"
+   },
+   {
+    "text": "اتصل بنا",
+    "href": "/contact/"
+   }
+  ],
+  "social": [],
+  "tels": [
+   "tel:"
+  ],
+  "inputs": [],
+  "copyright": "© 2026 AM Business",
+  "dir": "rtl",
+  "lang": "ar",
+  "url": "http://127.0.0.1:8011/page/terms/"
+ }
+}

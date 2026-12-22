@@ -1,0 +1,66 @@
+{
+ "passed": 10,
+ "total": 10,
+ "results": [
+  {
+   "item": "A-01",
+   "title": "Every checklist item has a dashboard screen",
+   "status": "PASS",
+   "detail": "20 items, each with its own dashboard screen"
+  },
+  {
+   "item": "A-02",
+   "title": "Page SEO title/description reach the page",
+   "status": "PASS",
+   "detail": "<title> follows the dashboard value"
+  },
+  {
+   "item": "A-03",
+   "title": "SEO is per language",
+   "status": "PASS",
+   "detail": "per-language SEO works (Arabic verified)"
+  },
+  {
+   "item": "A-04",
+   "title": "Legal wording edited in the dashboard renders",
+   "status": "PASS",
+   "detail": "privacy wording edited in the dashboard reaches the page"
+  },
+  {
+   "item": "A-05",
+   "title": "Privacy and Terms are seeded as editable blocks",
+   "status": "PASS",
+   "detail": "6 privacy + 7 terms blocks, all editable"
+  },
+  {
+   "item": "A-06",
+   "title": "Inquiry notifications reach the configured mailbox",
+   "status": "PASS",
+   "detail": "one e-mail per inquiry, to the address set in the dashboard"
+  },
+  {
+   "item": "A-07",
+   "title": "No mailbox configured is a safe state",
+   "status": "PASS",
+   "detail": "an empty mailbox stays silent and never breaks the form"
+  },
+  {
+   "item": "A-08",
+   "title": "Form success message is editable",
+   "status": "PASS",
+   "detail": "the banner after a submission follows the dashboard copy"
+  },
+  {
+   "item": "A-09",
+   "title": "All dashboard screens load",
+   "status": "PASS",
+   "detail": "26 dashboard screens return 200"
+  },
+  {
+   "item": "A-10",
+   "title": "Dashboard requires login",
+   "status": "PASS",
+   "detail": "every dashboard screen redirects an anonymous visitor to the login page"
+  }
+ ]
+}

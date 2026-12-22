@@ -1,0 +1,192 @@
+{
+ "passed": 31,
+ "total": 31,
+ "results": [
+  {
+   "item": "03-01",
+   "title": "Six-item menu, no duplicates, approved order",
+   "status": "PASS",
+   "detail": "en: Home / About / Services / Solutions / Work / Contact | fa: خانه / درباره ما / خدمات / راهکارها / نمونه‌کارها / تماس | ar: الرئيسية / من نحن / الخدمات / الحلول / أعمالنا / اتصل بنا"
+  },
+  {
+   "item": "03-02",
+   "title": "Services submenu reaches its own sections",
+   "status": "PASS",
+   "detail": "/services/#strategy · /services/#creative · /services/#marketing · /services/#digital"
+  },
+  {
+   "item": "03-03",
+   "title": "Arabic version translated (no placeholders)",
+   "status": "PASS",
+   "detail": "الرئيسية / من نحن / الخدمات / الحلول / أعمالنا / اتصل بنا"
+  },
+  {
+   "item": "03-04",
+   "title": "No internal notes on About / Privacy / Terms",
+   "status": "PASS",
+   "detail": "About / Privacy / Terms are free of internal notes in 3 languages"
+  },
+  {
+   "item": "04-01",
+   "title": "Founder & CEO name and profile on About",
+   "status": "PASS",
+   "detail": "Dr. Ashkan Masoumian · monogram (portrait to be uploaded)"
+  },
+  {
+   "item": "04-02",
+   "title": "Sample-work section restored on the homepage",
+   "status": "PASS",
+   "detail": "section 09 present in 3 languages and links to /work/"
+  },
+  {
+   "item": "04-03",
+   "title": "Hero title carries the final word",
+   "status": "PASS",
+   "detail": "Integrated Business Growth & Transformation Company"
+  },
+  {
+   "item": "04-04",
+   "title": "One office address everywhere",
+   "status": "PASS",
+   "detail": "footer = contact page = «Muscat, Sultanate of Oman» in 3 languages"
+  },
+  {
+   "item": "04-05",
+   "title": "Footer copyright line",
+   "status": "PASS",
+   "detail": "© 2026 AM Business. All rights reserved. Privacy Policy Terms Discuss Your Projec"
+  },
+  {
+   "item": "05-01",
+   "title": "Step 2 shows AM Marketing & Growth",
+   "status": "PASS",
+   "detail": "AM Creative Studio · AM Digital & AI Solutions · AM Marketing & Growth · AM Strategy & Advisory"
+  },
+  {
+   "item": "05-02",
+   "title": "Step 4 lists video and graphic-design quantities",
+   "status": "PASS",
+   "detail": "Reels · Video · Photography · Graphic Design · Website"
+  },
+  {
+   "item": "05-03",
+   "title": "No duplicated engagement text",
+   "status": "PASS",
+   "detail": "the dropdown options appear once"
+  },
+  {
+   "item": "05-04",
+   "title": "General form requires only name, email, message",
+   "status": "PASS",
+   "detail": "name + email + message only Â· stored and redirected"
+  },
+  {
+   "item": "05-05",
+   "title": "“Not Sure – Please Recommend” everywhere",
+   "status": "PASS",
+   "detail": "Not Sure – Please Recommend (en · fa · ar)"
+  },
+  {
+   "item": "05-06",
+   "title": "Solutions numbered 01–04",
+   "status": "PASS",
+   "detail": "01 AM Launch · 02 AM Boost · 03 AM Next · 04 AM Icon"
+  },
+  {
+   "item": "05-07",
+   "title": "No repeated eyebrow/heading pairs",
+   "status": "PASS",
+   "detail": "no section repeats its own title as the eyebrow"
+  },
+  {
+   "item": "05-08",
+   "title": "Footer social links appear once",
+   "status": "PASS",
+   "detail": "instagram.com · linkedin.com · wa.me (each once)"
+  },
+  {
+   "item": "05-09",
+   "title": "Mobile hero has no empty band",
+   "status": "PASS",
+   "detail": "mobile hero sizes to its content · desktop keeps 100svh"
+  },
+  {
+   "item": "05-10",
+   "title": "Phone button dials the number",
+   "status": "PASS",
+   "detail": "tel:+96894749749"
+  },
+  {
+   "item": "06-01",
+   "title": "Arabic copy corrected",
+   "status": "PASS",
+   "detail": "6 strings corrected · 5 verified on screen"
+  },
+  {
+   "item": "06-02",
+   "title": "Persian copy corrected",
+   "status": "PASS",
+   "detail": "سراسخ · خلیج فارسی · word order fixed"
+  },
+  {
+   "item": "06-03",
+   "title": "Arabic footer address translated",
+   "status": "PASS",
+   "detail": "مسقط، سلطنة عُمان"
+  },
+  {
+   "item": "R-01",
+   "title": "All pages render in 3 languages",
+   "status": "PASS",
+   "detail": "8 pages × 3 languages = 24 responses"
+  },
+  {
+   "item": "R-02",
+   "title": "Project discussion form stores a submission",
+   "status": "PASS",
+   "detail": "stored with a submission id, consent version and status"
+  },
+  {
+   "item": "R-03",
+   "title": "Build request form stores divisions and services",
+   "status": "PASS",
+   "detail": "divisions + services + scope stored"
+  },
+  {
+   "item": "R-04",
+   "title": "Invalid submission re-renders with errors",
+   "status": "PASS",
+   "detail": "re-rendered with field errors and preserved values"
+  },
+  {
+   "item": "R-05",
+   "title": "Honeypot ignores bots",
+   "status": "PASS",
+   "detail": "silently accepted Â· nothing stored"
+  },
+  {
+   "item": "R-06",
+   "title": "Newsletter subscription",
+   "status": "PASS",
+   "detail": "subscriber stored"
+  },
+  {
+   "item": "R-07",
+   "title": "Dashboard requires login",
+   "status": "PASS",
+   "detail": "dashboard guarded by login · login page served"
+  },
+  {
+   "item": "R-08",
+   "title": "API still serves the solutions",
+   "status": "PASS",
+   "detail": "4 solutions over the API"
+  },
+  {
+   "item": "R-09",
+   "title": "New fields are editable in the dashboard",
+   "status": "PASS",
+   "detail": "leadership name/bio/photo and the localized footer location are editable"
+  }
+ ]
+}

@@ -1,0 +1,2215 @@
+\n===== PAGE 1 =====\nAM BUSINESS • EXECUTION MASTER / REVISION 1.2
+WEBSITE
+REFINEMENT &
+DESIGNER HANDOFF
+دستور اصالح نهایی، طراحی و سیستم جذب مشتری وبسایت رسمی
+نسخه انگلیسی؛ سپس عربی و فارسی
+FROM VISION TO SUCCESS.
+AM-BUSINESS-WEB-REV-2027-02 | 08 DECEMBER 2026
+Reference: Website Master V1.0 + Company Profile 2027
+Prepared for AM Business / Designer & Implementation Team
+\n===== PAGE 2 =====\n00 / CONTROL
+Execution map
+ است؛ اصالحات، متن انگلیسی کامل، ماکاپها، مراجع بینالمللی و سیستم جذب مشتری درRevision 1.1 این نسخه جایگزین اجرایی
+همین فایل یکپارچه شدهاند.
+روش استفاده: هر ردیف یک اقدام مستقل است. طراح پس از اجرا و تست مربوطه مربع آن را تیک بزند. موارد پیشنهادی با
+برچسب «پیشنهاد» تا تأیید مالک اجرا نشوند. تغییرات انگلیسی در هر شش صفحه ابتدا تأیید شوند؛ سپس نسخههای عربی و
+فارسی از همان نسخه ساخته شوند.
+From تصمیمات قفلشده: شش صفحه اصلی، چهار دپارتمان، چهار راهکار، سه مسیر تماس، عدم نمایش قیمت یا بودجه، شعار
+Company .. فقط تصویر بنیانگذار در سایت؛ عکس پیام و معرفی مدیران فرضی ممنوعGCC ، تمرکز عمان وVision to Success
+. بدون تغییرProfile
+GLOBAL / ART DIRECTION   /   3–6سیستم طراحی و مراجع بینالمللی
+HOME / ABOUT   /   7–10صفحه اصلی و اعتبار شرکت
+SERVICES / SOLUTIONS   /   11–13خدمات و راهکارها
+WORK / CONTACT   /   14–17نمونهکار و فرمهای مشتری
+VISUAL ASSETS / MOCKUPS   /   18–24دستور تصاویر و چیدمان شش صفحه
+ENGLISH COPY   /   25–44متن کامل انگلیسی قابل اجرا
+LEAD SYSTEM   /   45–52سیستم جذب و پیگیری مشتری، شاخصها، آزمون
+RELEASE / LOCALIZATION / QA   /   53–56کنترل تحویل و ترتیب زبانها
+محدودیت ممیزی: تصاویر ارسالی عکس از نمایشگر هستند؛ از آنها نمیتوان اندازه دقیق فونت، سرعت، امنیت، مقصد لینک یا
+ در مجموعه فعلی به طور مستقل در دسترس نیستند؛Services  و سه بخش پایانیHOME دریافت فرم را اثبات کرد. تصاویر کامل
+دستور آنها براساس سند مصوب است. نمونه چیدمانهای این فایل مرجع طراحیاند، نه عکس نهایی قابل انتشار یا سایت فعال.
+ برای پیادهسازی و متن؛Revision 1.2  برای هویت و اطالعات رسمی؛Company Profile قاعده اولویت: تصمیم صریح مالک و
+ برای ساختار مرجع. موارد پیشنهادی مشخص شدهاند و در یک جلسه کوتاه پیش از اجرای اصالحات تعیینWebsite Master V1.0
+.تکلیف شوند
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+2 / 56
+\n===== PAGE 3 =====\n01 / GLOBAL
+Design system
+.اصالحات مشترک، پیش از ویرایش هر صفحه
+G-01رنگ اصلی
+ — بنفش عمیق، زغالی، سفید گرم، طالیی ظریف؛ کد دقیق از فایل هویت برند تأیید شود. از زرد نئونی
+و گرادیان شدید تکراری پرهیز شود.
+G-02دکمهها
+ فرعی بهصورت لینک یا خط دورCTA ؛Glow  — طالیی مات با متن تیره خوانا، گوشه کمانحنا، بدون
+ساده.
+G-03تایپوگرافی
+، عنوانها دارای۱۶px  — فونت حرفهای و خوانا؛ در دسکتاپ متن معمول حداقل پیشنهادی
+سلسلهمراتب و در موبایل بدون برش.
+G-04فضا و کارتها
+ — فاصله عمودی کنترلشده، عرض محتوای یکنواخت، حذف کارت و کپسول غیرضروری؛ در
+صورت نیاز بخشهای روشن برای خوانایی.
+G-05لوگو و تصاویر
+ شفاف بدون تغییر هندسه؛ استفاده از عکس مفهومی مجاز و آثارPNG  یاSVG  — لوگوی اصلی
+.Work واقعی برای
+G-06دسترسپذیری
+ — کنتراست متن، حالت فوکوس کیبورد، برچسب فیلدها و متن جایگزین تصاویر؛ رنگ تنها
+نشانه انتخاب نباشد.
+Deep Purple
+#281333
+Charcoal
+#151318
+Refined Gold
+#C5A367
+Warm Ivory
+#F5F2EC
+.کدهای باال پیشنهادیاند؛ رنگهای رسمی فایل برند اولویت دارند
+PRIMARY / SECONDARY CTA
+Discuss Your Project →
+Explore Solutions →
+.وضعیت فعلی: دکمه درخشان و گرادیان تکراری
+مرجع رسمی رنگ و معماری از جلد پروفایل.
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+3 / 56
+\n===== PAGE 4 =====\n01 / GLOBAL
+Header, language & footer
+.یک قالب مشترک برای هر سه زبان
+G-07منوی اصلیServices ؛ منوی فرعیHome / About / Services / Solutions / Work / Contact — 
+.فقط در صورت لینک صحیح؛ صفحه فعال مشخص شود
+G-08هدر
+ ظریف و مستقیم به فرم اول، بدونDiscuss Your Project  — لوگو در سمت چپ نسخه انگلیسی؛ لینک
+؛ منوی موبایل قابل لمس.Home  اصلیCTA رقابت با
+G-09زبان
+، العربية، فارسی؛ آیکون کره و نمایش زبان فعال. تغییر زبان درEnglish  — پیشنهاد حذف پرچمها؛ ترتیب
+همان صفحه و حفظ انتخاب.
+G-10فوتر
+ وWhatsApp، LinkedIn ،، ایمیل، تلفنMuscat, Sultanate of Oman ، — لوگو، شعار، شش لینک
+ واقعی.Terms  وPrivacy Policy ؛ لینکهایInstagram
+G-11اطالعات تماس
+ و مقصدtel  وmailto ؛ لینک749 749 94 968+  وinfo@ambusinessintl.com — 
+.رسمی شبکهها پس از تأیید مالک. آدرس خیابانی یا شعبه فرضی اضافه نشود
+G-12حق نشر. — سال بهروز و خودکار در صورت امکان. پیوندهای فوتر و منو در هر سه زبان تست شوند
+AM BUSINESS Home  About  Services  Solutions  Work  Contact
+◎ EN ▾
+From Vision to Success.
+LinkedIn · Instagram ·
+WhatsApp
+Explore
+Home · About · Services
+Solutions · Work · Contact
+Contact
+Muscat, Oman
+info@ambusinessintl.com
++968 94 749 749
+© AM Business. All rights reserved.  Privacy Policy · Terms
+.فوتر فعلی؛ لوگو و ترازبندی نیازمند اصالح
+ نباید عمومی بماند.Verified اطالعات تماس؛ عنوان
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+4 / 56
+\n===== PAGE 5 =====\n01A / ART DIRECTION
+International reference board 01
+.مرجعهای بیرونی برای جهت هنری داخلی؛ نه الگوی کپی و نه دارایی مجاز انتشار سایت
+.بازسازی شماتیک اصل طراحی؛ اسکرینشات واقعی نیست
+Rolls-Royce Motor
+Cars
+،تمرکز بر تصویر قوی
+روایت کمحرف، سلسلهمراتب روشن و کنترل عناصر تزئینی.
+:AM انتقال به
+ تصویری، یک دعوت اصلی، فضایHero 
+.تنفس، رنگ طالیی غیرنئونی
+Official website ↗
+Visual reference ↗
+: مرجع تصویری آنالینQR
+Open reference image ↗
+.بازسازی شماتیک اصل طراحی؛ اسکرینشات واقعی نیست
+Jetex
+،ترکیب هویت بینالمللی
+تصویرپردازی پریمیوم و
+معرفی خدمات؛ صفحه نمونه کار طراح وبسایت نیز مرجع
+است.
+:AM انتقال به
+ تصاویر اختصاصی با نور واحد، نمایش
+خدمات در بلوکهای تصویری، مسیر تماس روشن.
+Official website ↗
+Visual reference ↗
+: مرجع تصویری آنالینQR
+ به مرجع واقعی هدایت میکند؛ شکلهایQR  ممکن نبود. لینک وPDF دریافت باینری اسکرینشاتهای خارجی در محیط تولید این
+ منتشر شوند.AM سمت چپ فقط برداشت شماتیک ما هستند. تصاویر برندهای دیگر نباید روی سایت
+MENU   ·   BRAND   ·   DISCOVER
+One powerful
+visual story.
+DISCOVER
+BRAND   SERVICES   CONTACT
+A premium
+experience.
+Service 01
+Service 02
+Service 03
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+5 / 56
+\n===== PAGE 6 =====\n01A / ART DIRECTION
+International reference board 02
+.اعتبار مشاوره مدیریتی و توانمندی دیجیتال باید به اندازه زیبایی بصری دیده شود
+.بازسازی شماتیک اصل طراحی؛ اسکرینشات واقعی نیست
+Roland Berger
+تفکیک تخصصها و
+صنایع، ساختار تحریریهای
+و تمرکز بر مسئله مدیریتی. نمونه تصویری لینکشده مربوط
+به پروژه طراحی است و لزوماً نسخه فعلی نیست.
+:AM انتقال به
+ با متن واقعی،Solutions  وServices 
+سرفصل خوانا و فاصلهگذاری حرفهای؛ بدون کپسولهای
+تزئینی.
+Official website ↗
+Visual reference ↗
+: مرجع تصویری آنالینQR
+Open reference image ↗
+.بازسازی شماتیک اصل طراحی؛ اسکرینشات واقعی نیست
+Accenture
+نمایش همزمان توانمندی
+کسبوکار و فناوری؛ مثال
+تصویری در مقاله مرجع خارجی.
+:AM انتقال به
+ را به نتیجه کسبوکار و کاربردDigital & AI 
+.واقعی پیوند دهید؛ نه تصاویر اغراقآمیز ربات و هولوگرام
+Official website ↗
+Visual reference ↗
+: مرجع تصویری آنالینQR
+Open reference image ↗
+ART-01مرور چهار مرجع
+، تصاویر و دو زمینه روشن/تیرهCTA ، از تایپوگرافیStyle Tile  — طراح لینکها را باز کند و یک
+ تحویل دهد.AM مطابق هویت
+ART-02حفظ اصالت
+ — هیچ لوگو، متن تبلیغاتی، عکس یا قالب اختصاصی برندهای مرجع کپی نشود؛ فایل لوگوی
+ استفاده شود.AM رسمی
+EXPERTISE   INSIGHTS   ABOUT
+Clear business
+perspective.
+Expertise
+Industries
+Insights
+WHAT WE DO   WHO WE ARE
+Business.
+Technology.
+Capabilities
+Outcomes
+Stories
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+6 / 56
+\n===== PAGE 7 =====\n02 / HOME
+Home — hero & identity
+ در این بخش دستور اجرایی هستند؛ عکس کامل آن برای تطبیق مستقل موجودHOME  سند اولیه. موارد۱۳  و۱۲ ،۶ مرجع ساختار: صفحات
+نیست.
+H-01
+Hero
+Discuss Your Project. Explore  پررنگCTA  — عنوان رسمی و شعار از بخش متن انگلیسی؛ یک
+ فقط لینک فرعی پیشنهادی و نه دکمه رقیب.Solutions
+H-02
+About Preview
+/؛ ترکیب متن و تصویر معماریAbout  بهLearn More  — دو پاراگراف مصوب و
+کسبوکار مرتبط.
+H-03
+Four Integrated Divisions سند؛ لوگوی رسمی در مرکز؛ چهار۵  — بنر امضای برند مطابق مرجع صفحه
+. موبایل چهار کارت خوانا.Services  واقعی بهExplore عنوان و
+H-04
+Business Solutions با لینک بخش مربوطه وLaunch، Boost، Next، Icon  — چهار راهکار به ترتیب
+تصویر متمایز؛ بدون قیمت یا خرید.
+INTEGRATED BUSINESS GROWTH & TRANSFORMATION
+COMPANY
+From Vision
+to Success.
+Strategy · Creative · Marketing & Growth · Digital & AI
+Discuss Your Project →
+مرجع منتخب بنر چهار دپارتمان؛ بازسازی با فایل اصلی لوگو، نه استفاده از
+نوشته داخل عکس.
+ پروفایل.۱۰ ساختار رسمی دپارتمانها، صفحه
+ پیشنهادی: معماری مدرن ساحلی خلیج فارس، نور طالیی مالیم، بنفش عمیق؛ سمت چپ فضای خالی متن. عکسHero تصویر
+مفهومی نباید بهعنوان دفتر واقعی شرکت معرفی شود.
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+7 / 56
+\n===== PAGE 8 =====\n02 / HOME
+Home — conversion & flow
+.ترتیب بخشها و مسیر مشتری را حفظ کنید
+H-05
+Build Your Own Scope؛ مسیر مستقیم به فرم دوم، بدونCTA Build Your Request  — عنوان و
+قیمت یا محاسبه مبلغ.
+H-06
+Why AM Business
+. با عنوان و توضیح، بدون کادر سنگین۲×۳  — شش اصل مصوب؛ چیدمان
+H-07
+How We Work
+. — چهار مرحله مصوب، یک مسیر خطی با شماره واحد؛ در موبایل عمودی
+H-08
+Who We Work With
+. — شش گروه هدف مصوب؛ بدون ادعای مشتری بودن آنها
+H-09
+.Oman-Based. GCC-Focused با مسقط بهعنوان تنها نقطه استقرار؛GCC  — نقشه واقعی شش کشور
+بدون نمایش شعبه غیرواقعی.
+H-10
+Selected Creative Work؛Work  به صفحهView Work  اثر واقعی دارای مجوز؛۴  تا۳  — پیشنمایش
+اگر آماده نیست پیشنمایش پنهان شود.
+H-11
+Footer  وFinal CTA به فرم اول؛CTA ? وReady to Move Your Business Forward  — متن مصوب
+.G-10 فوتر مطابق
+FROM UNDERSTANDING TO GROWTH.
+01
+Understand
+Research / Insight
+02
+Strategize
+Direction / Priorities
+03
+Create &
+Build
+Creative / Digital
+04
+Measure &
+Grow
+Performance
+. پروفایل۱۳ مرجع فرایند رسمی، صفحه
+ پروفایل؛ مرزها و موقعیتها کنترل شوند.۸ مرجع نقشه منطقه، صفحه
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+8 / 56
+\n===== PAGE 9 =====\n03 / ABOUT
+About — story & credibility
+. پروفایل۸–۳  سند اولیه و صفحات۱۷–۱۵  و۷ تطبیق با صفحات
+A-01
+Hero
+Built for  — جایگزینی تصویر عمومی کوهستان با معماری تجاری مدرن یا تصویر مفهومی مدیریتی؛
+ یا ابتدایHero . حفظ شوند؛ دو پاراگراف معرفی مصوب درFrom Vision to Success . وBetter Business
+.بخش بعد قابل خواندن باشند
+A-02
+Who We Are / Our Role — هر دو بخش مطابق متن انگلیسی؛ چیدمان متن و تصویر، نه تکرار کارت؛ بر
+تمایز شریک رشد استراتژیک تأکید شود.
+A-03
+Vision & Mission، دو بلوک متعادل با عنوان و فاصله مناسب. حذفCompany Profile  — عین متن
+گرادیان شدید.
+A-04
+Organization متصل به چهار دپارتمان با زیرگروههای کامل؛ نامExecutive Leadership  — نمودار
+مدیران بهصورت فرضی اضافه نشود.
+A-05
+How We Deliver
+،Direction / Coordination / Delivery / Quality  — دو پاراگراف مصوب و فرایند
+نمایش خطی خوانا.
+. فعلی؛ تصویر عمومی طبیعتHero
+.ساختار فعلی؛ نیازمند نمودار واضح
+ONE COMPANY. MULTIPLE SPECIALIST FUNCTIONS.
+AM BUSINESS — Executive Leadership
+01
+Strategy
+Research / Advisory
+02
+Creative
+Brand / Production
+03
+Marketing
+Growth / PR
+04
+Digital & AI
+Systems / Intelligence
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+9 / 56
+\n===== PAGE 10 =====\n03 / ABOUT
+About — founder & industries
+.تصمیم مالک: فقط تصویر و معرفی رسمی بنیانگذار در وبسایت
+A-06
+Founder & CEO
+Functional  وCreative Director، Media Production Director  — کارتهای
+ از معرفی افراد حذف شوند؛ فقط نام، تصویر واقعی و شرح مصوب بنیانگذار مطابقLeadership Across
+. پروفایل. پیام بدون تصویر و در این بخش معرفی نشود۵ صفحه
+A-07
+Selected Industry Focus با کادر سبک و۲×۳  — شش صنعت کامل مطابق متن؛ پیشنهاد تصاویر
+، نه داخل عکس.HTML شرح کوتاه؛ عنوان صنعت در
+A-08
+Regional Perspective
+.؛ متن محلی و تمرکز منطقهای مصوبH-09  مطابقGCC  — نقشه
+A-09
+Our Standard
+. — پنج اصل مصوب؛ طراحی خطی، بدون شماره تکراری و گرادیان
+A-10
+Closing & CTA… حفظ؛ کاهشHave a Business Challenge … وDifferent businesses  — متن
+ به فرم اول.CTA ،فضای خالی
+A-11دانلود پروفایل — پیشنهاد
+، تنها پس از تأییدAbout  درDownload Company Profile  — لینک متنی
+مالک و فایل نهایی قابل دانلود.
+FOUNDER & CEO
+Dr. Ashkan Masoumian
+Leads the strategic direction, growth, major client relationships, and
+overall development of AM Business.
+STRATEGIC FOCUS
+Business Strategy · Strategic Advisory · Business Development ·
+Strategic Partnerships · GCC Growth
+. پروفایل۱۵ شش صنعت رسمی در صفحه
+نمونه فعلی بخش منطقهای یا صنایع؛ جایگزینی با تصویر مناسب.
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+10 / 56
+\n===== PAGE 11 =====\n04 / SERVICES
+Services — content & presentation
+.تمام خدمات مصوب باید حفظ شوند؛ ساختار صفحه نه فروشگاه و نه فهرست قیمت است
+S-01
+Quick Navigation  وHero — عنوان و دو پاراگراف انگلیسی؛ چهار لینک قابل کلیک به بخش خودشان. در
+صورت پشتیبانی قالب نوار ساده چسبان؛ هدر مقصد را نپوشاند.
+S-02
+Strategy & Advisory با فهرست متنی۲×۲  — چهار دسته و تمام خدمات مصوب، پیشنهاد چیدمان
+خوانا.
+S-03
+Creative Studio وVideo & Production  بهAI-Powered Video Production  — پنج دسته؛ افزودن
+.Build فرم
+S-04
+Marketing & Growth یک عنوان واحد؛ عنوانGo-to-Market Execution & Launch Planning — 
+. نمایش داده نشود؛ متن خدمات مستمر حفظ شودNOTE FOR MARKETING داخلی
+S-05
+Digital & AI Solutions وAI Assistants & Agents  — پنج دسته مطابق پروفایل؛ تمام موارد از جمله
+ حفظ شوند.Systems Integration
+S-06
+Engagement Models
+Focused Service، Ongoing Support، Integrated  — سه مدل
+. متن مدل تحویل مستقیم/ترکیبی/شرکای منتخب اضافه شود.Business Solution
+S-07
+Final CTA  وSpecific Request بهDiscuss Your Project  به فرم دوم؛Build Your Request — 
+. اضافه نشودBuy فرم اول. هیچ تعرفه، جدول قیمت یا
+. فعلی؛ چینش سهتایی و کارت تنهاStrategy
+. غایب استAI-Powered Video Production  فعلی؛Creative
+01 / AM STRATEGY & ADVISORY
+Clearer Decisions.
+Stronger Direction.
+Research & Intelligence
+• Market Research
+• Competitor Analysis
+VISUAL: market analysis / executive desk
+Strategy · Market Entry · Advisory
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+11 / 56
+\n===== PAGE 12 =====\n05 / SOLUTIONS
+Solutions — four paths
+. آمده استEnglish Copy راهکارها بسته ثابت نیستند. متن کامل هر راهکار در بخش
+SOL-01
+Hero
+. — عنوان و دو پاراگراف مصوب؛ عکس مفهومی متمایز، ارتفاع کمتر و دسترسی سریع به چهار وضعیت
+SOL-02
+Four Situations واقعی بهExplore ؛ لینکLaunch / Boost / Next / Icon  — چهار کارت به ترتیب
+بخش همان راهکار. هر کارت یک تصویر متمایز با رنگ مشترک.
+SOL-03ساختار هر راهکارYou May Need This If، Why، Risk، Approach، Potential ، — عنوان، مخاطب
+. آیکون ممنوعیت به نقطه/نشانه خنثی تغییر کند.CTA ، توضیح محدوده وCapabilities
+SOL-04خوانایی
+ — متن طوالنی در ستونهای متعادل؛ فرایند خطی با شماره یکبار؛ خدمات به شکل لیست کوتاه، نه
+دکمههای ظاهراً تعاملی.
+SOL-05محدوده خدمات
+ — برای هر راهکار متن عدم وعده نتیجه و عدم شمول ثابت حفظ شود. هیچ جدول قیمت یا
+خرید.
+WHICH SITUATION SOUNDS LIKE YOURS?
+01
+AM Launch
+Launch / Market Entry
+02
+AM Boost
+Growth / Performance
+03
+AM Next
+Modernization
+04
+AM Icon
+Personal Positioning
+Architecture model
+Growth analytics
+Connected systems
+Executive portrait
+.چهار راهکار فعلی؛ تمایز بصری کم
+کادر بنفش سنگین و نشانه ممنوعیت.
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+12 / 56
+\n===== PAGE 13 =====\n05 / SOLUTIONS
+Solutions — sales journey
+.تمایز خدمت از راهکار و تشخیص پیش از پیشنهاد
+SOL-06
+Service vs Solution
+Build Your Request  — دو ستون با مثالهای مصوب؛ مشتری بتواند مستقیم به
+ برود؛ لینک اضافی فقط پیشنهاد تکمیلی.Discuss Your Project یا
+SOL-07
+Discovery، حذفDiscovery / Diagnosis / Direction / Scope / Proposal  — پنج مرحله
+شمارهگذاری دوگانه، حفظ متن هر مرحله.
+SOL-08
+Quick Guide
+. — چهار ردیف کوتاه با لینک واقعی به راهکار مربوطه؛ در موبایل خوانا
+SOL-09
+Final CTA به فرمDiscuss Your Project  هایCTA  به فرم اول؛ تمامFind the Right Solution — 
+.واحد
+SOL-10ثبت زمینه — پیشنهاد
+ با درخواست ذخیره شود؛ اگرCTA  — در صورت پشتیبانی قالب، نام راهکار و منبع
+امکان ندارد فرم اول بدون شکست کار کند.
+WE DIAGNOSE BEFORE WE PRESCRIBE.
+01
+Discovery
+Understand
+02
+Diagnosis
+Identify
+03
+Direction
+Prioritize
+04
+Scope
+Define
+05
+Proposal
+Present
+Find the Right Solution →
+. باید حذف شود05–01 فرایند فعلی: شماره تکراری
+راهنمای سریع؛ لینکها نیازمند تست مقصد.
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+13 / 56
+\n===== PAGE 14 =====\n06 / WORK
+Work — proof, not promises
+.صفحه نمونهکار باید قبل از انتشار از حالت موقت خارج شود
+W-01
+Hero. حفظ شود؛ اگر پروژه مشاورهای مستند نیست متنSelected Work. Real Business Context — 
+. استفاده شودEnglish Copy محافظهکارانه بخش
+W-02گالری
+ اثر واقعی و مجاز (پیشنهاد تعداد)، برچسب دسته و کاور واقعی، امکان مشاهده ویدئو/تصویر. اگر۶  تا۴ — 
+. معرفی شودIn-house Project پروژه داخلی است با عنوان
+W-03پروژه محرمانه
+ بدون مدرکEngagement Snapshots  — فقط با اجازه و اطالعات غیرشناساییکننده؛ بخش
+پنهان شود. نتایج، مشتری و اعداد ساختگی ممنوع.
+W-04پیام موقت
+ از نسخه عمومیPlaceholder … و هرSelected work will be published here  — پیام
+حذف شود؛ اگر هیچ اثر مجاز نیست گالری و لینک پیشنمایش موقتاً پنهان شوند.
+W-05
+CTA  وConfidentiality به فرم اول؛ هیچDiscuss Your Project  — متن مصوب حفظ شود؛ لینک
+ادعای نمونهکار بدون سند اضافه نشود.
+SELECTED CREATIVE WORK
+REAL PROJECT COVER
+Corporate Film
+View Project
+REAL PROJECT COVER
+Photography
+View Project
+REAL PROJECT COVER
+Brand & Visual Design
+REAL PROJECT COVER
+Content Production
+.وضعیت فعلی: گالری خالی و پیام موقت؛ حذف پیش از انتشار
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+14 / 56
+\n===== PAGE 15 =====\n07 / CONTACT
+Contact — entry & project form
+.؛ بدون فرم پراکنده یا قیمتContact سه مسیر مستقل در یک صفحه
+C-01
+Hero
+. — کاهش ارتفاع؛ سه مسیر سریع در اولین بخش بعد از عنوان. متن مصوب حفظ شود
+C-02
+Choose Your Path
+Discuss Your Project / Build Your Request / General  — کارتهای
+ سادهAnchor . به فرم مربوطه بروند؛ فقط فرم انتخابی نمایش داده شود اگر قالب پشتیبانی کندContact
+.جایگزین مجاز است
+C-03
+Discuss Your Project؛ بدون فیلد بودجه. عنوان وEnglish Copy  — فیلدها و گزینههای دقیق در بخش
+ مصوب.Discuss My Project دکمه
+C-04شرکت — پیشنهادPre-launch / Not established ، گزینهAM Icon  — برای کارآفرین پیش از تأسیس و
+ اضافه شود؛ تا تأیید مالک الزام سند قبلی حفظ شود.Personal brand  یاyet
+C-05فرم قابل استفاده
+ — فیلدهای اختیاری مشخص؛ کد کشور بینالمللی و شماره جدا/ترکیبی با اعتبارسنجی؛
+برچسبها خوانا، فاصله چکباکس و متن مناسب.
+CHOOSE YOUR PATH
+01
+Discuss Your
+Project
+I have a challenge or
+opportunity.
+02
+Build Your Request
+I know which services I need.
+03
+General Contact
+General inquiry or partnership.
+Tell Us About Your Business
+Full Name *
+Email *
+What are you trying to achieve or solve? *
+.سه مسیر فعلی؛ ساختار درست است
+فرم اول فعلی؛ بهبود خوانایی و فیلدها.
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+15 / 56
+\n===== PAGE 16 =====\n07 / CONTACT
+Build Your Request
+.مدل پنج مرحلهای یا جایگزین تکصفحهای کمهزینه طبق سند مصوب
+C-06پنج مرحله واقعی — در صورت امکان قالب/ Engagement / Divisions / Services / Scope — 
+، حفظ انتخابها هنگام بازگشت. تنها سرویسهای دپارتمان منتخبContinue  وBack ؛ دکمهContact
+.نمایش داده شوند
+C-07جایگزین ساده/ Scope +  ندارد: عنوانها و انتخاب چند خدمتConditional Logic  — اگر قالب
+ اطالعات تماس، بدون ساخت نوار پیشرفت غیرواقعی.+ Quantity Notes
+C-08خدماتOther / Custom ؛AI-Powered Video Production  — همه گزینههای فرم مصوب به عالوه
+ پیشنهاد تکمیلی است و بعد از تأیید مالک اضافه شود.Request
+C-09
+Scope وReels، Photography، Videography، Graphic Design، Website  — نمونه مقادیر مصوب
+؛ بدون مبلغ. برای چند خدمت حجم هر کدام روشن شود.Strategy/CRM/AI توضیح آزاد برای
+C-10
+Submit؛ بعد از ارسال واقعی، پیام تأیید و ثبت در سامانه؛ خطای ارسال همراهRequest a Proposal — 
+.حفظ دادهها
+BUILD YOUR REQUEST / STEP 2 OF 5
+01
+Engagement
+Done
+02
+Divisions
+Current
+03
+Services
+Next
+04
+Scope
+05
+Contact
+□ AM Strategy & Advisory
+□ AM Creative Studio
+□ AM Marketing & Growth
+□ AM Digital & AI Solutions
+Continue →
+ Back
+.فرم فعلی: مراحل همزمان زیر یکدیگر
+انتخاب سرویسها؛ پیشنهاد نمایش وابسته به دپارتمان.
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+16 / 56
+\n===== PAGE 17 =====\n07 / CONTACT
+General contact & next steps
+.اصالح انتهای صفحه و قواعد دریافت درخواست
+C-11
+General Contact
+،Company / Organization، Phone / WhatsApp  — نام، ایمیل، پیام الزامی؛
+ از این فرم عمومی حذف شوند.Website  وPosition  اختیاری؛Country، Reason
+C-12
+Privacy و متن رضایت حذف؛ یک متن واضح با لینک واقعی، رضایت جدا ازPrivacy Policy  — تکرار
+بازاریابی. کنترل حقوقی متن و روش پردازش قبل از انتشار.
+C-13
+Direct Contact
+→ Verified Phone / WhatsApp ؛Verified Company Email → Email — 
+؛ لینکها مستقل و قابلLocation → Based In ؛Social → Connect With Us ؛Phone & WhatsApp
+.کلیک
+C-14
+What Happens Next
+We Review / We Connect / We  و حفظ03 ،02 ،01  — حذف شماره تکراری
+.Define the Next Step
+C-15
+Closing. حفظ؛ کاهش فضای خالی؛ فوترEvery Business Starts From a Different Point  — متن
+مشترک.
+C-16ثبت درخواست
+ — ارسال آزمایشی سه فرم، اعتبارسنجی و ضداسپم، ثبت نوع فرم/تاریخ/اطالعات/درخواست و
+رضایت؛ اعالن به صندوق رسمی و ذخیره قابل بازیابی. بدون پیام موفقیت ساختگی.
+. حذف شوندVerified  فعلی؛ کلماتDirect Contact
+.What Happens Next شمارههای تکراری مراحل در بخش
+WHAT HAPPENS NEXT?
+01
+We Review
+Review your request.
+02
+We Connect
+Understand requirements.
+03
+We Define
+Discovery / Scope / Proposal
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+17 / 56
+\n===== PAGE 18 =====\n08 / VISUAL ASSETS
+Image production brief
+.تصاویر فعلی پروفایل و ماکاپها مرجع هستند؛ طراح داراییهای نهایی را با فایلهای اصلی و مجوز استفاده تولید کند
+V-01
+Hero HOME
+، — تصویر معماری ساحلی مدرن با خطوط هندسی فلزی طالیی، نور آبی غروب، بنفش/زغالی
+ راست.RTL . فضای متن چپ و در1350×1080  و برش موبایل1080×1920 بدون متن یا لوگو؛
+V-02
+Hero ABOUT
+.900×1600  — معماری تجاری یا اتاق جلسه واقعی با نور طبیعی، بدون جعل دفتر/کارمند؛
+، بدون تغییر چهره.3:4 ،: تصویر اصلی پرتره خود اشکانFounder
+V-03چهار دپارتمان:Marketing : دوربین سینمایی و استودیو؛Creative : میز تحلیل بازار و اسناد؛Strategy — 
+ با نور900×1200 : سیستمها و جریان داده واقعی/مفهومی. چهار تصویرDigital تحلیل کمپین و عملکرد؛
+یکدست.
+V-04چهار راهکار
+: نمودار عملکرد یا هندسه رو به رشد بدون اعدادBoost : مدل معماری/طرح اولیه؛Launch — 
+.900×1200 : پرتره مدیریتی مفهومی دارای مجوز. چهار تصویرIcon : اتصال فرایندها و فناوری؛Next ساختگی؛
+V-05صنایع
+: تأسیسات انرژی، معماری امالک، محیط سالمت، هتل ساحلی، محصول600×800  — شش تصویر
+پریمیوم، ساختمان سازمانی. بدون ادعای همکاری یا لوگوی مشتری.
+V-06 و نمودارهاGCC
+/SVG  مرحلهای بهصورت۵  و۴  — نقشه جغرافیایی دقیق و ساختار چهار دپارتمان، فرایندهای
+، متن قابل ترجمه و خوانا؛ از برچسب شعبه خودداری شود.HTML
+V-07 و رسانهWork در صورت سازگاری، ابعادWebP/AVIF  واقعی؛poster ، ویدئو با750×1200  — کاور واقعی
+ اولویت بارگذاری.Hero  برای تصاویر پایین صفحه؛lazy-load ،واکنشگرا
+V-08تحویل فایلها
+، مجوز و فهرست محلalt text ، — فایل اصلی لوگو و تصاویر، نسخه وب و موبایل، نام فایل
+مصرف. تصاویر تولیدی مفهومی را از نمونهکار واقعی جدا نگه دارید.
+.الهام رنگ و معماری از جلد رسمی
+مرجع تصویر امضای برند از سند اولیه.
+ابعاد پیشنهادیاند و باید با قالب و نمایش واقعی تطبیق داده شوند. عکس اختصاصی جدید تولید نشده است؛ این بخش دستور تولید
+آنها و مراجع بصری قابل بازسازی است.
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+18 / 56
+\n===== PAGE 19 =====\n08A / MOCKUP 01
+Home — final layout
+.صفحه اصلی باید در چند ثانیه ماهیت شرکت و مسیر درخواست را مشخص کند
+AM BUSINESS
+Home · About · Services · Solutions · Work · Contact
+EN ▾
+INTEGRATED BUSINESS GROWTH & TRANSFORMATION
+COMPANY
+From Vision
+to Success.
+Strategy · Creative · Marketing & Growth · Digital & AI
+Discuss Your Project →
+About AM Business
+Integrated growth partner
+Learn More →
+One Partner. Four Integrated Divisions.
+Strategy & Advisory
+Creative Studio
+Marketing & Growth
+Digital & AI
+Business Solutions
+AM Launch
+AM Boost
+AM Next
+AM Icon
+Build Your Own Scope
+Know what you need?
+Build Your Request →
+Why AM Business / How We Work
+Research
+Strategy
+Execution
+Measure
+Who We Work With / Oman-Based
+Six customer groups
+GCC focus
+Selected Work / Ready to Move Forward?
+Real approved work
+Discuss Your Project →
+Discuss Your Project · Muscat, Sultanate of Oman
+ همین سند؛ تصاویر ازEnglish Copy ؛ متن نمونه کوتاهشده برای نمایش سلسلهمراتب است. متن کامل درAM Business ماکاپ اختصاصی چیدمان
+دارایی مرجع یا جایگاه تصویر استفاده میکنند.
+Section / zoneدستور اجرا
+Hero
+. اصلی در اولین نماCTA تصویر جلد صرفاً مرجع رنگ و معماری؛ فایل نهایی بدون نوشته؛
+Sections
+.HTML  بخش مصوب، زمینه روشن و تیره متناوب؛ لینکها واقعی و متن۱۱
+Mobile
+. قابل لمسCTA  برش جدا؛Hero چهار دپارتمان و راهکارها کارت تکستونه؛ تصویر
+MO-01معیار پذیرش. آزمایش شودCTA  — ماکاپ و ترتیب با متن کامل تطبیق یابد؛ نسخه موبایل و مسیرهای سه
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+19 / 56
+\n===== PAGE 20 =====\n08A / MOCKUP 02
+About — authority & trust
+.هویت شرکتی و تصویر واقعی بنیانگذار، نه نمایش تیم ساختگی
+AM BUSINESS
+Home · About · Services · Solutions · Work · Contact
+EN ▾
+ABOUT AM BUSINESS
+Built for
+Better Business.
+Integrated Strategic Growth Partner
+Who We Are / Our Role
+Business context
+Integrated capabilities
+Vision & Mission
+Our Vision
+Our Mission
+Our Organization
+Executive Leadership
+Four connected divisions
+How We Deliver / Industries
+Direction → Coordination → Delivery → Quality
+Six focus sectors
+Oman-Based. GCC-Focused.
+Regional focus map
+No implied foreign offices
+Founder & CEO
+Official portrait
+Dr. Ashkan Masoumian
+Our Standard / Closing
+Five working standards
+Discuss Your Project →
+Discuss Your Project · Muscat, Sultanate of Oman
+ همین سند؛ تصاویر ازEnglish Copy ؛ متن نمونه کوتاهشده برای نمایش سلسلهمراتب است. متن کامل درAM Business ماکاپ اختصاصی چیدمان
+دارایی مرجع یا جایگاه تصویر استفاده میکنند.
+Section / zoneدستور اجرا
+Founder
+.فقط پرتره رسمی اشکان؛ تصویر پیام و کارت مدیران فرضی حذف. فایل اصلی پرتره استفاده شود
+Industry / GCC
+. صنعت با تصویر مفهومی مجاز؛ نقشه دقیق با مسقط بهعنوان مبدا۶
+Organization
+.نمودار سازمانی و مدل اجرا با نقشهای واقعی، متن خوانا و قابل ترجمه
+MO-02معیار پذیرش. — پرتره و نقشه تأیید، ساختار چهار دپارتمان بدون معرفی افراد اضافی
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+20 / 56
+\n===== PAGE 21 =====\n08A / MOCKUP 03
+Services — readable capability
+system
+.جایگزین چیدمان کپسولی فعلی با ساختار تحریریهای و چهار بخش متمایز
+AM BUSINESS
+Home · About · Services · Solutions · Work · Contact
+EN ▾
+SERVICES & CAPABILITIES
+Integrated Capabilities.
+Built Around Business Needs.
+Quick navigation
+Strategy
+Creative
+Marketing
+Digital & AI
+01 / Strategy & Advisory
+Research & Intelligence
+Strategy
+Market Entry
+Advisory
+02 / Creative Studio
+Brand & Identity
+Design / Direction
+Photography
+Video & Production
+03 / Marketing & Growth
+Planning
+Digital Marketing
+Social / PR
+Events
+04 / Digital & AI Solutions
+Platforms
+CRM & Automation
+AI
+Data / Systems
+Flexible Engagement
+Focused Service
+Ongoing Support
+Integrated Solution
+Know Exactly What You Need?
+Build Your Request →
+Discuss Your Project →
+Discuss Your Project · Muscat, Sultanate of Oman
+ همین سند؛ تصاویر ازEnglish Copy ؛ متن نمونه کوتاهشده برای نمایش سلسلهمراتب است. متن کامل درAM Business ماکاپ اختصاصی چیدمان
+دارایی مرجع یا جایگاه تصویر استفاده میکنند.
+Section / zoneدستور اجرا
+Division imagery
+. برای هر دپارتمان، کنار عنوان و توضیح؛ فهرست زیرگروهها در متن واقعی4:3 یک تصویر
+Navigation
+. چسبانHeader ؛ فاصله باالی بخش برایAnchor لینک هر دپارتمان به
+Services
+. اضافه/اصالح شودGo-to-Market Execution & Launch Planning  و عنوانAI-Powered Video Production
+MO-03معیار پذیرش. موجود و خوانا؛ هیچ کپسول تزئینی شبیه دکمه غیرفعال نباشدEnglish Copy  — هر خدمت در
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+21 / 56
+\n===== PAGE 22 =====\n08A / MOCKUP 04
+Solutions — guide the decision
+.Discovery چهار راهکار متمایز، با مسیرهای هدایت مشتری به
+AM BUSINESS
+Home · About · Services · Solutions · Work · Contact
+EN ▾
+BUSINESS SOLUTIONS
+Business Challenges Need
+More Than Isolated Services.
+Start with the business need.
+Which Situation Sounds Like Yours?
+AM Launch
+AM Boost
+AM Next
+AM Icon
+AM Launch / AM Boost
+Launch / enter a market
+Growth / performance
+AM Next / AM Icon
+Modernization
+Personal positioning
+Each solution detail
+You may need this if
+Why / risk
+Approach
+Potential capabilities
+Service vs Solution
+Clear deliverable → Build
+Business challenge → Discuss
+We Diagnose Before We Prescribe
+Discovery
+Diagnosis
+Direction
+Scope
+Proposal
+Quick Solution Guide / Final CTA
+Choose relevant solution
+Find the Right Solution →
+Discuss Your Project · Muscat, Sultanate of Oman
+ همین سند؛ تصاویر ازEnglish Copy ؛ متن نمونه کوتاهشده برای نمایش سلسلهمراتب است. متن کامل درAM Business ماکاپ اختصاصی چیدمان
+دارایی مرجع یا جایگاه تصویر استفاده میکنند.
+Section / zoneدستور اجرا
+Four images
+.هر راهکار عکس شاخص مستقل؛ چهار لوگوی تازه ساخته نشود
+Detail
+. استفاده شد با کیبورد باز شودAccordion توضیحات کامل مصوب حفظ؛ بولت ساده، فضای سفید، نمودار فرایند؛ اگر
+Lead route
+.انتخاب راهکار به فرم اول؛ راهکار منتخب در درخواست ثبت یا در صورت محدودیت بهصورت واضح در فرم انتخاب شود
+MO-04معیار پذیرش. هر راهکار به فرم اول برسدCTA  به بخش درست وExplore  — هر چهار
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+22 / 56
+\n===== PAGE 23 =====\n08A / MOCKUP 05
+Work — credible portfolio
+.صفحه باید نمونهکار واقعی را نشان دهد؛ هیچ تصویر مفهومی بهعنوان پروژه مشتری منتشر نشود
+AM BUSINESS
+Home · About · Services · Solutions · Work · Contact
+EN ▾
+WORK
+Selected Work.
+Real Business Context.
+A curated selection of approved work.
+Selected Creative Work
+REAL PROJECT 01
+REAL PROJECT 02
+REAL PROJECT 03
+Portfolio gallery
+Film / Photography
+Brand & Design
+Content Production
+Confidentiality Matters
+Authorized examples only
+Private examples where appropriate
+Looking for Relevant Work?
+Discuss Your Project →
+Discuss Your Project · Muscat, Sultanate of Oman
+ همین سند؛ تصاویر ازEnglish Copy ؛ متن نمونه کوتاهشده برای نمایش سلسلهمراتب است. متن کامل درAM Business ماکاپ اختصاصی چیدمان
+دارایی مرجع یا جایگاه تصویر استفاده میکنند.
+Section /
+zone
+دستور اجرا
+Gallery
+. اثر واقعی پیشنهادی؛ نام، نوع خدمت، توضیح کوتاه و کاور با مجوز. فقط دستههای دارای محتوا نمایش داده شوند۶  تا۴
+No assets و با مسیرplaceholder  مخفی شود؛ صفحه بدونHome  ناقص درView Work اگر هنوز اثر مجاز نداریم، گالری و لینک
+درخواست نمونه مرتبط.
+Media
+.؛ بدون پخش صدای خودکار، بدون ادعای نتیجه یا مشتری غیرمستندPlay پوستر واقعی و ویدئو با
+MO-05معیار پذیرش. — مالک مجوز و صحت هر نمونه را تأیید کند؛ تمام لینکها و پخش رسانه تست شود
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+23 / 56
+\n===== PAGE 24 =====\n08A / MOCKUP 06
+Contact — conversion first
+.فرمها باید از حالت یک صفحه بسیار بلند به مسیر واضح و کماصطکاک تبدیل شوند
+AM BUSINESS
+Home · About · Services · Solutions · Work · Contact
+EN ▾
+CONTACT AM BUSINESS
+Let’s Start With What
+Your Business Needs.
+Choose the most relevant path.
+Choose Your Path
+Discuss Your Project
+Build Your Request
+General Contact
+Selected form only
+Name / email / phone
+Business objective or services
+Privacy / Submit
+Direct Contact
+Email
+Phone & WhatsApp
+Muscat / Social
+What Happens Next?
+01 We Review
+02 We Connect
+03 We Define
+Closing
+Every Business Starts From a Different Point.
+Discuss Your Project · Muscat, Sultanate of Oman
+ همین سند؛ تصاویر ازEnglish Copy ؛ متن نمونه کوتاهشده برای نمایش سلسلهمراتب است. متن کامل درAM Business ماکاپ اختصاصی چیدمان
+دارایی مرجع یا جایگاه تصویر استفاده میکنند.
+Section / zoneدستور اجرا
+Form display
+. صحیح و بدون نمایش نوار پیشرفت جعلیAnchor :ترجیح: فقط فرم منتخب؛ جایگزین مجاز
+Primary
+. در مسیر مناسبNot Sure  فیلد شرکت برای فرد پیش از تأسیس قابل پاسخ باشد؛ گزینهBuild  وDiscuss در
+After submission
+.فقط پس از ذخیره واقعی موفقیت؛ شماره پیگیری و مسیر تماس؛ در خطا داده حفظ شود
+MO-06معیار پذیرش. — هر سه مسیر با اطالعات آزمایشی روی موبایل و دسکتاپ به ثبت واقعی و اعالن منتهی شود
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+24 / 56
+\n===== PAGE 25 =====\n09 / ENGLISH COPY
+HOME / 01–04
+. دستور محل درج هستند و نباید عیناً در سایت نمایش داده شوندCTA / Text Link متن مرجع قابل اجرا؛ عنوانهای شمارهدار و برچسبهای
+01 — HERO
+AM BUSINESS
+Integrated Business Growth & Transformation Company
+Strategy • Creative • Marketing & Growth • Digital & AI
+From Vision to Success.
+Primary CTA: Discuss Your Project
+02 — ABOUT AM BUSINESS
+About AM Business
+AM Business is an integrated business growth and transformation company based in the Sultanate of
+Oman, serving businesses, founders, organizations, and institutions across the GCC.
+We bring together research, strategy, creativity, marketing, digital capabilities, and AI to help
+businesses make better decisions, strengthen their market position, and pursue sustainable growth.
+Text Link: Learn More →
+03 — FOUR DIVISIONS
+One Partner. Four Integrated Divisions.
+Strategy, creativity, growth, and technology — connected around one business objective.
+AM Strategy & Advisory — Research • Strategy • Market Entry • Advisory AM Creative Studio —
+Brand • Design • Content • Production
+AM Marketing & Growth — Marketing • Acquisition • Communications • Growth AM Digital & AI
+Solutions — Digital • CRM • Automation • AI
+Text Link per Division: Explore →
+04 — SOLUTIONS
+Business Solutions
+Integrated solutions designed around specific business challenges, growth objectives, and
+transformation needs.
+AM Launch — Launch & Market Entry
+AM Boost — Growth & Performance
+AM Next — Modernization & Transformation
+AM Icon — Personal Brand & Positioning
+Text Link per Solution: Explore →
+Need a Specific Service?
+Build Your Own Scope
+Already know what you need? Select the services, quantities, or scope you require and send us your
+request.
+CTA: Build Your Request
+Source: Website Master V1.0, p. 12
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+25 / 56
+\n===== PAGE 26 =====\n09 / ENGLISH COPY
+HOME / 05–11
+. دستور محل درج هستند و نباید عیناً در سایت نمایش داده شوندCTA / Text Link متن مرجع قابل اجرا؛ عنوانهای شمارهدار و برچسبهای
+05 — WHY AM BUSINESS
+Research Before Recommendation — Understand before recommending.
+Strategy Before Execution — Clear direction before action.
+Integrated Capabilities — Bring relevant disciplines together where integration creates greater value.
+Flexible Engagement Model — Focused services or integrated solutions depending on the
+requirement.
+Business-First Creativity — Creative work must support business and brand objectives.
+Digital & AI With Practical Value — Technology should create meaningful business value.
+06 — HOW WE WORK
+From Understanding to Growth.
+01 — Understand & Diagnose — Research • Insight • Context
+02 — Strategize & Define — Direction • Priorities • Roadmap
+03 — Create, Build & Activate — Creative • Marketing • Digital • AI
+04 — Measure, Improve & Grow — Performance • Optimization • Opportunity
+07 — WHO WE WORK WITH
+Who We Work With
+Government & Public Sector
+SMEs & Growth Companies
+Holdings, Family Businesses & Investment Groups
+Large & Mid-Sized Enterprises
+Founders & Entrepreneurs
+International Companies Entering the GCC
+08 — OMAN-BASED
+Oman-Based. GCC-Focused.
+Based in the Sultanate of Oman, AM Business operates with a strategic focus on opportunities,
+relationships, and growth across the GCC.
+09 — WORK PREVIEW
+Selected Creative Work
+A curated selection of creative and production work from AM Creative Studio.
+Text Link: View Work →
+10 — FINAL CTA
+Ready to Move Your Business Forward?
+Tell us where your business is today and where you want it to go. We’ll help you identify the right
+next step.
+CTA: Discuss Your Project
+11 — FOOTER
+Home | About | Services | Solutions | Work | Contact
+Muscat, Sultanate of Oman | info@ambusinessintl.com | +968 94 749 749 | LinkedIn | Instagram |
+WhatsApp Privacy Policy | Terms
+Source: Website Master V1.0, p. 13 / Company Profile 2027, revised per audit
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+26 / 56
+\n===== PAGE 27 =====\n09 / ENGLISH COPY
+ABOUT / 01–04
+. دستور محل درج هستند و نباید عیناً در سایت نمایش داده شوندCTA / Text Link متن مرجع قابل اجرا؛ عنوانهای شمارهدار و برچسبهای
+01 — HERO
+ABOUT AM BUSINESS
+Built for Better Business.
+AM Business is an integrated business growth and transformation company based in the Sultanate of
+Oman, serving businesses, founders, organizations, and institutions across the GCC.
+We operate as a strategic growth partner, bringing together research, strategy, creativity, marketing,
+digital capabilities, and AI within one connected business model.
+Brand Signature: From Vision to Success.
+02 — WHO WE ARE
+Who We Are
+AM Business helps ambitious businesses and organizations make better decisions, build stronger
+brands, strengthen their market position, develop smarter capabilities, and accelerate sustainable
+growth.
+Clients may engage AM Business through focused specialized services or through integrated
+business solutions, depending on the nature of their needs and business challenges.
+Our role goes beyond delivering isolated activities. We look at the broader business context and
+connect the capabilities that can create the greatest value for each engagement.
+03 — OUR BUSINESS ROLE
+OUR ROLE
+One Integrated Strategic Growth Partner.
+AM Business connects business intelligence and strategic direction with creative execution,
+marketing, growth, digital solutions, and AI.
+Rather than treating consulting, creativity, marketing, and technology as disconnected disciplines,
+we bring the relevant capabilities together when integration creates greater value for the client.
+04 — VISION & MISSION
+OUR VISION
+To become the GCC’s most trusted and leading business growth partner, combining strategy,
+research, creativity, marketing, digital capabilities, and AI to help organizations grow, innovate, and
+lead their markets.
+OUR MISSION
+To help businesses, founders, organizations, and institutions across the GCC make better decisions,
+build stronger brands, accelerate sustainable growth, and achieve measurable business results
+through integrated research, strategy, creative, marketing, digital, and AI solutions.
+Source: Website Master V1.0, p. 15
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+27 / 56
+\n===== PAGE 28 =====\n09 / ENGLISH COPY
+ABOUT / 05–07
+. دستور محل درج هستند و نباید عیناً در سایت نمایش داده شوندCTA / Text Link متن مرجع قابل اجرا؛ عنوانهای شمارهدار و برچسبهای
+05 — OUR ORGANIZATION & CORE FUNCTIONS
+One Company. Multiple Specialist Functions.
+AM Business is structured around integrated business functions that work together according to the
+needs of each engagement.
+AM BUSINESS — Executive Leadership
+Vision / Governance / Strategy / Growth / Partnerships
+AM Strategy & Advisory:
+Research & Intelligence; Business & Growth Strategy; Market Entry & Expansion; Strategic Advisory
+AM Creative Studio:
+Brand & Identity; Design; Creative Direction; Photography; Video & Production AM Marketing &
+Growth:
+Marketing Strategy & Planning; Digital Marketing & Growth; Social Media & Content; Communications
+& PR; Events & Activation AM Digital & AI Solutions:
+Digital Products & Platforms; CRM & Business Automation; AI & Intelligent Solutions; Data & Business
+Intelligence; Systems & Digital Optimization
+06 — HOW WE DELIVER
+Integrated Delivery. One Business Direction.
+AM Business leads each engagement through a coordinated delivery model, aligning strategy,
+creative execution, marketing, digital capabilities, and technology around the client’s business
+objective.
+Depending on the scope, projects may involve core internal functions, cross-functional teams, and
+selected specialist expertise — while AM Business maintains the overall direction, integration, and
+quality of the engagement.
+Direction → Coordination → Delivery → Quality
+The right expertise, configured around the engagement.
+07 — SELECTED INDUSTRY FOCUS
+Selected Industry Focus
+Energy, Oil & Gas
+Real Estate & Property Development
+Healthcare & Wellness
+Hospitality, Tourism & Lifestyle
+Premium & Luxury Consumer Businesses
+Government & Public Sector
+AM Business also works with qualified clients in other sectors where there is a strong fit between
+client needs and our capabilities.
+Source: Website Master V1.0, p. 16
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+28 / 56
+\n===== PAGE 29 =====\n09 / ENGLISH COPY
+ABOUT / 08–12
+. دستور محل درج هستند و نباید عیناً در سایت نمایش داده شوندCTA / Text Link متن مرجع قابل اجرا؛ عنوانهای شمارهدار و برچسبهای
+08 — OMAN-BASED
+Oman-Based. GCC-Focused.
+Based in Muscat, Sultanate of Oman, AM Business operates with a strategic focus on the GCC.
+Our regional perspective allows us to combine local market understanding with broader Gulf business
+thinking, cultural awareness, and growth opportunities.
+09 — FOUNDER & CEO
+Dr. Ashkan Masoumian
+Founder & CEO
+Leads the strategic direction, growth, major client relationships, and overall development of AM
+Business.
+STRATEGIC FOCUS
+Business Strategy · Strategic Advisory · Business Development · Strategic Partnerships · GCC Growth
+10 — OUR STANDARD
+The Standard We Work By.
+Clarity in thinking.
+Purpose in creativity.
+Discipline in execution.
+Relevance in technology.
+Focus on meaningful business value.
+Our objective is not simply to deliver more activity — it is to help create stronger business outcomes.
+11 — CLOSING STATEMENT
+Different businesses need different combinations of expertise.
+Our role is to bring the right thinking, capabilities, and execution together around the business
+outcome that matters.
+12 — FINAL CTA
+Have a Business Challenge or Growth Opportunity?
+Let’s start with a conversation.
+CTA: Discuss Your Project
+Source: Website Master V1.0, p. 17 / Company Profile 2027, revised per audit
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+29 / 56
+\n===== PAGE 30 =====\n09 / ENGLISH COPY
+SERVICES / STRATEGY
+. دستور محل درج هستند و نباید عیناً در سایت نمایش داده شوندCTA / Text Link متن مرجع قابل اجرا؛ عنوانهای شمارهدار و برچسبهای
+01 — HERO
+SERVICES & CAPABILITIES
+Integrated Capabilities. Built Around Business Needs.
+AM Business brings together strategy, creativity, marketing, digital capabilities, and AI to support
+businesses across different stages of growth, transformation, and market development.
+Our services can be delivered as focused standalone engagements, ongoing support, or as part of an
+integrated business solution.
+02 — QUICK SERVICES NAVIGATION
+Strategy & Advisory | Creative Studio | Marketing & Growth | Digital & AI Solutions
+03 — AM STRATEGY & ADVISORY
+Clearer Decisions. Stronger Direction.
+We help businesses understand their market, define priorities, identify opportunities, and build
+clearer strategic direction.
+Research & Intelligence
+Market Research; Competitor Analysis; Industry Research; Customer Research; Market Intelligence
+Strategy
+Business Strategy; Growth Strategy; Corporate Strategy; Business Model Development; Strategic
+Planning
+Market Entry & Expansion
+Market Entry Strategy; Market Expansion Strategy; Opportunity Assessment; Go-to-Market Strategy
+Advisory
+Strategic Advisory; Executive Advisory; Business Transformation Advisory
+Source: Website Master V1.0, p. 18
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+30 / 56
+\n===== PAGE 31 =====\n09 / ENGLISH COPY
+SERVICES / CREATIVE
+. دستور محل درج هستند و نباید عیناً در سایت نمایش داده شوندCTA / Text Link متن مرجع قابل اجرا؛ عنوانهای شمارهدار و برچسبهای
+04 — AM CREATIVE STUDIO
+Creative Work With Business Purpose.
+We develop brands, visual systems, content, and production that strengthen how businesses
+communicate, present themselves, and connect with their audiences.
+Brand & Identity
+Brand Development; Brand Identity; Corporate Identity; Visual Systems
+Design
+Graphic Design; Corporate Materials; Company Profiles; Presentations
+Creative Direction
+Creative Concepts; Campaign Creative; Art Direction; Visual Direction
+Photography
+Corporate Photography; Product Photography; Lifestyle Photography; Event Photography
+Video & Production
+Videography; Corporate Films; Commercial Video; Video Editing & Post-Production; Motion Graphics;
+AI-Powered Video Production
+Source: Website Master V1.0, p. 19 / Company Profile 2027, revised per audit
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+31 / 56
+\n===== PAGE 32 =====\n09 / ENGLISH COPY
+SERVICES / MARKETING
+. دستور محل درج هستند و نباید عیناً در سایت نمایش داده شوندCTA / Text Link متن مرجع قابل اجرا؛ عنوانهای شمارهدار و برچسبهای
+05 — AM MARKETING & GROWTH
+Turn Attention Into Growth.
+We help businesses strengthen their market presence, reach the right audiences, improve
+acquisition, and build more effective marketing systems.
+Marketing Strategy & Planning
+Marketing Strategy; Campaign Strategy; Social Media Strategy; Go-to-Market Execution & Launch
+Planning
+Digital Marketing & Growth
+Performance Marketing; Lead Generation; Digital Advertising; Campaign Management
+Social Media & Content
+Social Media Management; Content Marketing; Influencer Marketing
+Communications & PR
+Corporate Communications; PR Support
+Events & Activation
+Event Marketing
+Ongoing marketing and content support is also available based on business needs and scope.
+Source: Website Master V1.0, p. 20 / Company Profile 2027, revised per audit
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+32 / 56
+\n===== PAGE 33 =====\n09 / ENGLISH COPY
+SERVICES / DIGITAL & ENGAGEMENT
+. دستور محل درج هستند و نباید عیناً در سایت نمایش داده شوندCTA / Text Link متن مرجع قابل اجرا؛ عنوانهای شمارهدار و برچسبهای
+06 — AM DIGITAL & AI SOLUTIONS
+Smarter Systems. Stronger Capabilities.
+We help businesses build and improve digital platforms, customer systems, automation, data
+capabilities, and AI-enabled workflows.
+Digital Products & Platforms
+Website Development; Landing Pages; Digital Platforms; Digital Experience Solutions
+CRM & Business Automation
+CRM Strategy & Architecture; CRM Implementation; Workflow Automation; Business Process
+Automation
+AI & Intelligent Solutions
+AI Integration; AI-Enabled Business Solutions; AI Assistants & Agents; Intelligent Workflow
+Automation
+Data & Business Intelligence
+Business Analytics; Dashboards; Reporting Systems
+Systems & Digital Optimization
+System Integration; Digital Optimization
+07 — ENGAGEMENT
+Flexible Engagement. One Business Standard.
+Focused Service — Specific deliverable )Website, Photography, Brand Identity, Market Research(
+Ongoing Support — Marketing, Content, Social Media, Advisory, CRM / Automation Support
+Integrated Business Solution — Connected capabilities around a business challenge
+Text Link: Explore Business Solutions →
+Capabilities are configured according to each engagement and may be delivered directly by AM
+Business, through a hybrid model, or with selected specialist partners where appropriate.
+08 — NEED SOMETHING SPECIFIC?
+Know Exactly What You Need?
+Select the services, quantities, or scope you require and send us your request. Our team will review
+your request and prepare the appropriate next step.
+CTA: Build Your Request
+09 — FINAL CTA
+Not Sure Which Service Is Right for Your Business?
+Tell us what you are trying to achieve. We’ll help identify the right direction and capabilities.
+CTA: Discuss Your Project
+Source: Website Master V1.0, p. 21 / Company Profile 2027, revised per audit
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+33 / 56
+\n===== PAGE 34 =====\n09 / ENGLISH COPY
+SOLUTIONS / OVERVIEW
+. دستور محل درج هستند و نباید عیناً در سایت نمایش داده شوندCTA / Text Link متن مرجع قابل اجرا؛ عنوانهای شمارهدار و برچسبهای
+01 — HERO
+BUSINESS SOLUTIONS
+Business Challenges Need More Than Isolated Services.
+Some businesses know exactly what service they need. Others know they have a challenge, an
+opportunity, or a growth objective — but are not yet sure which capabilities should come together to
+address it.
+AM Business Solutions are designed for these situations — bringing together the right combination of
+strategy, creative, marketing, digital, and AI capabilities around a specific business objective.
+02 — WHICH SITUATION SOUNDS LIKE YOURS?
+I’m launching something new. → AM Launch
+New Business / New Product / New Branch / New Market
+My business is active, but growth is not where it should be. → AM Boost Sales / Customer
+Acquisition / Marketing Performance / Growth
+My business needs to evolve. → AM Next
+Systems / Digital Capabilities / Brand Modernization / Business Transformation I need to strengthen
+my professional market position. → AM Icon
+Founder / CEO / Doctor / Expert / Consultant
+Source: Website Master V1.0, p. 22
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+34 / 56
+\n===== PAGE 35 =====\n09 / ENGLISH COPY
+SOLUTIONS / AM LAUNCH
+. دستور محل درج هستند و نباید عیناً در سایت نمایش داده شوندCTA / Text Link متن مرجع قابل اجرا؛ عنوانهای شمارهدار و برچسبهای
+03 — AM LAUNCH
+Launch Smarter. Enter Stronger.
+For businesses preparing to launch something new — or enter a new market with greater clarity and
+stronger direction.
+YOU MAY NEED THIS IF
+• You are starting a new business.
+• You are introducing a new product or service.
+• You are opening a new branch.
+• You are preparing to enter Oman or another GCC market.
+• You have an idea but are unsure how to position, launch, or take it to market.
+• Different launch activities are happening without one clear strategy.
+WHY THIS SOLUTION?
+A successful launch is rarely just a branding, marketing, or advertising task. Market understanding,
+positioning, customer definition, go-to-market strategy, brand, communication, digital presence, and
+activation often need to work together.
+WHAT CAN HAPPEN WITHOUT A CLEAR APPROACH?
+Launching without sufficient market understanding and strategic alignment can lead to weak
+positioning, inefficient spending, unclear communication, poor customer response, and costly
+corrections after entering the market.
+HOW AM BUSINESS APPROACHES IT
+Understand → Assess → Position → Plan → Build → Activate
+POTENTIAL CAPABILITIES
+Market Research; Competitor Analysis; Opportunity Assessment; Market Entry Strategy; Go-to-Market
+Strategy; Brand & Identity; Creative & Content; Marketing; Digital Platforms; CRM / Automation
+The services listed above are potential capabilities, not fixed inclusions or promised outcomes. The
+actual scope is defined during discovery and diagnosis.
+CTA: Discuss Your Project
+Source: Website Master V1.0, p. 23
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+35 / 56
+\n===== PAGE 36 =====\n09 / ENGLISH COPY
+SOLUTIONS / AM BOOST
+. دستور محل درج هستند و نباید عیناً در سایت نمایش داده شوندCTA / Text Link متن مرجع قابل اجرا؛ عنوانهای شمارهدار و برچسبهای
+04 — AM BOOST
+Find the Problem. Unlock the Growth.
+For active businesses that are operating — but not performing at their full potential.
+YOU MAY NEED THIS IF
+• Sales are below expectations.
+• Growth has slowed or plateaued.
+• Marketing activity exists but results are inconsistent.
+• Customer acquisition is weak or expensive.
+• Brand visibility is not translating into business.
+• Many activities are happening without clear priorities.
+• You are unsure where the actual growth bottleneck is.
+WHY THIS SOLUTION?
+Growth problems are rarely caused by one isolated issue. The bottleneck may exist in positioning,
+customer targeting, offer, marketing, communication, customer journey, sales support, digital
+systems — or a combination of several factors.
+WHAT CAN HAPPEN WITHOUT A CLEAR APPROACH?
+Unresolved growth problems can lead to wasted marketing spend, slower customer acquisition,
+unclear priorities, weaker competitive positioning, and increasing difficulty scaling the business.
+HOW AM BUSINESS APPROACHES IT
+Discover → Diagnose → Prioritize → Build → Execute → Measure
+POTENTIAL CAPABILITIES
+Business & Growth Strategy; Customer & Competitor Research; Marketing Strategy; Content &
+Campaigns; Lead Generation; Performance Marketing; Brand Optimization; CRM; Automation; Digital
+Optimization The services listed above are potential capabilities, not fixed inclusions or promised
+outcomes. The actual scope is defined during discovery and diagnosis.
+CTA: Discuss Your Project
+Source: Website Master V1.0, p. 24
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+36 / 56
+\n===== PAGE 37 =====\n09 / ENGLISH COPY
+SOLUTIONS / AM NEXT
+. دستور محل درج هستند و نباید عیناً در سایت نمایش داده شوندCTA / Text Link متن مرجع قابل اجرا؛ عنوانهای شمارهدار و برچسبهای
+05 — AM NEXT
+Modernize. Strengthen. Move Forward.
+For established businesses that have grown beyond some of their current systems, processes, brand
+capabilities, or digital infrastructure.
+YOU MAY NEED THIS IF
+• Your business has grown but internal systems have not kept pace.
+• Processes are too manual or inefficient.
+• Customer experience feels outdated.
+• CRM or automation is missing or underused.
+• The brand no longer reflects the level of the business.
+• Different systems and departments are disconnected.
+• You want to prepare the business for its next stage of growth.
+WHY THIS SOLUTION?
+As businesses grow, yesterday’s systems and structures may become tomorrow’s bottlenecks.
+Modernization requires more than adding technology — it requires aligning business needs,
+processes, customer experience, digital systems, and organizational priorities.
+WHAT CAN HAPPEN WITHOUT A CLEAR APPROACH?
+Operational friction, inefficient processes, inconsistent customer experience, poor use of data,
+scalability limitations, and growing competitive disadvantages may become increasingly difficult and
+expensive to resolve.
+HOW AM BUSINESS APPROACHES IT
+Assess → Prioritize → Redesign → Build → Integrate → Optimize
+POTENTIAL CAPABILITIES
+Business Transformation Advisory; Business Process Review; Brand Modernization; Digital Platforms;
+CRM Strategy & Implementation; Workflow Automation; AI Integration; Data & Dashboards; Systems
+Integration; Digital Optimization The services listed above are potential capabilities, not fixed
+inclusions or promised outcomes. The actual scope is defined during discovery and diagnosis.
+CTA: Discuss Your Project
+Source: Website Master V1.0, p. 25
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+37 / 56
+\n===== PAGE 38 =====\n09 / ENGLISH COPY
+SOLUTIONS / AM ICON
+. دستور محل درج هستند و نباید عیناً در سایت نمایش داده شوندCTA / Text Link متن مرجع قابل اجرا؛ عنوانهای شمارهدار و برچسبهای
+06 — AM ICON
+Build Your Name. Own Your Position.
+For founders, CEOs, doctors, experts, consultants, and professionals whose reputation and expertise
+can become a stronger business asset.
+YOU MAY NEED THIS IF
+• Your expertise is strong but your market visibility is weak.
+• Your online presence does not reflect your real professional level.
+• Your positioning is unclear or inconsistent.
+• You want to become more recognizable within your industry.
+• You want your personal reputation to support business growth.
+• Your content lacks a clear strategic direction.
+WHY THIS SOLUTION?
+A strong personal brand is more than social media content. It requires clear positioning, professional
+identity, consistent communication, credible content, and a deliberate strategy for building visibility
+and authority.
+WHAT CAN HAPPEN WITHOUT A CLEAR APPROACH?
+Strong expertise may remain under-recognized, opportunities may go to more visible competitors,
+communication can become inconsistent, and professional reputation may not translate into
+meaningful business value.
+HOW AM BUSINESS APPROACHES IT
+Discover → Position → Build → Communicate → Grow
+POTENTIAL CAPABILITIES
+Personal Positioning; Brand Identity; Content Strategy; Photography & Video; Thought Leadership
+Content; Social Media; PR & Communications; Digital Presence
+The services listed above are potential capabilities, not fixed inclusions or promised outcomes. The
+actual scope is defined during discovery and diagnosis.
+CTA: Discuss Your Project
+Source: Website Master V1.0, p. 26
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+38 / 56
+\n===== PAGE 39 =====\n09 / ENGLISH COPY
+SOLUTIONS / DISCOVERY
+. دستور محل درج هستند و نباید عیناً در سایت نمایش داده شوندCTA / Text Link متن مرجع قابل اجرا؛ عنوانهای شمارهدار و برچسبهای
+07 — SERVICE VS SOLUTION
+When Is a Service Enough — and When Do You Need a Solution?
+SERVICE: Clear Requirement / Specific Deliverable
+“We need a corporate website.”
+“We need professional photography.”
+“We need a brand identity.”
+SOLUTION: Business Challenge / Diagnosis / Multiple Connected Capabilities “Our sales are weak and
+we don’t know why.”
+“We want to enter Oman but don’t know how to approach the market.”
+“Our company has grown, but our systems and brand have not.”
+When the problem itself is unclear or involves several connected areas, purchasing isolated services
+may address the symptoms without resolving the underlying business issue.
+08 — HOW WE RECOMMEND
+We Diagnose Before We Prescribe.
+Selecting a Solution on the website does not automatically define the final engagement.
+We first seek to understand the business, its objectives, challenges, current position, resources, and
+priorities. Discovery and diagnosis help us determine whether the business needs one focused
+service, one of our integrated Solutions, or a different combination of capabilities.
+01 Discovery — Understand the business and objective.
+02 Diagnosis — Identify the actual challenge, opportunity, or bottleneck.
+03 Direction — Define priorities and the appropriate approach.
+04 Scope — Determine the capabilities and work required.
+05 Proposal — Present the recommended solution, scope, timeline, and commercial proposal.
+09 — QUICK SOLUTION GUIDE
+Launching a business, product, branch or market → AM Launch
+Active business with growth or performance issues → AM Boost
+Established business requiring modernization → AM Next
+Founder / CEO / Expert requiring stronger positioning → AM Icon
+Not sure? That’s exactly what Discovery is for.
+11 — FINAL CTA
+Not Sure Which Solution Fits Your Business?
+Tell us what you are trying to achieve, what is currently not working, and where you want the
+business to go. We’ll help identify the right direction.
+CTA: Find the Right Solution
+Source: Website Master V1.0, p. 27
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+39 / 56
+\n===== PAGE 40 =====\n09 / ENGLISH COPY
+WORK
+ فقط پس از تأییدEngagement Snapshots متن محافظهکارانه برای وضعیت فعلی؛ گالری واقعی و دارای مجوز شرط نمایش است. بخش
+پروژه مستند.
+01 — HERO
+WORK
+Selected Work. Real Business Context.
+A curated selection of creative work from AM Creative Studio, highlighting the quality and business
+context behind our work.
+02 — SELECTED CREATIVE WORK
+Selected Creative Work
+A selection of creative, content, photography, video, branding, and production work from AM
+Creative Studio.
+Videography / Photography / Brand & Visual Design / Content Production / Corporate & Commercial
+Creative
+04 — CONFIDENTIALITY STATEMENT
+Confidentiality Matters.
+Some client engagements are not publicly displayed due to confidentiality and commercial
+sensitivity. Relevant work may be shared during qualified business discussions where appropriate.
+05 — FINAL CTA
+Looking for Relevant Work?
+Tell us about your business and the type of work you are looking for. Where appropriate, we can
+share relevant examples during a qualified business discussion.
+CTA: Discuss Your Project
+Source: Website Master V1.0, p. 28
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+40 / 56
+\n===== PAGE 41 =====\n09 / ENGLISH COPY
+CONTACT / OVERVIEW
+. دستور محل درج هستند و نباید عیناً در سایت نمایش داده شوندCTA / Text Link متن مرجع قابل اجرا؛ عنوانهای شمارهدار و برچسبهای
+01 — HERO
+CONTACT AM BUSINESS
+Let’s Start With What Your Business Needs.
+Whether you have a defined project, a specific service requirement, or a broader business challenge,
+choose the most relevant path below and tell us what you need.
+Our team will review your request and recommend the appropriate next step.
+02 — THREE ROUTES
+Choose Your Path
+01 — Discuss Your Project
+For business challenges, growth opportunities, new initiatives, or projects where you would like AM
+Business to help identify the right direction.
+Text Link: Start a Project Discussion →
+02 — Build Your Request
+For clients who already know which services or scope they require. Build your request and our team
+will review the requirements.
+Text Link: Build Your Request →
+03 — General Contact
+For general inquiries, partnerships, introductions, or other business-related communication.
+Text Link: Contact AM Business →
+Source: Website Master V1.0, p. 29
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+41 / 56
+\n===== PAGE 42 =====\n09 / ENGLISH COPY
+CONTACT / PROJECT FORM
+.)C-04(  سند. پیشنهاد اختیاریکردن نام شرکت فقط با تأیید مالک۳۰ ترتیب و الزام فیلدها طبق صفحه
+Tell Us About Your Business
+You don’t need to know exactly which service or solution you need. Tell us what you are trying to
+achieve, improve, launch, or solve.
+Field
+Type
+Required
+Full Name
+Text
+Yes
+Company / Organization
+Text
+Yes*
+Position / Role
+Text
+No
+Email
+Email
+Yes
+Phone / WhatsApp
+Country code + phone
+Yes
+Country / Market
+Select or text
+Yes
+Website / Social Link
+URL or text
+No
+What are you trying to achieve or solve?
+Paragraph
+Yes
+What Best Describes Your Need?
+Multi-select
+No
+Preferred Engagement
+Single-select
+No
+Timeline
+Single-select
+No
+Anything Else We Should Know?
+Paragraph
+No
+Needs: New Business / Launch; Growth / Sales; Marketing; Brand / Creative; Market Entry; Digital /
+Website; CRM / Automation; AI / Technology; Business Transformation; Personal Brand; Not Sure.
+Engagement: One-Time Project; Ongoing / Monthly Support; Not Sure — Please Recommend.
+Timeline: As Soon As Possible; Within 1 Month; 1–3 Months; 3+ Months; Flexible / Not Sure.
+Button: Discuss My Project
+Success: Thank you. Your request has been received. Our team will review the information and
+contact you regarding the appropriate next step.
+ با دیگر گزینهها تداخل نداشته باشد؛ پیام موفقیت پسNot Sure  باید جداگانه تأیید شود. گزینهC-04 عالمت * در جدول: تصمیم جدید
+از ثبت واقعی.
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+42 / 56
+\n===== PAGE 43 =====\n09 / ENGLISH COPY
+CONTACT / BUILD REQUEST
+.AI Video  سند و اصالح خدمت۳۱ فرم دوم: گزینههای اصلی و مقدار/محدوده. منبع: صفحه
+Build Your Request
+Already know what you need? Select the relevant services and provide the approximate scope. Our
+team will review your request and prepare the appropriate next step.
+Step
+English labels / options
+1 — Engagement
+One-Time Project / Monthly or Ongoing Support / Not Sure
+2 — Divisions
+AM Strategy & Advisory / AM Creative Studio / AM Marketing & Growth / AM
+Digital & AI Solutions
+3 — Strategy
+Market Research; Competitor Analysis; Business Strategy; Growth Strategy;
+Market Entry; Go-to-Market; Strategic Advisory
+3 — Creative
+Brand Identity; Graphic Design; Company Profile; Photography; Videography;
+Reels; Corporate / Commercial Video; Motion Graphics; AI-Powered Video
+Production
+3 — Marketing
+Marketing Strategy; Social Media Management; Content Marketing; Campaign
+Management; Paid Advertising; Lead Generation; PR / Communications
+3 — Digital & AI
+Website; Landing Page; Digital Platform; CRM; Automation; AI Solutions;
+Dashboards / Reporting; Digital Optimization
+4 — Reels
+1 / 3 / 5 / 8 / Custom
+4 — Photography
+1 Hour / 2 Hours / Half Day / Full Day / Custom
+4 — Videography
+1 Hour / 2 Hours / Half Day / Full Day / Custom
+4 — Graphic Design
+1 / 5 / 10 / 20 / Custom
+4 — Website
+Landing Page / Up to 5 Pages / Up to 10 Pages / E-commerce / Custom
+4 — Strategy / Market Entry /
+CRM / Automation / AI
+Briefly describe what you need.
+5 — Contact
+Full Name / Company or Organization / Email / Phone or WhatsApp / Country
+or Market / Preferred Timeline / Additional Notes
+Scope / Quantity Notes
+Tell us the approximate quantity or scope you have in mind.
+Submit: Request a Proposal
+Success: Thank you. Your request has been received. Our team will review the information and
+contact you regarding the appropriate next step.
+ پسOther / Custom Request برای فرم دوم، نوع همکاری، حداقل یک خدمت و اطالعات ضروری تماس باید معتبر باشند. پیشنهاد
+از تأیید مالک. بدون قیمت.
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+43 / 56
+\n===== PAGE 44 =====\n09 / ENGLISH COPY
+CONTACT / GENERAL & CLOSING
+.)متن قابل انتشار انتهای صفحه و متن مشترک حریم خصوصی (پیشنهادی، نیازمند بررسی حقوقی
+General Contact
+Field
+Required
+Full Name
+Yes
+Company / Organization
+No
+Email
+Yes
+Phone / WhatsApp
+No
+Country
+No
+Reason for Contact
+No
+Message
+Yes
+Reason for Contact: General Inquiry / Business Partnership / Supplier or Specialist Collaboration /
+Media / PR / Other
+Button: Send Message
+Success: Thank you. Your message has been received. Our team will review it and contact you where
+appropriate.
+DIRECT CONTACT
+AM BUSINESS
+Based In: Muscat, Sultanate of Oman
+Email: info@ambusinessintl.com
+Phone & WhatsApp: +968 94 749 749
+Connect With Us: LinkedIn | Instagram
+WHAT HAPPENS NEXT?
+01 — We Review: Our team reviews your request and the information provided.
+02 — We Connect: We contact you to better understand the requirement where necessary.
+03 — We Define the Next Step: Depending on the requirement, the next step may involve discovery,
+scope definition, or a formal proposal.
+Every Business Starts From a Different Point.
+You don’t need to know exactly which service or solution you need before contacting AM Business.
+Start with the business need — we’ll help structure the next step.
+PRIVACY MICROCOPY )proposed(
+I agree to be contacted by AM Business regarding my inquiry. My information will be handled in
+accordance with the Privacy Policy.
+ و شمارههای بخش، برچسب اجرایی هستند. رضایتButton  وSuccess  به صفحه واقعی لینک شود. عبارتهایPrivacy Policy
+.بازاریابی جدا و اختیاری باشد؛ سیاست حریم خصوصی واقعی هنوز تأیید حقوقی نشده است
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+44 / 56
+\n===== PAGE 45 =====\n12A / LEAD SYSTEM
+Lead engine — scope & ownership
+. گرانقیمت الزامی نیستCRM .الزام تحویل فاز انگلیسی: ثبت واقعی، قابل بازیابی و قابل پیگیری درخواستها
+01
+Traffic
+02
+Website
+03
+Inquiry
+04
+Lead Inbox
+05
+Qualification
+06
+Proposal / Client
+Ownerمسئولیت عملیاتی
+Web designer / implementer
+.، فرم، اعتبارسنجی، ذخیره امن، اعالن، تست و تحویل مستندCTA
+AM Business / CEO
+.تأیید محتوا، دسترسی و سیاست داده؛ تعیین مسئول فروش و تأیید انتشار
+Assigned lead owner
+.بررسی روزانه، تماس، ثبت نتیجه، جلسه، پروپوزال و پیگیری
+Technical admin
+.پشتیبانگیری، رفع خطا، کنترل دسترسی، بهروزرسانی و گزارش
+LE-01انتخاب ابزار کمهزینه
+ یا فضایCRM ، — در اولویت امکانات فرمساز و پایگاه داده خود سایت؛ در صورت نبود
+امن تحت مالکیت شرکت. ایمیل تنها منبع نگهداری نباشد.
+LE-02دسترسی مالکAM  — مدیریت سایت، ثبت درخواست، ایمیل، گزارش و پشتیبان در حساب متعلق به
+؛ بدون وابستگی دائمی به حساب شخصی طراح.Business
+LE-03تعیین مسئول. — مالک پیش از تحویل یک مسئول اصلی و یک جایگزین برای درخواستهای جدید تعیین کند
+ پیشنهادی داخلی: بررسی و پاسخ اولیه در یک روز کاری؛ فقط در صورت تأیید توان عملیاتی به مشتری وعده داده شود. هیچ خریدSLA
+.یا توسعه پولی اضافی بدون تأیید هزینه اجرا نشود
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+45 / 56
+\n===== PAGE 46 =====\n12A / LEAD SYSTEM
+CTA routing matrix
+.ها به یکی از سه فرم مصوب یا صفحه محتوایی مرتبط میرسند؛ فرم جدید پراکنده ساخته نشودCTA تمام
+Origin / CTA
+Target
+Lead context
+Header / Discuss Your Project
+Contact → Project Discussion
+source page + header
+Home / Hero & Final CTA
+Contact → Project Discussion
+home + hero/final
+Home / Build Your Request
+Contact → Build Request
+home + scope
+Services / Build Your Request
+Contact → Build Request
+services + scope
+Services / final CTA
+Contact → Project Discussion
+services + final
+Solutions / AM Launch, Boost, Next, Icon
+Contact → Project Discussion
+selected_solution
+Solutions / Find the Right Solution
+Contact → Project Discussion
+solutions + discovery
+About / Final CTA
+Contact → Project Discussion
+about + final
+Work / CTA
+Contact → Project Discussion
+work + portfolio
+Contact / 3 paths
+Matching form
+project / build / general
+Explore Division / Solution
+Related section
+navigation only
+Learn More / View Work
+About / Work
+navigation only
+LE-04شناسه مسیرها
+ یا نمایشAnchor  شناسه ثابت تعریف شود؛CTA  — برای هر فرم شناسه پایدار و برای هر
+شرطی مطابق امکانات قالب.
+LE-05ثبت زمینهUTM  وsource_page، cta_id، selected_solution، language ، — در صورت پشتیبانی
+ ثبت شوند؛ نبود زمینه نباید ثبت را مسدود کند.URL بدون اطالعات شخصی در
+LE-06کنترل دسترسی
+ چسبان عنوان فرم راHeader  — هر مسیر در هر زبان از دسکتاپ و موبایل آزمایش شود؛
+نپوشاند.
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+46 / 56
+\n===== PAGE 47 =====\n12A / LEAD SYSTEM
+Submission & data contract
+.. نام فیلدهای داخلی ثابت و مستقل از زبان باشدCRM مشخصات مشترک سه فرم، برای اتصال به صندوق درخواست یا
+Data key
+Value / rule
+lead_id
+Unique, server-generated; e.g. AM-2027-0001 )illustrative(
+created_at
+Server timestamp + timezone
+form_type
+project_discussion / build_request / general_contact
+language
+en / ar / fa
+full_name / email / phone
+Validated; optional where specified; phone country code
+company / role / market
+As per form; pre-launch option
+objective / message
+Text, sanitized; no sensitive information requested
+need / engagement / timeline
+Selections, if applicable
+divisions / services / scope
+Build Request selections + quantity notes
+source_page / cta_id / solution
+Context where supported
+utm_source / medium / campaign
+Where available, no personal data
+privacy_version / consent_at
+Record notice version and consent as applicable
+status / assigned_to / next_action
+Internal fields; initially New
+last_contact / outcome / value
+Internal sales follow-up; no public pricing
+LE-07اعتبارسنجی سمت سرور
+ — فیلدهای الزم، قالب ایمیل و شماره، طول متن، ضداسپم و پاکسازی ورودی؛ داده
+فقط به افراد مجاز نمایش داده شود.
+LE-08ارسال اتمیک و بازیابی
+، پیام موفقیت و اعالن ارسال شود؛ در شکست ذخیرهlead_id  — پس از ثبت موفق
+هیچ پیام موفقیتی نشان داده نشود. تکرار کلیک کنترل شود.
+نمونه شناسه و کلیدهای داده پیشنهادی هستند؛ پیادهسازی با امکانات قالب تطبیق یابد، اما نوع فرم، اطالعات الزم، زمان و قابلیت
+بازیابی الزامی است.
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+47 / 56
+\n===== PAGE 48 =====\n12A / LEAD SYSTEM
+Inbox, notification & confirmation
+.نمونه اجرایی برای پیامهای انگلیسی و کنترل دریافت. پس از قفل انگلیسی معادل عربی و فارسی ساخته شود
+INTERNAL EMAIL / EXAMPLE — NOT PUBLIC
+[AM Business] New Project Inquiry — AM-2027-0001
+Form: Project Discussion   |   Language: EN
+Source: Home / Hero   |   Solution: AM Launch
+Received: [timestamp]   |   Status: New
+Open secure lead record →
+Assign owner and set next action.
+CUSTOMER / SUCCESS — PROPOSED
+Thank you. Your request has been received.
+Our team will review the information and contact you regarding the appropriate next step.
+Reference: [lead_id]
+For direct inquiries: info@ambusinessintl.com
+LE-09اعالن داخلی
+ — اعالن به صندوق کاری تأییدشده ارسال شود؛ لینک رکورد امن یا اطالعات حداقلی، بدون ارسال
+جزئیات محرمانه به گیرنده غیرمجاز.
+LE-10تأیید مشتری
+ — پیام موفقیت متن مصوب، شناسه در صورت امکان؛ ایمیل رسید خودکار در صورت پشتیبانی
+و تأیید مالک؛ بدون وعده قطعی زمان پاسخ یا پروپوزال.
+LE-11خطا و توقف ارسالWe couldn’t submit your request. Please try again, or“ : — متن پیشنهادی
+.” داده حفظ شود و تالش مجدد ثبت تکراری نسازد.contact us directly
+LE-12کنترل اعالن
+ — عدم دریافت ایمیل مانع بازیابی رکورد نشود؛ خطای اعالن در پنل ثبت و برای مسئول فنی قابل
+پیگیری باشد.
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+48 / 56
+\n===== PAGE 49 =====\n12A / LEAD SYSTEM
+Lead pipeline — daily operation
+.AM Business فرایند داخلی برای استفاده واقعی از درخواستها؛ نمونه فرضی، نه گزارش عملکرد
+01
+New
+02
+In Review
+03
+Contacted
+04
+Discovery /
+Scope
+05
+Proposal
+06
+Won / Lost
+Stageاقدام و شرط انتقال
+New
+.درخواست ثبتشده؛ مسئول مشخص و زمان بررسی تعیین شود
+In Review
+.اعتبار تماس، بازار، مسئله، تناسب خدمت و فوریت بررسی شود
+Contacted
+.اولین تماس ثبت شده؛ اگر پاسخ نبود اقدام بعدی تعیین شود
+Discovery / Scope
+. مسیر مشارکت/عمومی جدا شودGeneral نیاز و خروجی مورد انتظار روشن؛ برای
+Proposal
+.نسخه، شماره، تاریخ ارسال، تاریخ انقضا و پیگیری پروپوزال ثبت شود
+Won / Lost
+.نتیجه واقعی، ارزش قرارداد یا علت عدم موفقیت ثبت شود؛ بدون ادعای خودکار
+ILLUSTRATIVE LEAD INBOX — FAKE DATA
+ID
+Route
+Interest
+Status
+Next action
+AM-001
+Project
+AM Launch
+New
+Assign
+AM-002
+Build
+Creative
+Contacted
+Confirm scope
+AM-003
+General
+Partnership
+In Review
+Review
+LE-13فهرست روزانه
+ و پیگیریهای موعددار را بررسی کند؛ فیلتر نوع فرم، وضعیت، تاریخ وNew  — مسئول روزانه
+ در صورت پشتیبانی.CSV مسئول و خروجی
+LE-14معیار واجد شرایط
+ — مشتری با تماس معتبر، نیاز مشخص یا فرصت واقعی و تناسب با توانمندی شرکت؛
+ غیرتجاری از لید فروش جدا شود.General
+ روز کاری و سپس تصمیم مسئول. بازاریابی انبوه۳ پیشنهاد پیگیری داخلی: اولین تماس در یک روز کاری؛ اگر پاسخ نداد، یک پیگیری در
+بدون رضایت مجاز نیست.
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+49 / 56
+\n===== PAGE 50 =====\n12A / LEAD SYSTEM
+Measurement — event specification
+.هدف: شناخت کانال مؤثر و محل ریزش، نه صرفاً شمارش بازدید. ابزار تحلیلی در صورت تأیید مالک و رعایت حریم خصوصی
+Event
+When / parameters
+page_view
+Page, language, source/UTM )where permitted(
+cta_click
+cta_id, page, destination, solution
+form_start
+First interaction, form_type
+form_step
+Build step number; no field content
+form_error
+Generic error category, form_type; no contact values
+form_submit_success
+Only after server save; form_type, deduped event
+qualified_lead
+CRM/manual, valid commercial lead
+discovery_booked
+Confirmed meeting, internal CRM
+proposal_sent
+Proposal actually sent, internal CRM
+contract_won
+Signed/confirmed contract, internal CRM
+LE-15
+Analytics — در صورت مجاز و تأیید مالک، ابزار تحلیل کمهزینه تنظیم شود؛ رویدادها یکبار ثبت شوند؛ فرم
+ محسوب نشود.Conversion خالی یا خطا
+LE-16حریم خصوصی
+ قابل شناسایی و جزئیات مشتری به ابزارlead_id ، — نام، ایمیل، شماره، متن درخواست
+ مطابق سیاست واقعی.Consent/Retention  ارسال نشود؛ تنظیمAnalytics
+LE-17انتساب
+ ثبت شود؛ کانال نامشخصLinkedIn/Instagram/Google  کمپینهایUTM  — در صورت امکان
+ گزارش شود.Unknown بهعنوان
+/?ambusinessintl.com :)نمونه لینک کمپین (پس از انتشار و تأیید مسیر واقعی
+. هیچ نام یا ایمیل در پارامترها قرارutm_source=linkedin&utm_medium=social&utm_campaign=am_launch
+.نگیرد
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+50 / 56
+\n===== PAGE 51 =====\n12A / LEAD SYSTEM
+Management dashboard — KPI
+definitions
+.نمونه داشبورد برای مدیر، با داده فرضی یک دوره؛ اهداف واقعی بعد از ثبت خط مبنا تعیین شوند
+1,000
+Website sessions
+40
+Form starts
+20
+Valid inquiries
+2
+Won contracts
+Metric
+Calculation / illustrative result
+CTA click rate
+CTA-click sessions / sessions; example 80 / 1,000 = 8%
+Form completion
+Successful submissions / form starts; 20 / 40 = 50%
+Website inquiry conversion
+Valid inquiries / sessions; 20 / 1,000 = 2%
+Qualified lead rate
+Qualified commercial leads / valid commercial inquiries; 10 / 20 = 50%
+Discovery rate
+Confirmed meetings / qualified leads; 6 / 10 = 60%
+Proposal rate
+Proposals sent / qualified leads; 4 / 10 = 40%
+Win rate
+Won / proposals sent )matched cohort(; 2 / 4 = 50%
+Website-attributed revenue
+Sum of confirmed attributable contract values; actual OMR from internal records
+LE-18گزارش ماهانه
+ — بازدید، درخواست، لید واجد شرایط، جلسه، پروپوزال، قرارداد و درآمد؛ به تفکیک کانال، نوع فرم
+و زبان در صورت وجود داده.
+LE-19کنترل تعریف
+؛ اعداد فرضی اینN/A  — آمار به تفکیک دوره/گروه ورودی و با حذف ارسال تکراری؛ در مخرج صفر
+صفحه به سایت منتقل نشوند.
+CRM  جدول امن فروش باشد. توسعه داشبورد اختصاصی یا اتصال+ این داشبورد در نسخه اول میتواند گزارش ساده از پنل فرم
+پیشرفته فقط با تأیید مالک.
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+51 / 56
+\n===== PAGE 52 =====\n12A / LEAD SYSTEM
+End-to-end acceptance tests
+.آزمونها باید با داده تست مشخص، روی نسخه انگلیسی و سپس تکرار در دو زبان دیگر انجام شوند
+LE-Q01
+Project form، اطالعات معتبر وAM Launch/Not Sure  وارد فرم اول شوید؛ نیازHeader  یاHero  — از
+رضایت؛ رکورد با نوع درست، اعالن و پیام موفقیت.
+LE-Q02
+Build Request داده را حفظ کند یاBack/Continue  مقدار انتخاب کنید؛+  — دو دپارتمان و چند خدمت
+نسخه تکصفحهای ساده درست عمل کند؛ ارسال بدون قیمت.
+LE-Q03
+General Contact
+. و اعالن صحیحGeneral  — نام، ایمیل و پیام؛ فیلدهای غیرضروری اختیاری؛ ثبت مسیر
+LE-Q04
+Negative tests
+، — ایمیل نامعتبر، فیلد الزم خالی، بدون رضایت الزم، قطع ارتباط و دوبار کلیک؛ خطا روشن
+بدون موفقیت جعلی و بدون رکورد تکراری.
+LE-Q05
+Source & privacy در صورت پشتیبانی ثبت؛ ابزار تحلیل بدون داده شخصی؛solution  وUTM — 
+.دسترسی غیرمجاز به رکورد ممکن نباشد
+LE-Q06
+Recovery — پس از ثبت، جستوجو/بازیابی رکورد و خروجی امن؛ از دست رفتن اعالن ایمیلی باعث از دست
+رفتن لید نشود.
+LE-Q07
+Operational handover پیش ببرد؛Proposal  وContacted  — مسئول فروش یک لید تست را تا
+وضعیت و اقدام بعدی ثبت شود.
+شماره رکوردهای تست: ...........................................................
+صندوق دریافت / پنل ثبت: ........................................................
+نام مسئول فروش و مسئول فنی: ...................................................
+نتیجه: قبول / رد    تاریخ و امضا: .............................................
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+52 / 56
+\n===== PAGE 53 =====\n13 / RELEASE CONTROL
+One controlled revision — release
+gates
+.ترتیب اجرا قطعی: ابتدا انگلیسی، سپس عربی و فارسی. یک بسته اصالحات یکپارچه، با تست و ثبت اختالفات
+Gate
+Deliverable / شرط عبور
+GATE A — English
+.شش صفحه، استایل، عکسها، متن انگلیسی، سه مسیر فرم، سیستم ثبت و تست؛ مالک تمام موارد را تأیید کند
+GATE B —
+Localization
+، فونت، مسیرها، فرمها و پیامهای خطا و موفقیت؛ هیچ تغییرAR/FA، RTL پس از قفل انگلیسی، ترجمه تخصصی
+استراتژیک جدید.
+GATE C — Publish تأیید حقوقی، تست موبایل، دسترسی مالک، نمونهکارهای مجاز وHTTPS، SEO، Privacy/Terms ،دامنه رسمی
+.placeholder/حذف دمو
+REL-01تصمیمات محدود باقیمانده
+ — پیش از اجرا: کد رنگ دقیق از فایل برند، مجوز تصاویر، پذیرش گزینه پیش از
+، ابزار ذخیره درخواست و مسئول فروش؛ مالک همان ابتدای دور اصالح یکجا تأیید کند.Other/تأسیس
+REL-02هزینه و محدودیت
+ — طراح موارد فنی خارج از امکانات قالب را در یک فهرست با جایگزین کمهزینه و هزینه
+احتمالی اعالم کند؛ بدون حذف عملکرد اصلی.
+REL-03تحویل یکپارچه،، گزارش چکلیست، ویدئو/تصویر آزمون فرمها، فایل تصاویر وبEN  — لینک پیشنمایش
+ فقط پس از تأیید انگلیسی.AR/FA دسترسی و راهنمای پیگیری؛ نسخه
+REL-04ثبت مغایرت
+ — هر مورد انجامنشده با کد اصالح، علت، راه جایگزین و پذیرش مالک ثبت شود؛ تیک بدون اجرای
+واقعی ممنوع.
+تأیید نهایی انگلیسی: ..............................................
+تأیید نهایی عربی و فارسی: ........................................
+مجوز انتشار: ..............................................
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+53 / 56
+\n===== PAGE 54 =====\n10 / LOCALIZATION
+English first. Arabic & Persian next.
+.ترجمه بعد از قفل نسخه انگلیسی؛ زبانها نباید سه سایت با محتوای متفاوت باشند
+L-01قفل انگلیسی
+ — مالک شش صفحه و متنها را تأیید کند؛ اصالحات محتوایی پیشنهادی با تصمیم صریح ثبت
+شوند.
+L-02ترجمه تخصصی عربی
+ بدونAM ؛ نام برند و راهکارهایGCC  — ترجمه رسمی و طبیعی متناسب با عمان و
+ترجمه نام تجاری، معادل توضیحی در متن.
+L-03ترجمه تخصصی فارسی.CTA  — فارسی روان و رسمی، نه ترجمه کلمهبهکلمه؛ معادل ثابت برای نام دستهها و
+L-04 و فونتRTL — منو، ترتیب ستون، فلش، کارت، فرم، جدول، اعداد و لینکها در فارسی/عربی درست باشند؛
+ باقی بمانند.LTR  و شماره تلفنURL ،ایمیل
+L-05 و تغییر زبانSEO
+، ترجمهشدهmeta description  وtitle ، مستقل هر زبان در صورت امکان قالبURL — 
+. درست؛ تغییر زبان در همان صفحه و حفظ انتخابcanonical  متقابل وhreflang
+L-06تست هر سه زبان
+ در هرTerms  وPrivacy ، — تمام لینکها، برچسبها، انتخابها، خطاها، پیام موفقیت
+زبان کنترل شوند. نسخه ناقص عمومی نشود.
+Englishالعربية
+فارسی
+Homeالرئيسية
+خانه
+Aboutمن نحن
+درباره ما
+Servicesالخدمات
+خدمات
+Solutionsالحلول
+راهکارها
+Workأعمالنا
+نمونهکارها
+Contactتواصل معنا
+تماس با ما
+Discuss Your Projectناقش مشروعك معنا
+درباره پروژهتان گفتگو کنیم
+Build Your Requestحدّد طلبك
+درخواست خود را تنظیم کنید
+General Contactتواصل عام
+ارتباط عمومی
+معادلهای جدول پیشنویس اصطالحاتاند، نه ترجمه نهایی سهزبانه. پس از تأیید نسخه انگلیسی، متن کامل فارسی و عربی باید
+بازبینی و تأیید شود.
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+54 / 56
+\n===== PAGE 55 =====\n11 / QA
+Acceptance checklist — launch gate
+.طراح و مالک باید نتیجه هر آزمون را ثبت کنند. تیک بهمعنای اجرای واقعی آزمون است
+QA-01منو و مسیرها
+ در دسکتاپ و موبایل تستSocial ، سه فرم، فوتر وCTA، Explore  — شش منو، لوگو، همه
+شوند.
+QA-02موبایل. و تبلت و دسکتاپ، متن، تصویر، منو، فرم و اسکرول بدون برش و سرریزpx 430 / 390 / 360  — در
+QA-03فرمها
+ قابل بازیابی و ایمیلCRM/ — هر سه فرم با داده تست مشخص ارسال شوند؛ درخواست واقعاً در پایگاه
+رسمی دریافت شود؛ خطا و ارسال تکراری کنترل شود.
+QA-04امنیت و حریم خصوصی
+، دسترسی محدود به داده، ضداسپم، نگهداری امن، پشتیبانگیری وHTTPS — 
+.سیاست حذف/نگهداری مشخص؛ متن حقوقی با مالک/مشاور بررسی شود
+QA-05سئو و سرعت
+ و انتقالalt، sitemap، robots، canonical ، منطقیH1  — عنوان و توضیح هر صفحه، یک
+دامنه نهایی؛ نسخه دمو از ایندکس عمومی خارج باشد. تست سرعت واقعی موبایل و دسکتاپ.
+QA-06داراییها
+، لینک خراب، ادعای غیرمستند یا قیمتPlaceholder  — لوگو، تصاویر و نمونهکار دارای مجوز؛ هیچ
+عمومی باقی نماند.
+QA-07زبانها
+، ترجمه فرم و خطا، لینکها و اطالعات تماس تستRTL  — انگلیسی تأیید؛ سپس عربی و فارسی تأیید؛
+شوند.
+QA-08تحویل، — دسترسی دامنه/هاست و مدیریت سایت در اختیار مالک؛ پیشنمایش، گزارش تست، فایل رسانهها
+تغییرات و روش بازیابی/مدیریت درخواستها تحویل شود.
+تأیید نهایی انتشار فقط بعد از اجرای این آزمونها. این سند تأیید عملکرد فنی سایت یا انطباق حقوقی محسوب نمیشود.
+نام مجری: ........................................... تاریخ: ...........................
+تأیید نسخه انگلیسی توسط مالک: ................................................
+تأیید عربی و فارسی و مجوز انتشار: ................................................
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+55 / 56
+\n===== PAGE 56 =====\n12 / OPERATIONS
+Lead management & sign-off
+. همین سند آمدهاند12A خالصه عملیاتی؛ جزئیات اجرایی، مدل داده، شاخصها و تستها در بخش
+VISITOR → LEAD → CLIENT
+01
+Website
+Google / Social
+02
+Inquiry
+Project / Build /
+General
+03
+Review
+Qualification
+04
+Proposal
+Discovery /
+Scope
+05
+Client
+Contract
+OP-01ثبت داده
+ — نوع فرم، شناسه در صورت امکان، تاریخ، زبان، اطالعات تماس، نیاز، خدمات/حجم، رضایت و
+ پیشنهادی.CTA وضعیت پیگیری؛ منبع
+OP-02فرایند پاسخ.New → In Review → Contacted → Discovery/Scope → Proposal → Won/Lost — 
+.مسئول پیگیری و زمان پاسخ داخلی مشخص شود؛ وعده عمومی فقط در صورت توان واقعی
+OP-03اندازهگیری
+، شروع و تکمیل فرم، درخواستCTA  — در صورت پشتیبانی و رعایت حریم خصوصی: بازدید، کلیک
+معتبر، جلسه، پروپوزال، قرارداد و درآمد منتسب به سایت.
+OP-04تحویل کنترلشده
+ — مجری فهرست موارد اجراشده/عدم امکان قالب و راهحل جایگزین را به مالک بدهد؛
+اصالحات جدید بدون تأیید اضافه نشوند.
+Oct 2026 )۳۸ 16  مورخ1.0 ، نسخهAM Business Website FINAL Visual NoCode Designer Handoff FA :منابع
+ صفحه)؛ عکسهای ارسالی از نسخه دمو؛ تصمیم مالک۱۶( AM Business Company Profile 2027 Highest Quality صفحه)؛
+درباره تصویر بنیانگذار. تغییرات پیشنهادی در متن مشخص شدهاند.
+لینک نسخه دمو:
+https://am-business-demo.ashkanmasoumian.com/
+:Company Profile دامنه رسمی مندرج در
+ambusinessintl.com
+AM BUSINESS / WEBSITE EXECUTION
+REV 1.2 | 08 DEC 2026
+DESIGNER HANDOFF • INTERNAL
+56 / 56
