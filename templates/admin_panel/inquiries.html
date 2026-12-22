@@ -6,6 +6,7 @@
     <div class="card-header">
         <h3>{% tr "Inquiry Inbox" "صندوق درخواستها" "صندوق الطلبات" %} <span class="badge badge-accent">{{ total_count }}</span></h3>
         <form method="get" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <input type="search" name="q" class="form-control" style="width:180px" value="{{ search_query }}" placeholder="{% tr 'Search ID, name, email, company' 'جستجو: شناسه، نام، ایمیل، شرکت' 'بحث: المعرّف، الاسم، البريد، الشركة' %}">
             <select name="status" class="form-control" style="width:auto" onchange="this.form.submit()">
                 <option value="">{% tr "All statuses" "همه وضعیتها" "كل الحالات" %}</option>
                 {% for value, label in status_choices %}
@@ -18,8 +19,17 @@
                 <option value="{{ value }}" {% if form_filter == value %}selected{% endif %}>{{ label }}</option>
                 {% endfor %}
             </select>
+            <input type="text" name="owner" class="form-control" style="width:140px" value="{{ owner_filter }}" placeholder="{% tr 'Owner' 'مسئول' 'المسؤول' %}">
+            <input type="date" name="from" class="form-control" style="width:auto" value="{{ date_from }}">
+            <input type="date" name="to" class="form-control" style="width:auto" value="{{ date_to }}">
             <button type="submit" class="btn btn-outline btn-sm">{% tr "Filter" "فیلتر" "تصفية" %}</button>
+            <a class="btn btn-outline btn-sm" href="?export=csv&q={{ search_query|urlencode }}&status={{ status_filter }}&form={{ form_filter }}&owner={{ owner_filter }}&from={{ date_from }}&to={{ date_to }}">{% tr "Export CSV" "خروجی CSV" "تصدير CSV" %}</a>
         </form>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 14px">
+        {% for value, label, count in status_counts %}
+        <a href="?status={{ value }}" class="badge {% if status_filter == value %}badge-success{% else %}badge-info{% endif %}" style="text-decoration:none">{{ label }}: {{ count }}</a>
+        {% endfor %}
     </div>
     <div class="table-wrapper">
         <table>

@@ -40,10 +40,9 @@
         <div class="am-steps">
             {% for situation in situations %}
             <article class="am-step">
-                <span class="am-card__index">{{ situation.solution }}</span>
                 <h3 class="am-step__title">{{ situation.line }}</h3>
                 <p class="am-step__text">{{ situation.detail }}</p>
-                <a href="#{{ situation.anchor }}" class="am-textlink">{% tr "Explore" "مشاهده" "استكشف" %} &rarr;</a>
+                <a href="#{{ situation.anchor }}" class="am-textlink">{% tr "Explore" "مشاهده" "استكشف" %}</a>
             </article>
             {% endfor %}
         </div>
@@ -54,10 +53,18 @@
 {% for solution in solutions %}
 <section class="am-section {% cycle 'am-surface-darker' 'am-surface-deep am-section--ruled' %}" id="solution-{{ solution.key }}">
     <div class="container am-section-inner">
-        <div class="am-section-head">
-            <span class="am-eyebrow">{{ solution.num }} — {{ solution.name }}</span>
-            <h2 class="am-section-title am-section-title--wide">{{ solution.tagline }}</h2>
-            <p class="am-section-subtitle">{{ solution.intro }}</p>
+        <div class="am-solution-detail__head">
+            <div class="am-solution-detail__media">
+                {% if solution.key == "launch" %}<img src="{% static 'frontend/images/rev14/as07.webp' %}" alt="{{ solution.name }}" loading="lazy" width="960" height="720">
+                {% elif solution.key == "boost" %}<img src="{% static 'frontend/images/rev14/as08.webp' %}" alt="{{ solution.name }}" loading="lazy" width="960" height="720">
+                {% elif solution.key == "next" %}<img src="{% static 'frontend/images/rev14/as09.webp' %}" alt="{{ solution.name }}" loading="lazy" width="960" height="720">
+                {% else %}<img src="{% static 'frontend/images/rev14/as10.webp' %}" alt="{{ solution.name }}" loading="lazy" width="960" height="720">{% endif %}
+            </div>
+            <div class="am-section-head">
+                <span class="am-eyebrow">{{ solution.name }}</span>
+                <h2 class="am-section-title am-section-title--wide">{{ solution.tagline }}</h2>
+                <p class="am-section-subtitle">{{ solution.intro }}</p>
+            </div>
         </div>
 
         <!-- You may need this if -->
@@ -93,20 +100,19 @@
         <!-- Potential capabilities -->
         <div class="am-mt-3">
             <p class="am-section-subheading">{{ label_caps }}</p>
-            <ul class="am-tags">
-                {% for cap in solution.caps %}<li class="am-tag">{{ cap }}</li>{% endfor %}
+            <ul class="am-service-list am-service-list--inline">
+                {% for cap in solution.caps %}<li>{{ cap }}</li>{% endfor %}
             </ul>
         </div>
 
         <div class="am-note am-mt-3">
-            <div class="am-note__icon">i</div>
             <div>
                 <p class="am-note__text">{{ scope_disclaimer }}</p>
             </div>
         </div>
 
         <div class="am-mt-3">
-            <a href="{% url 'frontend_contact' %}#project-discussion" class="am-btn am-btn--outline">{{ btn_discuss }}</a>
+            <a href="{% url 'frontend_contact' %}?cta=solutions-{{ solution.key }}&solution={{ solution.key }}#project-discussion" class="am-btn am-btn--outline">{{ btn_discuss }}</a>
         </div>
     </div>
 </section>
@@ -156,7 +162,7 @@
             {% endfor %}
         </div>
         <div class="am-mt-3">
-            <a href="{% url 'frontend_contact' %}#project-discussion" class="am-btn am-btn--gold">{{ btn_find_solution }}</a>
+            <a href="{% url 'frontend_contact' %}?cta=solutions-discovery#project-discussion" class="am-btn am-btn--gold">{{ btn_find_solution }}</a>
         </div>
     </div>
 </section>
@@ -172,7 +178,7 @@
             {% for row in guide_rows %}
             <div class="am-guide__row">
                 <span class="am-guide__from">{{ row.from_text }}</span>
-                <span class="am-guide__to">{{ row.to }} &rarr;</span>
+                <a href="#{{ row.anchor }}" class="am-guide__to">{{ row.to }} &rarr;</a>
             </div>
             {% endfor %}
         </div>
@@ -183,6 +189,6 @@
 <!-- ══════════════ 11 — FINAL CTA (section 10 is internal-only) ══════════════ -->
 {% txt "solutions.cta_title" as sol_cta_title %}
 {% txt "solutions.cta_text" as sol_cta_text %}
-{% include "frontend/partials/_cta.html" with cta_title=sol_cta_title cta_text=sol_cta_text cta_button=btn_find_solution %}
+{% include "frontend/partials/_cta.html" with cta_title=sol_cta_title cta_text=sol_cta_text cta_button=btn_find_solution cta_id="solutions-final" %}
 
 {% endblock %}

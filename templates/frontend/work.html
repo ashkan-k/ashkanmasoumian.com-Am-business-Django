@@ -1,78 +1,111 @@
 {% extends "frontend/base.html" %}
 {% load static i18n_custom %}
 
-{% block body_class %}am-page-work{% endblock %}
+{% block body_class %}am-page-work has-mobile-bar{% endblock %}
 
 {% block content %}
-{% txt "work.gallery_categories" as gallery_categories %}
 {% txt "work.snapshot_labels" as snapshot_labels %}
-{% txt "common.btn_discuss" as btn_discuss %}
 
-<!-- ══════════════ 01 — HERO ══════════════ -->
 <section class="am-hero am-hero--compact">
     <div class="container am-section-inner">
         <div class="am-hero__inner">
             <span class="am-hero__eyebrow">{% txt "work.hero_eyebrow" %}</span>
             <h1 class="am-hero__title">{% txt "work.hero_title" %}</h1>
-            <p class="am-lead" style="max-width:860px;margin-top:1.5rem;">{% txt "work.hero_p1" %}</p>
-            <p class="am-lead" style="max-width:860px;">{% txt "work.hero_p2" %}</p>
+            <p class="am-lead" style="max-width:880px;margin-top:1.5rem;">{% txt "work.hero_p1" %}</p>
+            <p class="am-lead" style="max-width:880px;">{% tr "Relevant examples may be shared where appropriate." "نمونه‌های مرتبط در صورت لزوم به اشتراک گذاشته می‌شوند." "يمكن مشاركة الأمثلة ذات الصلة عند الاقتضاء." %}</p>
+            <div class="am-hero__actions">
+                <a href="/contact/?cta=work-portfolio#project-discussion" class="am-btn am-btn--gold">{% txt "common.btn_discuss" %}</a>
+                <a href="/connect/" class="am-btn am-btn--outline">{% txt "work.connect_cta" %}</a>
+            </div>
         </div>
     </div>
 </section>
 
-<!-- ══════════════ 02 — SELECTED CREATIVE WORK ══════════════ -->
-<section class="am-section am-surface-deep am-section--ruled" id="selected-work">
+<section class="am-section am-surface-deep am-section--ruled" id="explore-divisions">
     <div class="container am-section-inner">
         <div class="am-section-head">
-            <span class="am-eyebrow">{% tr "AM Creative Studio" "استودیو خلاقیت ای ام" "استوديو إي إم الإبداعي" %}</span>
+            <span class="am-eyebrow">{% tr "Portfolio" "نمونه‌کارها" "الأعمال" %}</span>
+            <h2 class="am-section-title am-section-title--wide">{% txt "work.divisions_title" %}</h2>
+        </div>
+        <div class="am-connect-divisions am-work-divisions">
+            {% for d in divisions %}
+            <article class="am-connect-division">
+                <div class="am-connect-division__media">
+                    <img src="{% static 'frontend/images/rev14/' %}{{ d.image }}" alt="{{ d.name }}" loading="lazy" width="960" height="1200">
+                </div>
+                <div class="am-connect-division__body">
+                    <h3 class="am-connect-division__title">{{ d.name }}</h3>
+                    <p class="am-connect-division__text">{{ d.desc }}</p>
+                    <div class="am-connect-division__actions">
+                        <a class="am-textlink" href="{{ d.url_div }}">{% txt "work.view_projects" %} &rarr;</a>
+                        <a class="am-textlink" href="{{ d.url_services }}">{% tr "Explore Services" "مشاهده خدمات" "استكشف الخدمات" %} &rarr;</a>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="am-section am-surface-darker" id="selected-work">
+    <div class="container am-section-inner">
+        <div class="am-section-head">
+            <span class="am-eyebrow">{% tr "Selected Work" "نمونه‌کارهای منتخب" "أعمال مختارة" %}</span>
             <h2 class="am-section-title am-section-title--wide">{% txt "work.gallery_title" %}</h2>
             <p class="am-section-subtitle">{% txt "work.gallery_intro" %}</p>
         </div>
 
-        <ul class="am-tags">
-            {% for category in gallery_categories %}<li class="am-tag">{{ category }}</li>{% endfor %}
-        </ul>
+        <nav class="am-filter-bar" aria-label="{% txt 'work.filter_label' %}">
+            <a class="am-filter{% if not active_division %} is-active{% endif %}" href="/work/"{% if not active_division %} aria-current="page"{% endif %}>{% txt "common.all" %} ({{ all_work_count }})</a>
+            {% for d in divisions %}
+            <a class="am-filter{% if active_division == d.key %} is-active{% endif %}" href="{{ d.url_div }}"{% if active_division == d.key %} aria-current="page"{% endif %}>{{ d.name }} ({{ d.count }})</a>
+            {% endfor %}
+        </nav>
 
         {% if work_items %}
         <div class="am-work-grid am-mt-3">
             {% for item in work_items %}
-            <article class="am-work-tile">
+            <article class="am-work-tile" id="work-{{ item.pk }}">
                 {% if item.image %}
                 {% tget item "alt" as work_alt %}{% tget item "title" as work_title %}
-                <div class="am-work-tile__media">
-                    <img src="{{ item.image.url }}" alt="{{ work_alt|default:work_title|default:'Selected AM Creative Studio work' }}" loading="lazy">
+                <div class="am-work-tile__media am-work-tile__media--wide">
+                    <img src="{{ item.image.url }}" alt="{{ work_alt|default:work_title|default:'Selected AM Business work' }}" loading="lazy" width="1200" height="675">
+                    <span class="am-work-type-badge">{% tget item "project_type_label" %}</span>
                 </div>
                 {% else %}
                 <div class="am-work-tile__placeholder">{% txt "work.placeholder" %}</div>
                 {% endif %}
-                <div class="am-work-tile__bar">
+                <div class="am-work-tile__body">
                     <span class="am-work-tile__label">{% tget item "category_label" %}</span>
-                    {% tget item "title" as work_title %}
-                    {% if work_title %}<span class="am-work-tile__label" style="color:var(--am-gold);font-weight:600;text-transform:none;letter-spacing:0;">{{ work_title }}</span>{% endif %}
+                    <h3 class="am-work-tile__title">{% tget item "title" %}</h3>
+                    <p class="am-work-tile__text">{% tget item "description" %}</p>
+                    <div class="am-work-tile__actions">
+                        {% if item.video_url %}
+                        <a class="am-textlink js-play-video" href="{{ item.video_url }}" target="_blank" rel="noopener">{% tr "Play" "پخش" "تشغيل" %} &rarr;</a>
+                        {% elif item.external_link %}
+                        <a class="am-textlink" href="{{ item.external_link }}" target="_blank" rel="noopener">{% txt "common.view" %} &rarr;</a>
+                        {% else %}
+                        <a class="am-textlink" href="/contact/?cta=work-discuss#project-discussion">{% txt "common.btn_discuss" %} &rarr;</a>
+                        {% endif %}
+                    </div>
                 </div>
             </article>
             {% endfor %}
         </div>
         {% else %}
-        <div class="am-note am-mt-3">
-            <div class="am-note__icon">i</div>
-            <div>
-                <p class="am-note__title">{% txt "work.gallery_title" %}</p>
-                <p class="am-note__text">{% txt "work.gallery_empty" %}</p>
-            </div>
+        <div class="am-empty-state am-mt-3">
+            <p>{% txt "work.gallery_empty" %}</p>
+            <a href="/contact/?cta=work-empty#project-discussion" class="am-btn am-btn--gold">{% txt "work.empty_cta" %}</a>
         </div>
         {% endif %}
     </div>
 </section>
 
-<!-- ══════════════ 03 — VERIFIED ENGAGEMENT SNAPSHOTS (CONDITIONAL) ══════════════
-     Per the handoff this whole section is hidden unless genuine, approved
-     engagements exist. No placeholder projects, labels or metrics.        -->
 {% if snapshots %}
-<section class="am-section am-surface-darker" id="engagement-snapshots">
+<section class="am-section am-surface-deep am-section--ruled" id="engagement-snapshots">
     <div class="container am-section-inner">
         <div class="am-section-head">
-            <span class="am-eyebrow">{% tr "Verified Engagements" "همکاریهای تأییدشده" "تعاقدات معتمدة" %}</span>
+            <span class="am-eyebrow">{% tr "Verified Engagements" "همکاری‌های تأییدشده" "تعاقدات معتمدة" %}</span>
             <h2 class="am-section-title am-section-title--wide">{% txt "work.snapshots_title" %}</h2>
             <p class="am-section-subtitle">{% txt "work.snapshots_intro" %}</p>
         </div>
@@ -99,22 +132,17 @@
 </section>
 {% endif %}
 
-<!-- ══════════════ 04 — CONFIDENTIALITY STATEMENT ══════════════ -->
 <section class="am-section am-surface-deep am-section--ruled" id="confidentiality">
-    <div class="container am-section-inner">
-        <div class="am-note">
-            <div class="am-note__icon">&#128274;</div>
-            <div>
-                <h2 class="am-note__title">{% txt "work.confidential_title" %}</h2>
-                <p class="am-note__text">{% txt "work.confidential_text" %}</p>
+    <div class="container am-section-inner" style="max-width:960px;">
+        <div class="am-form-shell" style="text-align:center;">
+            <span class="am-eyebrow">{% tr "Confidential Work" "کارهای محرمانه" "الأعمال السرية" %}</span>
+            <h2 class="am-section-title am-section-title--wide" style="margin-inline:auto;">{% txt "work.confidential_title" %}</h2>
+            <p class="am-section-subtitle" style="margin-inline:auto;">{% txt "work.confidential_text" %}</p>
+            <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem;">
+                <a href="/contact/?cta=work-confidential#project-discussion" class="am-btn am-btn--gold">{% txt "common.btn_discuss" %}</a>
+                <a href="{% url 'frontend_connect' %}" class="am-btn am-btn--outline">{% txt "work.connect_cta" %}</a>
             </div>
         </div>
     </div>
 </section>
-
-<!-- ══════════════ 05 — FINAL CTA ══════════════ -->
-{% txt "work.cta_title" as work_cta_title %}
-{% txt "work.cta_text" as work_cta_text %}
-{% include "frontend/partials/_cta.html" with cta_title=work_cta_title cta_text=work_cta_text cta_button=btn_discuss %}
-
 {% endblock %}

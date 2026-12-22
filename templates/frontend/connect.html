@@ -1,0 +1,206 @@
+{% extends "frontend/base.html" %}
+{% load static i18n_custom %}
+
+{% block body_class %}am-page-connect has-mobile-bar{% endblock %}
+
+{% block content %}
+<!-- ══════════════ HERO ══════════════ -->
+<section class="am-hero am-connect-hero">
+    <div class="container am-section-inner">
+        <div class="am-connect-hero__grid">
+            <div class="am-hero__inner">
+                <span class="am-hero__eyebrow">{% txt "connect.hero_eyebrow" %}</span>
+                <h1 class="am-hero__title">{% txt "connect.hero_title" %}</h1>
+                <p class="am-lead am-connect-hero__tagline">{% txt "connect.hero_p1" %}</p>
+                <p class="am-lead">{% txt "connect.hero_p2" %}</p>
+                <p class="am-connect-note">{% txt "connect.hero_note" %}</p>
+                <div class="am-connect-hero__actions">
+                    <a href="#documents" class="am-btn am-btn--gold">{% txt "connect.documents_title" %}</a>
+                    <a href="{{ connect_cta_url }}" class="am-btn am-btn--outline">{% txt "connect.cta_button" %}</a>
+                </div>
+                <div class="am-connect-langs" aria-label="{% tr 'Document languages' 'زبان اسناد' 'لغات الوثائق' %}">
+                    {% for l in connect_langs %}<span class="am-connect-lang">{{ l.code }} · {{ l.label }}</span>{% endfor %}
+                </div>
+            </div>
+            <div class="am-connect-hero__visual" aria-hidden="true">
+                <img src="{% static 'frontend/images/logo/am-business-logo.svg' %}" alt="" width="320" height="320">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ DOCUMENTS ══════════════ -->
+<section class="am-section am-connect-docs" id="documents">
+    <div class="container am-section-inner">
+        <div class="am-section-head">
+            <span class="am-eyebrow">{% tr "Official Documents" "اسناد رسمی" "الوثائق الرسمية" %}</span>
+            <h2 class="am-section-title am-section-title--wide">{% txt "connect.documents_title" %}</h2>
+            <p class="am-section-subtitle">{% txt "connect.documents_intro" %}</p>
+        </div>
+        {% if connect_docs %}
+        <div class="am-doc-grid">
+            {% for doc in connect_docs %}
+            <article class="am-doc-card" id="doc-{{ doc.slug }}">
+                <div class="am-doc-card__cover">
+                    {% if doc.cover_url %}
+                    <img src="{{ doc.cover_url }}" alt="{{ doc.title }}" loading="lazy" width="600" height="780">
+                    {% else %}
+                    <span class="am-doc-card__badge">{{ doc.language_code }}</span>
+                    <span class="am-doc-card__type">{{ doc.doc_type_label }}</span>
+                    {% endif %}
+                </div>
+                <div class="am-doc-card__body">
+                    <span class="am-doc-card__meta">{{ doc.doc_type_label }} · {{ doc.language_label }} ({{ doc.language_code }})</span>
+                    <h3 class="am-doc-card__title">{{ doc.title }}</h3>
+                    {% if doc.description %}<p class="am-doc-card__text">{{ doc.description }}</p>{% endif %}
+                    <div class="am-doc-card__actions">
+                        {% if doc.has_file %}
+                        <a href="{{ doc.view_url }}" target="_blank" rel="noopener" class="am-btn am-btn--gold">{% txt "common.view" %}</a>
+                        <a href="{{ doc.download_url }}" class="am-btn am-btn--outline" download>{% txt "common.download" %}</a>
+                        {% else %}
+                        <span class="am-doc-card__pending">{% tr "File pending approval" "فایل در انتظار تأیید" "الملف بانتظار الموافقة" %}</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="am-empty-state">{% txt "connect.documents_empty" %}</p>
+        {% endif %}
+    </div>
+</section>
+
+<!-- ══════════════ EXPLORE DIVISIONS ══════════════ -->
+<section class="am-section am-surface-deep am-section--ruled" id="explore-divisions">
+    <div class="container am-section-inner">
+        <div class="am-section-head">
+            <span class="am-eyebrow">{% tr "Four Divisions" "چهار بخش" "أربعة أقسام" %}</span>
+            <h2 class="am-section-title am-section-title--wide">{% txt "connect.explore_title" %}</h2>
+            <p class="am-section-subtitle">{% txt "connect.explore_intro" %}</p>
+        </div>
+        <div class="am-connect-divisions">
+            {% for d in connect_divisions %}
+            <article class="am-connect-division" id="division-{{ d.key }}">
+                <div class="am-connect-division__media">
+                    <img src="{% static 'frontend/images/rev14/' %}{{ d.image }}" alt="{{ d.name }}" loading="lazy" width="960" height="1200">
+                </div>
+                <div class="am-connect-division__body">
+                    <span class="am-connect-division__index">0{{ forloop.counter }}</span>
+                    <h3 class="am-connect-division__title">{{ d.name }}</h3>
+                    <p class="am-connect-division__text">{{ d.desc }}</p>
+                    <div class="am-connect-division__actions">
+                        <a class="am-textlink" href="{{ d.services_url }}">{% txt "connect.explore_services" %} &rarr;</a>
+                        <a class="am-textlink" href="{{ d.work_url }}">{% txt "connect.view_projects" %} &rarr;</a>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ PORTFOLIO BY DIVISION ══════════════ -->
+<section class="am-section am-connect-portfolio" id="portfolio">
+    <div class="container am-section-inner">
+        <div class="am-section-head">
+            <span class="am-eyebrow">{% tr "Portfolio" "نمونه‌کارها" "الأعمال" %}</span>
+            <h2 class="am-section-title am-section-title--wide">{% txt "connect.portfolio_title" %}</h2>
+            <p class="am-section-subtitle">{% txt "connect.portfolio_intro" %}</p>
+        </div>
+        {% for d in connect_divisions %}
+        <div class="am-connect-gallery" id="gallery-{{ d.key }}">
+            <div class="am-connect-gallery__head">
+                <h3 class="am-connect-gallery__title">{{ d.name }}</h3>
+                <span class="am-connect-gallery__count">{{ d.count }} {{ d.count|pluralize }} · {% txt "connect.gallery_count_label" %}</span>
+            </div>
+            {% if d.items %}
+            <div class="am-connect-gallery__grid">
+                {% for item in d.items %}
+                <article class="am-gallery-card">
+                    <div class="am-gallery-card__media">
+                        {% if item.image %}
+                        {% tget item "alt" as item_alt %}{% tget item "title" as item_title %}
+                        <img src="{{ item.image.url }}" alt="{{ item_alt|default:item_title }}" loading="lazy" width="1200" height="675">
+                        {% endif %}
+                        <span class="am-gallery-card__badge">{% tget item "project_type_label" %}</span>
+                    </div>
+                    <div class="am-gallery-card__body">
+                        <span class="am-gallery-card__cat">{% tget item "category_label" %}</span>
+                        <h4 class="am-gallery-card__title">{% tget item "title" %}</h4>
+                        <p class="am-gallery-card__text">{% tget item "description" %}</p>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="am-empty-state">
+                <p>{% txt "connect.gallery_empty" %}</p>
+                <a href="{{ connect_cta_url }}" class="am-btn am-btn--gold">{% txt "connect.cta_button" %}</a>
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+{% if connect_showreel %}
+<!-- ══════════════ OPTIONAL SHOWREEL (only when approved media exists) ══════════════ -->
+<section class="am-section am-surface-deep am-section--ruled" id="showreel">
+    <div class="container am-section-inner" style="max-width:960px;">
+        <div class="am-section-head">
+            <span class="am-eyebrow">{% txt "connect.showreel_note" %}</span>
+            <h2 class="am-section-title">{{ connect_showreel_title }}</h2>
+        </div>
+        <div class="am-showreel js-showreel" data-src="{{ connect_showreel.source_url }}" data-orientation="{{ connect_showreel.orientation }}">
+            {% if connect_showreel.cover %}
+            <img src="{{ connect_showreel.cover.url }}" alt="{{ connect_showreel_title }}" loading="lazy">
+            {% endif %}
+            <button type="button" class="am-btn am-btn--gold js-showreel-play">{% txt "connect.showreel_play" %}</button>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- ══════════════ POLICY ══════════════ -->
+<section class="am-section am-connect-policy">
+    <div class="container am-section-inner" style="max-width:960px;">
+        <div class="am-policy-card">
+            <h2 class="am-section-title" style="font-size:clamp(1.5rem,2.5vw,2rem);">{% txt "connect.policy_title" %}</h2>
+            <p class="am-policy-card__text">{% txt "connect.policy_text" %}</p>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ FOLLOW & CONNECT ══════════════ -->
+<section class="am-section am-surface-deep am-section--ruled" id="follow-connect">
+    <div class="container am-section-inner">
+        <div class="am-section-head">
+            <span class="am-eyebrow">{% tr "Stay Connected" "در ارتباط بمانید" "ابقَ على تواصل" %}</span>
+            <h2 class="am-section-title">{% txt "connect.social_title" %}</h2>
+        </div>
+        <div class="am-connect-socials">
+            {% for social in connect_socials %}
+            <a class="am-connect-social" href="{{ social.url }}" target="_blank" rel="noopener" aria-label="{{ social.label }}">
+                <span class="{{ social.icon }}" aria-hidden="true"></span>
+                <span>{{ social.label }}</span>
+            </a>
+            {% empty %}
+            <a class="am-connect-social" href="mailto:info@ambusinessintl.com" aria-label="Email"><span class="icon-envelope" aria-hidden="true"></span><span>Email</span></a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ CTA ══════════════ -->
+<section class="am-section am-connect-cta" id="connect-cta">
+    <div class="container am-section-inner">
+        <div class="am-connect-cta__box">
+            <span class="am-eyebrow">{% txt "connect.hero_eyebrow" %}</span>
+            <h2 class="am-section-title am-section-title--wide">{% txt "connect.cta_title" %}</h2>
+            <p class="am-section-subtitle">{% txt "connect.cta_text" %}</p>
+            <a href="{{ connect_cta_url }}" class="am-btn am-btn--gold am-btn--lg">{% txt "connect.cta_button" %} &rarr;</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

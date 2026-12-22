@@ -4,14 +4,23 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#16141a">
+    <meta name="theme-color" content="#400a56">
     {% if meta_title %}<title>{{ meta_title }}</title>{% elif site_settings %}<title>{% site_field "site_name" %}</title>{% else %}<title>AM Business</title>{% endif %}
     {% if meta_description %}<meta name="description" content="{{ meta_description }}">{% elif site_settings %}<meta name="description" content="{% site_field 'meta_description' %}">{% else %}<meta name="description" content="AM Business is an integrated business growth and transformation company based in the Sultanate of Oman, serving the GCC.">{% endif %}
+    {% if site_indexable %}
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="{{ request.build_absolute_uri }}">
-    <link rel="alternate" hreflang="en" href="{% url 'set_language' 'en' %}">
-    <link rel="alternate" hreflang="fa" href="{% url 'set_language' 'fa' %}">
-    <link rel="alternate" hreflang="ar" href="{% url 'set_language' 'ar' %}">
+    {% else %}
+    <meta name="robots" content="noindex, nofollow">
+    {% endif %}
+    <link rel="canonical" href="{{ canonical_url|default:request.build_absolute_uri }}">
+    {% for alt in alternate_urls %}
+    <link rel="alternate" hreflang="{{ alt.code }}" href="{{ alt.url }}">
+    {% empty %}
+    <link rel="alternate" hreflang="en" href="{{ request.path }}?lang=en">
+    <link rel="alternate" hreflang="fa" href="{{ request.path }}?lang=fa">
+    <link rel="alternate" hreflang="ar" href="{{ request.path }}?lang=ar">
+    {% endfor %}
+    <link rel="alternate" hreflang="x-default" href="{{ default_url|default:request.path }}">
 
     <!-- Open Graph / social -->
     <meta property="og:type" content="website">
@@ -31,10 +40,11 @@
     {% endif %}
     <link rel="stylesheet" href="{% static 'frontend/fonts/icomoon/style.css' %}">
     <link rel="stylesheet" href="{% static 'frontend/css/style.css' %}?v=5">
-    <link rel="stylesheet" href="{% static 'frontend/css/theme.css' %}?v=2">
+    <link rel="stylesheet" href="{% static 'frontend/css/theme.css' %}?v=14">
+    <link rel="stylesheet" href="{% static 'frontend/css/rev14.css' %}?v=2">
     {% if is_rtl %}
-    <link rel="stylesheet" href="{% static 'frontend/css/theme-rtl.css' %}?v=1">
-    <link rel="stylesheet" href="{% static 'frontend/css/rtl.css' %}?v=5">
+    <link rel="stylesheet" href="{% static 'frontend/css/theme-rtl.css' %}?v=14">
+    <link rel="stylesheet" href="{% static 'frontend/css/rtl.css' %}?v=6">
     {% endif %}
 
     <!-- Structured data -->
@@ -58,6 +68,7 @@
     {% block extra_css %}{% endblock %}
 </head>
 <body class="{% block body_class %}{% endblock %}">
+    <a class="am-skip-link" href="#main-content">{% tr "Skip to content" "رفتن به محتوا" "تخطَّ إلى المحتوى" %}</a>
 
     <!-- Toast Messages (language-aware, auto-dismiss) -->
     {% if messages %}
@@ -102,18 +113,18 @@
                     {% if site_settings and site_settings.logo %}
                         <img src="{{ site_settings.logo.url }}" alt="{% site_field 'site_name' %}">
                     {% else %}
-                        {% site_name %}
+                        <img src="{% static 'frontend/images/logo/am-business-logo-header.png' %}" alt="AM Business" class="am-logo-img">
                     {% endif %}
                 </a>
 
                 <ul class="js-clone-nav d-none d-lg-inline-block text-start site-menu float-end" id="amMainNav">
-                    {% for item in nav_items %}
-                        <li class="{% if item.children.all %}has-children{% endif %}">
-                            <a href="{% if item.url != '#' %}{{ item.url }}{% else %}#{% endif %}">{% get_nav_title item %}</a>
-                            {% if item.children.all %}
+                    {% for item in nav_tree %}
+                        <li class="{% if item.menu_children %}has-children{% endif %}{% if item.url == request.path %} is-active{% endif %}">
+                            <a href="{% if item.url != '#' %}{{ item.url }}{% else %}#{% endif %}"{% if item.url == request.path %} aria-current="page"{% endif %}>{{ item.menu_label }}</a>
+                            {% if item.menu_children %}
                             <ul class="dropdown">
-                                {% for child in item.children.all %}
-                                <li><a href="{% if child.url != '#' %}{{ child.url }}{% else %}#{% endif %}">{% get_nav_title child %}</a></li>
+                                {% for child in item.menu_children %}
+                                <li><a href="{% if child.url != '#' %}{{ child.url }}{% else %}#{% endif %}">{{ child.menu_label }}</a></li>
                                 {% endfor %}
                             </ul>
                             {% endif %}
@@ -127,10 +138,13 @@
                         <li><a href="{% url 'frontend_contact' %}">{% tr "Contact" "تماس" "اتصل بنا" %}</a></li>
                     {% endfor %}
                     <li class="has-children am-lang-switch">
-                        <a href="#" aria-haspopup="true" aria-expanded="false">{% lang_name %}</a>
+                        <a href="#" aria-haspopup="true" aria-expanded="false">
+                            <svg class="am-lang-globe" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+                            {% lang_name %}
+                        </a>
                         <ul class="dropdown">
                             {% for language in languages %}
-                            <li><a href="{% url 'set_language' language.code %}">{{ language.flag }} {{ language.native }}</a></li>
+                            <li><a href="{{ request.path }}?lang={{ language.code }}"{% if language.code == lang %} aria-current="true"{% endif %}>{{ language.native }}</a></li>
                             {% endfor %}
                         </ul>
                     </li>
@@ -138,7 +152,7 @@
 
                 <!-- Handoff: the header button must link straight to the
                      Project Discussion form, not to the Home page. -->
-                <a href="{% url 'frontend_contact' %}#project-discussion" class="am-btn am-btn--gold am-header-cta d-none d-lg-inline-block">
+                <a href="{% url 'frontend_contact' %}?cta=header#project-discussion" class="am-btn am-btn--gold am-header-cta d-none d-lg-inline-block">
                     {% tr "Discuss Your Project" "گفتگوی پروژه" "ناقش مشروعك" %}
                 </a>
 
@@ -149,7 +163,9 @@
         </div>
     </nav>
 
+    <main id="main-content">
     {% block content %}{% endblock %}
+    </main>
 
     <!-- Footer -->
     <footer class="am-footer">
@@ -159,23 +175,14 @@
                 <div class="am-footer-brand">
                     {% if site_settings and site_settings.logo %}
                     <img src="{{ site_settings.logo.url }}" alt="{% site_name %}">
+                    {% else %}
+                    <img src="{% static 'frontend/images/logo/am-business-logo-header.png' %}" alt="AM Business">
                     {% endif %}
                     <p class="am-footer-brand-name">{% site_name %}</p>
                     <p class="am-footer-tagline">{% tr "From Vision to Success." "از چشم‌انداز تا موفقیت." "من الرؤية إلى النجاح." %}</p>
                     <div class="am-footer-social">
-                        {% if site_settings %}
-                        {% if site_settings.footer_linkedin %}
-                        <a href="https://linkedin.com/company/{{ site_settings.footer_linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn"><span class="icon-linkedin"></span></a>
-                        {% endif %}
-                        {% if site_settings.footer_instagram %}
-                        <a href="https://instagram.com/{{ site_settings.footer_instagram }}" target="_blank" rel="noopener" aria-label="Instagram"><span class="icon-instagram"></span></a>
-                        {% endif %}
-                        {% if site_settings.footer_whatsapp %}
-                        <a href="https://wa.me/{{ site_settings.footer_whatsapp|cut:' '|cut:'+' }}" target="_blank" rel="noopener" aria-label="WhatsApp"><span class="icon-whatsapp"></span></a>
-                        {% endif %}
-                        {% endif %}
-                        {% for social in social_links %}
-                        <a href="{{ social.url }}" target="_blank" rel="noopener" aria-label="{{ social.platform }}"><span class="{{ social.icon_class|default:'icon-globe' }}"></span></a>
+                        {% for social in footer_socials %}
+                        <a href="{{ social.url }}" target="_blank" rel="noopener" aria-label="{{ social.label }}"><span class="{{ social.icon }}"></span></a>
                         {% endfor %}
                     </div>
                 </div>
@@ -184,7 +191,7 @@
                     <h2 class="am-footer-col-title">{% tr "Explore" "کاوش" "استكشف" %}</h2>
                     <ul class="am-footer-links">
                         {% for item in nav_items %}
-                        <li><a href="{% if item.url != '#' %}{{ item.url }}{% else %}#{% endif %}">{% get_nav_title item %}</a></li>
+                        <li><a href="{% if item.url != '#' %}{{ item.url }}{% else %}#{% endif %}">{{ item.menu_label }}</a></li>
                         {% empty %}
                         <li><a href="{% url 'frontend_home' %}">{% tr "Home" "خانه" "الرئيسية" %}</a></li>
                         <li><a href="{% url 'frontend_about' %}">{% tr "About" "درباره ما" "من نحن" %}</a></li>
@@ -193,6 +200,7 @@
                         <li><a href="{% url 'frontend_work' %}">{% tr "Work" "نمونه‌کارها" "أعمالنا" %}</a></li>
                         <li><a href="{% url 'frontend_contact' %}">{% tr "Contact" "تماس" "اتصل بنا" %}</a></li>
                         {% endfor %}
+                        <li><a href="{% url 'frontend_connect' %}">{% tr "AM Business Connect" "ای ام بیزینس کانکت" "إي إم بيزنس كونكت" %}</a></li>
                     </ul>
                 </div>
 
@@ -200,10 +208,10 @@
                     <h2 class="am-footer-col-title">{% tr "Contact" "تماس" "اتصل بنا" %}</h2>
                     <div class="am-footer-contact">
                         {% if site_settings %}
-                        {% if site_settings.footer_location %}
+                        {% if footer_location %}
                         <div class="am-footer-contact-item">
                             <span class="am-footer-contact-icon"><span class="icon-pin_drop"></span></span>
-                            <span class="am-footer-contact-text">{{ site_settings.footer_location }}</span>
+                            <span class="am-footer-contact-text">{{ footer_location }}</span>
                         </div>
                         {% endif %}
                         {% if site_settings.footer_phone %}
@@ -225,7 +233,8 @@
 
             <div class="am-footer-bottom">
                 <p class="am-footer-copy">
-                    &copy; {% now "Y" %} {% site_field "copyright_text" as footer_copyright %}{{ footer_copyright|default:"AM Business" }}
+                    &copy; {% now "Y" %} {% site_field "site_name" as footer_site_name %}{{ footer_site_name|default:"AM Business" }}.
+                    {% site_field "copyright_text" as footer_copyright %}{% if footer_copyright %}{{ footer_copyright }}{% else %}{% tr "All rights reserved." "همه حقوق محفوظ است." "جميع الحقوق محفوظة." %}{% endif %}
                 </p>
                 <ul class="am-footer-legal">
                     <li><a href="{% url 'frontend_page' 'privacy' %}">{% tr "Privacy Policy" "حریم خصوصی" "سياسة الخصوصية" %}</a></li>
@@ -238,13 +247,14 @@
     <!-- Sticky mobile action bar -->
     {% block mobile_bar %}
     <div class="am-mobile-bar" id="amMobileBar">
-        <a href="{% url 'frontend_contact' %}#project-discussion" class="am-btn am-btn--gold">{% tr "Discuss Your Project" "گفتگوی پروژه" "ناقش مشروعك" %}</a>
-        <a href="tel:{{ site_settings.footer_phone|default:'' }}" class="am-btn am-btn--outline">{% tr "Call" "تماس" "اتصل" %}</a>
+        <a href="{% url 'frontend_contact' %}?cta=mobile-bar#project-discussion" class="am-btn am-btn--gold">{% tr "Discuss Your Project" "گفتگوی پروژه" "ناقش مشروعك" %}</a>
+        <a href="tel:{{ site_settings.footer_phone|default:''|cut:' ' }}" class="am-btn am-btn--outline">{% tr "Call" "تماس" "اتصل" %}</a>
     </div>
     {% endblock %}
 
     <script defer src="{% static 'frontend/js/bootstrap.bundle.min.js' %}"></script>
-    <script defer src="{% static 'frontend/js/navbar.js' %}"></script>
+    <script defer src="{% static 'frontend/js/navbar.js' %}?v=14"></script>
+    <script defer src="{% static 'frontend/js/forms.js' %}?v=1"></script>
     {% block extra_js %}{% endblock %}
 </body>
 </html>

@@ -1,4 +1,5 @@
 from django.contrib import admin
+from django.contrib.auth.decorators import user_passes_test
 from django.urls import path, include, re_path
 from django.conf import settings
 from django.conf.urls.static import static
@@ -19,9 +20,17 @@ schema_view = get_schema_view(
         contact=openapi.Contact(email="admin@ambusiness.com"),
         license=openapi.License(name="MIT License"),
     ),
-    public=True,
-    permission_classes=[permissions.AllowAny],
+    public=False,
+    permission_classes=[permissions.IsAdminUser],
 )
+
+
+def staff_docs(view):
+    """Keep the CMS schema and its UIs off the public site (QA-04)."""
+    return user_passes_test(
+        lambda user: user.is_active and user.is_staff,
+        login_url="/accounts/login/",
+    )(view)
 
 urlpatterns = [
     path("admin/", admin.site.urls),
@@ -40,10 +49,10 @@ urlpatterns = [
 
     # Swagger / ReDoc
     re_path(r"^swagger(?P<format>\.json|\.yaml)$",
-            schema_view.without_ui(cache_timeout=0), name="schema-json"),
-    path("swagger/", schema_view.with_ui("swagger", cache_timeout=0),
+            staff_docs(schema_view.without_ui(cache_timeout=0)), name="schema-json"),
+    path("swagger/", staff_docs(schema_view.with_ui("swagger", cache_timeout=0)),
          name="schema-swagger-ui"),
-    path("redoc/", schema_view.with_ui("redoc", cache_timeout=0),
+    path("redoc/", staff_docs(schema_view.with_ui("redoc", cache_timeout=0)),
          name="schema-redoc"),
 
     # Root is now the frontend (defined in core.urls)

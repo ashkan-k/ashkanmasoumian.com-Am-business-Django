@@ -4,7 +4,7 @@ A MultipleChoiceField rendered as styled checkbox chips.
 Usage: {% include "frontend/partials/_checkgroup.html" with field=form.needs columns="3" %}
 {% endcomment %}
 <div class="am-field{% if field.errors %} has-error{% endif %}">
-    <span class="am-label">{{ field.label }}</span>
+    <span class="am-label">{{ field.label }}{% if field.field.required %} <span class="am-req" aria-hidden="true">*</span>{% endif %}</span>
     <div class="am-checkgroup{% if columns == '3' %} am-checkgroup--3{% endif %}">
         {% for checkbox in field %}
         <label class="am-check" for="{{ checkbox.id_for_label }}">

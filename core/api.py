@@ -1,5 +1,5 @@
 from rest_framework import viewsets, status, generics
-from rest_framework.decorators import api_view, action
+from rest_framework.decorators import api_view, action, permission_classes
 from rest_framework.response import Response
 from rest_framework.permissions import AllowAny, IsAdminUser, IsAuthenticated
 from .models import (
@@ -46,6 +46,20 @@ class OwnerOnlyInboxMixin:
         return queryset.none()
 
 
+class PublicReadStaffWriteMixin:
+    """Public visitors may read published CMS rows; writes stay staff-only.
+
+    The previous ``AllowAny`` ModelViewSets accepted anonymous POST/PUT/PATCH
+    and DELETE.  QA-04 requires restricted access to site data, so content
+    APIs keep a public read surface and reject unauthenticated writes.
+    """
+
+    def get_permissions(self):
+        if self.request.method in ("GET", "HEAD", "OPTIONS"):
+            return [AllowAny()]
+        return [IsAdminUser()]
+
+
 class SiteSettingsViewSet(viewsets.ReadOnlyModelViewSet):
     """API endpoint for site settings"""
     queryset = SiteSettings.objects.all()
@@ -60,25 +74,22 @@ class SiteSettingsViewSet(viewsets.ReadOnlyModelViewSet):
         return Response({})
 
 
-class SocialLinkViewSet(viewsets.ModelViewSet):
+class SocialLinkViewSet(PublicReadStaffWriteMixin, viewsets.ModelViewSet):
     """API endpoint for social links"""
     queryset = SocialLink.objects.filter(is_active=True)
     serializer_class = SocialLinkSerializer
-    permission_classes = [AllowAny]
 
 
-class NavigationViewSet(viewsets.ModelViewSet):
+class NavigationViewSet(PublicReadStaffWriteMixin, viewsets.ModelViewSet):
     """API endpoint for navigation menu items"""
     queryset = Navigation.objects.filter(is_active=True, parent=None)
     serializer_class = NavigationSerializer
-    permission_classes = [AllowAny]
 
 
-class HeroSectionViewSet(viewsets.ModelViewSet):
+class HeroSectionViewSet(PublicReadStaffWriteMixin, viewsets.ModelViewSet):
     """API endpoint for hero sections"""
     queryset = HeroSection.objects.filter(is_active=True)
     serializer_class = HeroSectionSerializer
-    permission_classes = [AllowAny]
 
     @action(detail=False, methods=["get"])
     def by_page(self, request):
@@ -90,11 +101,10 @@ class HeroSectionViewSet(viewsets.ModelViewSet):
         return Response({})
 
 
-class ServiceViewSet(viewsets.ModelViewSet):
+class ServiceViewSet(PublicReadStaffWriteMixin, viewsets.ModelViewSet):
     """API endpoint for services"""
     queryset = Service.objects.filter(is_active=True)
     serializer_class = ServiceSerializer
-    permission_classes = [AllowAny]
 
 
 class AboutSectionViewSet(viewsets.ReadOnlyModelViewSet):
@@ -111,39 +121,34 @@ class AboutSectionViewSet(viewsets.ReadOnlyModelViewSet):
         return Response({})
 
 
-class StatCounterViewSet(viewsets.ModelViewSet):
+class StatCounterViewSet(PublicReadStaffWriteMixin, viewsets.ModelViewSet):
     """API endpoint for stat counters"""
     queryset = StatCounter.objects.filter(is_active=True)
     serializer_class = StatCounterSerializer
-    permission_classes = [AllowAny]
 
 
-class FeatureViewSet(viewsets.ModelViewSet):
+class FeatureViewSet(PublicReadStaffWriteMixin, viewsets.ModelViewSet):
     """API endpoint for features"""
     queryset = Feature.objects.filter(is_active=True)
     serializer_class = FeatureSerializer
-    permission_classes = [AllowAny]
 
 
-class PricingPlanViewSet(viewsets.ModelViewSet):
+class PricingPlanViewSet(PublicReadStaffWriteMixin, viewsets.ModelViewSet):
     """API endpoint for pricing plans"""
     queryset = PricingPlan.objects.filter(is_active=True)
     serializer_class = PricingPlanSerializer
-    permission_classes = [AllowAny]
 
 
-class TestimonialViewSet(viewsets.ModelViewSet):
+class TestimonialViewSet(PublicReadStaffWriteMixin, viewsets.ModelViewSet):
     """API endpoint for testimonials"""
     queryset = Testimonial.objects.filter(is_active=True)
     serializer_class = TestimonialSerializer
-    permission_classes = [AllowAny]
 
 
-class TeamMemberViewSet(viewsets.ModelViewSet):
+class TeamMemberViewSet(PublicReadStaffWriteMixin, viewsets.ModelViewSet):
     """API endpoint for team members"""
     queryset = TeamMember.objects.filter(is_active=True)
     serializer_class = TeamMemberSerializer
-    permission_classes = [AllowAny]
 
 
 class ContactMessageViewSet(OwnerOnlyInboxMixin, viewsets.ModelViewSet):
@@ -195,11 +200,10 @@ class EventCountdownViewSet(viewsets.ReadOnlyModelViewSet):
         return Response({})
 
 
-class PageViewSet(viewsets.ModelViewSet):
+class PageViewSet(PublicReadStaffWriteMixin, viewsets.ModelViewSet):
     """API endpoint for CMS pages"""
     queryset = Page.objects.filter(is_active=True)
     serializer_class = PageSerializer
-    permission_classes = [AllowAny]
     lookup_field = "slug"
 
     @action(detail=False, methods=["get"])
@@ -212,11 +216,10 @@ class PageViewSet(viewsets.ModelViewSet):
         return Response({"detail": "Page not found."}, status=status.HTTP_404_NOT_FOUND)
 
 
-class HomeSectionViewSet(viewsets.ModelViewSet):
+class HomeSectionViewSet(PublicReadStaffWriteMixin, viewsets.ModelViewSet):
     """API endpoint for homepage sections"""
     queryset = HomeSection.objects.filter(is_active=True)
     serializer_class = HomeSectionSerializer
-    permission_classes = [AllowAny]
 
     @action(detail=False, methods=["get"])
     def by_type(self, request):
@@ -228,39 +231,34 @@ class HomeSectionViewSet(viewsets.ModelViewSet):
         return Response({})
 
 
-class SolutionViewSet(viewsets.ModelViewSet):
+class SolutionViewSet(PublicReadStaffWriteMixin, viewsets.ModelViewSet):
     """API endpoint for the four business solutions"""
     queryset = Solution.objects.filter(is_active=True)
     serializer_class = SolutionSerializer
-    permission_classes = [AllowAny]
 
 
-class WorkItemViewSet(viewsets.ModelViewSet):
+class WorkItemViewSet(PublicReadStaffWriteMixin, viewsets.ModelViewSet):
     """API endpoint for selected creative work"""
     queryset = WorkItem.objects.filter(is_active=True)
     serializer_class = WorkItemSerializer
-    permission_classes = [AllowAny]
 
 
-class EngagementSnapshotViewSet(viewsets.ModelViewSet):
+class EngagementSnapshotViewSet(PublicReadStaffWriteMixin, viewsets.ModelViewSet):
     """API endpoint for approved engagement snapshots"""
     queryset = EngagementSnapshot.objects.filter(is_active=True)
     serializer_class = EngagementSnapshotSerializer
-    permission_classes = [AllowAny]
 
 
-class IndustryViewSet(viewsets.ModelViewSet):
+class IndustryViewSet(PublicReadStaffWriteMixin, viewsets.ModelViewSet):
     """API endpoint for industries"""
     queryset = Industry.objects.filter(is_active=True)
     serializer_class = IndustrySerializer
-    permission_classes = [AllowAny]
 
 
-class LeadershipRoleViewSet(viewsets.ModelViewSet):
+class LeadershipRoleViewSet(PublicReadStaffWriteMixin, viewsets.ModelViewSet):
     """API endpoint for leadership roles"""
     queryset = LeadershipRole.objects.filter(is_active=True)
     serializer_class = LeadershipRoleSerializer
-    permission_classes = [AllowAny]
 
 
 class InquirySubmissionViewSet(OwnerOnlyInboxMixin, viewsets.ModelViewSet):
@@ -281,6 +279,7 @@ class InquirySubmissionViewSet(OwnerOnlyInboxMixin, viewsets.ModelViewSet):
 
 
 @api_view(["GET"])
+@permission_classes([IsAdminUser])
 def api_overview(request):
     """API overview - list all available endpoints"""
     api_urls = {

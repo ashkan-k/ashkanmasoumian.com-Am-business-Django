@@ -12,7 +12,8 @@
 {% txt "common.btn_explore_solutions" as btn_explore_solutions %}
 
 <!-- ══════════════ 01 — HERO ══════════════ -->
-<section class="am-hero am-hero--compact">
+<section class="am-hero am-hero--compact" id="services-hero">
+    <div class="am-section-bg" style="background-image:url('{% static 'frontend/images/rev14/as01.webp' %}');"></div>
     <div class="container am-section-inner">
         <div class="am-hero__inner">
             <span class="am-hero__eyebrow">{% txt "services.hero_eyebrow" %}</span>
@@ -38,30 +39,37 @@
 {% for division in divisions %}
 <section class="am-section {% cycle 'am-surface-deep am-section--ruled' 'am-surface-darker' %}" id="{{ division.key }}">
     <div class="container am-section-inner">
-        <div class="am-section-head">
-            <span class="am-eyebrow">{{ division.num }} — {{ division.name }}</span>
-            <h2 class="am-section-title am-section-title--wide">{{ division.title }}</h2>
-            <p class="am-section-subtitle">{{ division.intro }}</p>
+        <div class="am-service-division-head">
+            <div class="am-service-division-head__media">
+                {% if division.key == "strategy" %}<img src="{% static 'frontend/images/rev14/as02.webp' %}" alt="{{ division.name }}" loading="lazy" width="960" height="1200">
+                {% elif division.key == "creative" %}<img src="{% static 'frontend/images/rev14/as03.webp' %}" alt="{{ division.name }}" loading="lazy" width="960" height="1200">
+                {% elif division.key == "marketing" %}<img src="{% static 'frontend/images/rev14/as04.webp' %}" alt="{{ division.name }}" loading="lazy" width="960" height="1200">
+                {% else %}<img src="{% static 'frontend/images/rev14/as05.webp' %}" alt="{{ division.name }}" loading="lazy" width="960" height="1200">{% endif %}
+            </div>
+            <div class="am-section-head">
+                <span class="am-eyebrow">{{ division.num }} — {{ division.name }}</span>
+                <h2 class="am-section-title am-section-title--wide">{{ division.title }}</h2>
+                <p class="am-section-subtitle">{{ division.intro }}</p>
+                <a class="am-btn am-btn--gold am-mt-2" href="{% url 'frontend_contact' %}?cta=services-{{ division.key }}&amp;division={{ division.key }}#build-request">{{ btn_build }} &rarr;</a>
+            </div>
         </div>
 
-        <div class="am-pillars">
+        <div class="am-pillars am-service-groups">
             {% for group in division.groups %}
-            <article class="am-pillar">
-                <h3 class="am-pillar__title">{{ group.name }}</h3>
+            <details class="am-pillar am-service-accordion" open>
+                <summary class="am-pillar__title">{{ group.name }}</summary>
                 {% with group.items|split:";" as group_items %}
-                <ul class="am-tags am-mt-2">
-                    {% for entry in group_items %}<li class="am-tag">{{ entry }}</li>{% endfor %}
+                <ul class="am-service-list am-mt-2">
+                    {% for entry in group_items %}<li>{{ entry }}</li>{% endfor %}
                 </ul>
                 {% endwith %}
-            </article>
+            </details>
             {% endfor %}
         </div>
 
         {% if division.note %}
         <div class="am-note am-mt-3">
-            <div class="am-note__icon">&#128161;</div>
             <div>
-                <p class="am-note__title">{% tr "Note for Marketing" "نکتهای درباره بازاریابی" "ملاحظة حول التسويق" %}</p>
                 <p class="am-note__text">{{ division.note }}</p>
             </div>
         </div>
@@ -85,8 +93,9 @@
             </article>
             {% endfor %}
         </div>
+        <p class="am-lead am-mt-3" style="max-width:900px;">{% txt "services.engagement_note" %}</p>
         <div class="am-mt-3">
-            <a href="{% url 'frontend_solutions' %}" class="am-textlink">{{ btn_explore_solutions }} &rarr;</a>
+            <a href="{% url 'frontend_solutions' %}" class="am-textlink">{{ btn_explore_solutions }}</a>
         </div>
     </div>
 </section>
@@ -101,7 +110,7 @@
                 <p class="am-scope__text">{% txt "services.specific_text" %}</p>
             </div>
             <div>
-                <a href="{% url 'frontend_contact' %}#build-request" class="am-btn am-btn--gold am-btn--block">{{ btn_build }}</a>
+                <a href="{% url 'frontend_contact' %}?cta=services-scope#build-request" class="am-btn am-btn--gold am-btn--block">{{ btn_build }}</a>
             </div>
         </div>
     </div>
@@ -110,6 +119,6 @@
 <!-- ══════════════ 09 — FINAL CTA ══════════════ -->
 {% txt "services.cta_title" as svc_cta_title %}
 {% txt "services.cta_text" as svc_cta_text %}
-{% include "frontend/partials/_cta.html" with cta_title=svc_cta_title cta_text=svc_cta_text cta_button=btn_discuss %}
+{% include "frontend/partials/_cta.html" with cta_title=svc_cta_title cta_text=svc_cta_text cta_button=btn_discuss cta_id="services-final" %}
 
 {% endblock %}

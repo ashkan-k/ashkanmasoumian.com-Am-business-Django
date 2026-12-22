@@ -10,15 +10,18 @@
 {% txt "about.standards_items" as standard_items %}
 
 <!-- ══════════════ 01 — HERO ══════════════ -->
-<section class="am-hero am-hero--compact" {% if hero and hero.background_image %}style="background-image:url('{{ hero.background_image.url }}')"{% endif %}>
+<section class="am-hero am-hero--compact am-hero--about" id="about-hero">
+    <div class="am-section-bg" style="background-image:url('{% static 'frontend/images/rev14/as06.webp' %}');"></div>
     <div class="container am-section-inner">
         <div class="am-hero__inner">
             <span class="am-hero__eyebrow">{% txt "about.hero_eyebrow" %}</span>
             <h1 class="am-hero__title">{% txt "about.hero_title" %}</h1>
-            <p class="am-hero__tagline">{% txt "common.brand_signature" %}</p>
+            <p class="am-hero__tagline">{% txt "about.hero_tagline" %}</p>
+            <p class="am-lead" style="max-width:760px;">{% txt "about.hero_line" %}</p>
             <div class="am-hero__meta">
                 <span class="am-hero__meta-item"><span class="am-hero__meta-dot"></span>{% tr "Oman-Based" "مستقر در عمان" "قاعدة في عُمان" %}</span>
                 <span class="am-hero__meta-item"><span class="am-hero__meta-dot"></span>{% tr "GCC-Focused" "با تمرکز بر خلیج فارس" "تركيز على دول الخليج" %}</span>
+                <a class="am-textlink" href="{% url 'frontend_connect' %}">{% txt "about.connect_link" %} &rarr;</a>
             </div>
         </div>
     </div>
@@ -35,7 +38,7 @@
                 <p class="am-lead">{% txt "about.hero_p2" %}</p>
             </div>
             <div class="am-split__body">
-                <span class="am-eyebrow">{% txt "about.who_title" %}</span>
+                <span class="am-eyebrow">{% txt "about.model_eyebrow" %}</span>
                 <h2 class="am-section-title">{% tr "Connected Around One Business Model." "پیوسته حول یک مدل کسبوکار." "مترابطة حول نموذج أعمال واحد." %}</h2>
                 <p class="am-lead">{% txt "about.who_p1" %}</p>
                 <p class="am-lead">{% txt "about.who_p2" %}</p>
@@ -55,6 +58,11 @@
         <div class="am-pillars">
             <article class="am-pillar"><p class="am-pillar__text">{% txt "about.role_p1" %}</p></article>
             <article class="am-pillar"><p class="am-pillar__text">{% txt "about.role_p2" %}</p></article>
+            <article class="am-pillar">
+                <h3 class="am-pillar__title">{% txt "about.connect_link" %}</h3>
+                <p class="am-pillar__text">{% txt "about.connect_intro" %}</p>
+                <a class="am-textlink" href="{% url 'frontend_connect' %}">{% txt "about.connect_link" %} &rarr;</a>
+            </article>
         </div>
     </div>
 </section>
@@ -168,8 +176,8 @@
 <section class="am-section am-surface-deep am-section--ruled" id="gcc">
     <div class="container am-section-inner">
         <div class="am-split am-split--reverse">
-            <div class="am-split__media">
-                <div class="am-split__media--placeholder">{% txt "contact.direct_location" %}</div>
+            <div class="am-split__media am-split__media--map">
+                {% include "frontend/partials/_gcc_map.html" %}
             </div>
             <div class="am-split__body">
                 <span class="am-eyebrow">{% tr "Regional Perspective" "نگاه منطقهای" "منظور إقليمي" %}</span>
@@ -181,7 +189,7 @@
     </div>
 </section>
 
-<!-- ══════════════ 09 — LEADERSHIP & MANAGEMENT STRUCTURE ══════════════ -->
+<!-- ══════════════ 09 — FOUNDER & CEO ══════════════ -->
 <section class="am-section am-surface-darker" id="leadership">
     <div class="container am-section-inner">
         <div class="am-section-head">
@@ -191,8 +199,19 @@
         </div>
         <div class="am-pillars">
             {% for role in leadership_roles %}
-            <article class="am-pillar">
-                <h3 class="am-pillar__title">{% tget role "title" %}</h3>
+            <article class="am-pillar am-leader{% if role.has_profile %} am-leader--named{% endif %}">
+                {% if role.photo %}
+                {% tget role "name" as leader_photo_alt %}
+                <img class="am-leader__photo" src="{{ role.photo.url }}" alt="{{ leader_photo_alt|default:role.title_en }}" loading="lazy">
+                {% elif role.has_profile and role.monogram %}
+                <span class="am-leader__monogram" aria-hidden="true">{{ role.monogram }}</span>
+                {% endif %}
+                {% tget role "name" as leader_name %}
+                {% if leader_name %}<h3 class="am-leader__name">{{ leader_name }}</h3>{% endif %}
+                <h4 class="am-pillar__title">{% tget role "title" %}</h4>
+                {% tget role "bio" as leader_bio %}
+                {% if leader_bio %}<p class="am-leader__bio">{{ leader_bio }}</p>{% endif %}
+                <p class="am-leader__focus-label">{% tr "Focus" "تمرکز" "التركيز" %}</p>
                 <p class="am-pillar__text">{% tget role "responsibilities" %}</p>
             </article>
             {% empty %}
@@ -204,19 +223,9 @@
             {% endfor %}
             {% endfor %}
         </div>
-        <div class="am-scope am-mt-3">
-            <div>
-                <h3 class="am-scope__title">{% txt "about.leadership_functional_label" %}</h3>
-                <p class="am-scope__text">{% txt "about.leadership_functional" %}</p>
-            </div>
-            <div>
-                <ul class="am-tags">
-                    <li class="am-tag am-tag--gold">{% tr "Roles, not named individuals" "نقشها، نه افراد نامبرده" "أدوار لا أفراد بعينهم" %}</li>
-                </ul>
-            </div>
-        </div>
     </div>
 </section>
+
 
 <!-- ══════════════ 10 — OUR STANDARD ══════════════ -->
 <section class="am-section am-surface-deep am-section--ruled" id="standards">
@@ -251,6 +260,6 @@
 {% txt "about.cta_title" as about_cta_title %}
 {% txt "about.cta_text" as about_cta_text %}
 {% txt "common.btn_discuss" as about_cta_button %}
-{% include "frontend/partials/_cta.html" with cta_title=about_cta_title cta_text=about_cta_text cta_button=about_cta_button %}
+{% include "frontend/partials/_cta.html" with cta_title=about_cta_title cta_text=about_cta_text cta_button=about_cta_button cta_id="about-final" %}
 
 {% endblock %}

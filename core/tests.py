@@ -38,7 +38,18 @@ BASE = {
 }
 
 
-class HandoffTestCase(TestCase):
+class SiteTestBase(TestCase):
+    """Helpers shared by the handoff and Rev 1.2 suites."""
+
+    #: All three contact forms live on one page, so each is rendered with a
+    #: prefix to keep input ids unique (see ``views_frontend.FORM_PREFIXES``).
+    #: Posts therefore have to use the same prefix.
+    FORM_PREFIX = {
+        "frontend_submit_project_discussion": "project",
+        "frontend_submit_build_request": "build",
+        "frontend_submit_general_contact": "general",
+    }
+
     def set_lang(self, lang):
         self.client.cookies["django_language"] = lang
 
@@ -48,6 +59,15 @@ class HandoffTestCase(TestCase):
 
     def text(self, response):
         return response.content.decode("utf-8")
+
+    def post_inquiry(self, route, data):
+        prefix = self.FORM_PREFIX[route]
+        return self.client.post(
+            reverse(route), {f"{prefix}-{key}": value for key, value in data.items()}
+        )
+
+
+class HandoffTestCase(SiteTestBase):
 
     # ── 01 Navigation ───────────────────────────────────────────────────
     def test_01_all_six_pages_exist_in_every_language(self):
@@ -61,7 +81,7 @@ class HandoffTestCase(TestCase):
     def test_01_header_cta_links_straight_to_project_form(self):
         r = self.get("frontend_home")
         self.assertContains(r, "am-header-cta")
-        self.assertContains(r, "/contact/#project-discussion")
+        self.assertContains(r, "/contact/?cta=header#project-discussion")
 
     def test_01_rtl_direction_for_persian_and_arabic(self):
         for lang in ("fa", "ar"):
@@ -75,7 +95,7 @@ class HandoffTestCase(TestCase):
     def test_01_language_switcher_offers_three_languages(self):
         r = self.get("frontend_home")
         for lang in LANGS:
-            self.assertContains(r, "/set-language/{}/".format(lang))
+            self.assertContains(r, "?lang={}".format(lang))
 
     def test_01_mobile_menu_markup_present(self):
         r = self.get("frontend_home")
@@ -96,8 +116,8 @@ class HandoffTestCase(TestCase):
 
     def test_02_home_cta_routes_are_correct(self):
         r = self.get("frontend_home")
-        self.assertContains(r, "/contact/#project-discussion")
-        self.assertContains(r, "/contact/#build-request")
+        self.assertContains(r, "/contact/?cta=home-hero#project-discussion")
+        self.assertContains(r, "/contact/?cta=home-scope#build-request")
         self.assertContains(r, "/solutions/")
 
     def test_02_home_cta_copy_matches_handoff(self):
@@ -172,7 +192,7 @@ class HandoffTestCase(TestCase):
     def test_05_snapshots_hidden_without_approved_engagements(self):
         r = self.get("frontend_work", "en")
         self.assertNotContains(r, 'id="engagement-snapshots"')
-        self.assertContains(r, "Confidentiality Matters.")
+        self.assertContains(r, "Looking for Relevant Work and Confidentiality Matters?")
 
     def test_05_no_fabricated_case_studies_or_stock_claims(self):
         r = self.get("frontend_work", "en")
@@ -188,16 +208,16 @@ class HandoffTestCase(TestCase):
     # ── 06 Contact · Project Discussion ─────────────────────────────────
     def test_06_project_form_required_fields_and_multiselect(self):
         r = self.get("frontend_contact", "en")
-        self.assertContains(r, 'name="goal"')
-        self.assertEqual(self.text(r).count('name="needs"'), 11)
-        self.assertContains(r, 'name="consent"')
-        self.assertContains(r, 'name="website_url"')
+        self.assertContains(r, 'name="project-goal"')
+        self.assertEqual(self.text(r).count('name="project-needs"'), 11)
+        self.assertContains(r, 'name="project-consent"')
+        self.assertContains(r, 'name="project-website_url"')
 
     def test_06_project_form_success_and_storage(self):
         data = dict(BASE, goal="We want to grow in Oman",
                     needs=["growth_sales", "marketing"],
                     engagement="one_time", timeline="asap", notes="Please advise")
-        r = self.client.post(reverse("frontend_submit_project_discussion"), data)
+        r = self.post_inquiry("frontend_submit_project_discussion", data)
         self.assertEqual(r.status_code, 302)
         self.assertIn("sent=1", r["Location"])
         obj = InquirySubmission.objects.get(email=BASE["email"])
@@ -209,7 +229,7 @@ class HandoffTestCase(TestCase):
 
     def test_06_project_form_keeps_values_after_error(self):
         data = dict(BASE, goal="", name="Preserve This Name")
-        r = self.client.post(reverse("frontend_submit_project_discussion"), data)
+        r = self.post_inquiry("frontend_submit_project_discussion", data)
         self.assertEqual(r.status_code, 400)
         self.assertContains(r, "Preserve This Name", status_code=400)
         self.assertContains(r, "am-errorlist", status_code=400)
@@ -226,7 +246,7 @@ class HandoffTestCase(TestCase):
                     services=["market_research", "brand_identity"],
                     scope="5 reels and a landing page",
                     timeline="one_month", notes="No pricing please")
-        r = self.client.post(reverse("frontend_submit_build_request"), data)
+        r = self.post_inquiry("frontend_submit_build_request", data)
         self.assertEqual(r.status_code, 302)
         obj = InquirySubmission.objects.get(email=BASE["email"])
         self.assertEqual(obj.form_type, "build_request")
@@ -237,13 +257,14 @@ class HandoffTestCase(TestCase):
     def test_07_build_request_rejects_unknown_service(self):
         data = dict(BASE, engagement="one_time", divisions=["strategy"],
                     services=["made_up_service"], scope="x")
-        r = self.client.post(reverse("frontend_submit_build_request"), data)
+        r = self.post_inquiry("frontend_submit_build_request", data)
         self.assertEqual(r.status_code, 400)
         self.assertEqual(InquirySubmission.objects.count(), 0)
 
     def test_07_build_form_exposes_all_30_catalogue_services(self):
         r = self.get("frontend_contact", "en")
-        self.assertEqual(self.text(r).count('name="services"'), 30)
+        self.assertEqual(self.text(r).count('name="build-services"'), 31)
+        self.assertContains(r, "AI-Powered Video Production")
         self.assertContains(r, "AM Marketing &amp; Growth")
         self.assertContains(r, "Request a Proposal")
 
@@ -256,7 +277,7 @@ class HandoffTestCase(TestCase):
     # ── 08 General Contact ──────────────────────────────────────────────
     def test_08_general_contact_delivers_reason_and_message(self):
         data = dict(BASE, reason="partnership", message="Hello AM Business")
-        r = self.client.post(reverse("frontend_submit_general_contact"), data)
+        r = self.post_inquiry("frontend_submit_general_contact", data)
         self.assertEqual(r.status_code, 302)
         obj = InquirySubmission.objects.get(email=BASE["email"])
         self.assertEqual(obj.form_type, "general_contact")
@@ -266,23 +287,23 @@ class HandoffTestCase(TestCase):
     def test_08_general_contact_optional_fields(self):
         data = {"name": "Minimal", "email": "minimal@example.com",
                 "message": "Just a note", "consent": "on", "website_url": ""}
-        r = self.client.post(reverse("frontend_submit_general_contact"), data)
+        r = self.post_inquiry("frontend_submit_general_contact", data)
         self.assertEqual(r.status_code, 302)
 
     def test_08_consent_is_mandatory(self):
         data = dict(BASE, consent="", message="No consent")
-        r = self.client.post(reverse("frontend_submit_general_contact"), data)
+        r = self.post_inquiry("frontend_submit_general_contact", data)
         self.assertEqual(r.status_code, 400)
         self.assertEqual(InquirySubmission.objects.count(), 0)
 
     # ── 09 CRM / Email ──────────────────────────────────────────────────
     def test_09_all_three_form_types_are_retrievable(self):
-        self.client.post(reverse("frontend_submit_project_discussion"),
+        self.post_inquiry("frontend_submit_project_discussion",
                          dict(BASE, goal="grow"))
-        self.client.post(reverse("frontend_submit_build_request"),
+        self.post_inquiry("frontend_submit_build_request",
                          dict(BASE, engagement="one_time", divisions=["strategy"],
                               services=["market_research"], scope="1"))
-        self.client.post(reverse("frontend_submit_general_contact"),
+        self.post_inquiry("frontend_submit_general_contact",
                          dict(BASE, reason="other", message="hi"))
         self.assertEqual(InquirySubmission.objects.count(), 3)
         self.assertEqual(
@@ -291,19 +312,19 @@ class HandoffTestCase(TestCase):
         )
 
     def test_09_submission_has_id_timestamp_and_consent_record(self):
-        self.client.post(reverse("frontend_submit_general_contact"),
-                         dict(BASE, message="hi"))
+        self.post_inquiry("frontend_submit_general_contact",
+                          dict(BASE, message="hi"))
         obj = InquirySubmission.objects.get()
         self.assertRegex(obj.submission_id, r"^AM-[0-9A-F]{10}$")
         self.assertIsNotNone(obj.created_at)
         self.assertTrue(obj.consent)
-        self.assertEqual(obj.privacy_version, "v1.0")
+        self.assertEqual(obj.privacy_version, "v1.4")
         self.assertIn("Response to website inquiry", obj.consent_purpose)
         self.assertEqual(obj.status, "new")
 
     def test_09_admin_inbox_is_protected_and_retrievable(self):
-        self.client.post(reverse("frontend_submit_general_contact"),
-                         dict(BASE, message="hi"))
+        self.post_inquiry("frontend_submit_general_contact",
+                          dict(BASE, message="hi"))
         r = self.client.get(reverse("admin_inquiries"))
         self.assertIn(r.status_code, (302, 301))  # login required
         user = User.objects.create_superuser("qa", "qa@example.com", "pass12345")
@@ -319,8 +340,8 @@ class HandoffTestCase(TestCase):
     def test_09_inbox_status_workflow(self):
         user = User.objects.create_superuser("qa2", "qa2@example.com", "pass12345")
         self.client.force_login(user)
-        self.client.post(reverse("frontend_submit_general_contact"),
-                         dict(BASE, message="hi"))
+        self.post_inquiry("frontend_submit_general_contact",
+                          dict(BASE, message="hi"))
         obj = InquirySubmission.objects.get()
         self.client.post(reverse("admin_inquiries"),
                          {"action": "status", "pk": obj.pk, "status": "contacted"})
@@ -330,7 +351,7 @@ class HandoffTestCase(TestCase):
     # ── 10 Spam ─────────────────────────────────────────────────────────
     def test_10_honeypot_stores_nothing_but_pretends_success(self):
         data = dict(BASE, message="spam", website_url="http://bot.example")
-        r = self.client.post(reverse("frontend_submit_general_contact"), data)
+        r = self.post_inquiry("frontend_submit_general_contact", data)
         self.assertEqual(r.status_code, 302)
         self.assertIn("sent=1", r["Location"])
         self.assertEqual(InquirySubmission.objects.count(), 0)
@@ -338,7 +359,7 @@ class HandoffTestCase(TestCase):
     def test_10_html_is_stripped_from_text_fields(self):
         data = dict(BASE, message="<script>alert(1)</script>Hello",
                     goal="<b>bold</b>")
-        self.client.post(reverse("frontend_submit_project_discussion"), data)
+        self.post_inquiry("frontend_submit_project_discussion", data)
         obj = InquirySubmission.objects.get()
         self.assertNotIn("<script>", obj.message)
         self.assertNotIn("<b>", obj.goal)
@@ -353,7 +374,7 @@ class HandoffTestCase(TestCase):
     def test_11_sticky_mobile_bar_has_real_buttons(self):
         r = self.get("frontend_home")
         self.assertContains(r, "am-mobile-bar")
-        self.assertContains(r, "/contact/#project-discussion")
+        self.assertContains(r, "/contact/?cta=mobile-bar#project-discussion")
 
     def test_11_theme_has_mobile_breakpoints(self):
         from pathlib import Path
@@ -381,7 +402,8 @@ class HandoffTestCase(TestCase):
 
     def test_12_privacy_microcopy_on_all_three_forms(self):
         r = self.get("frontend_contact", "en")
-        self.assertEqual(self.text(r).count("By submitting this form"), 3)
+        consent = "I agree to be contacted by AM Business regarding my inquiry."
+        self.assertEqual(self.text(r).count(consent), 3)
         self.assertContains(r, "/page/privacy/")
 
     # ── 13 SEO ──────────────────────────────────────────────────────────
@@ -459,13 +481,16 @@ class HandoffTestCase(TestCase):
 
     # ── 16 Delivery / seed / API ────────────────────────────────────────
     def test_16_seed_command_is_idempotent(self):
-        call_command("seed_handoff", verbosity=0)
+        call_command("seed_rev14", verbosity=0)
         first = Solution.objects.count()
-        call_command("seed_handoff", verbosity=0)
+        call_command("seed_rev14", verbosity=0)
         self.assertEqual(Solution.objects.count(), first)
         self.assertEqual(first, 4)
-        self.assertEqual(Industry.objects.filter(name_en__gt="").count(), 6)
-        self.assertEqual(LeadershipRole.objects.filter(title_en__gt="").count(), 3)
+        self.assertEqual(Industry.objects.filter(name_en__gt="", is_active=True).count(), 6)
+        # Rev 1.4 (A-06): two named leaders.
+        leaders = LeadershipRole.objects.filter(name_en__gt="", is_active=True)
+        self.assertEqual(leaders.count(), 2)
+        self.assertEqual(leaders.first().name_en, "Dr. Ashkan Masoumian")
 
     def test_16_seeded_solution_copy_is_approved_english(self):
         call_command("seed_handoff", verbosity=0)
@@ -484,8 +509,8 @@ class HandoffTestCase(TestCase):
 
     def test_16_inquiry_inbox_api_never_leaks_personal_data(self):
         """Handoff §SUBMISSION: secure storage, retrievable only by the owner."""
-        self.client.post(reverse("frontend_submit_general_contact"),
-                         dict(BASE, message="Private business request"))
+        self.post_inquiry("frontend_submit_general_contact",
+                          dict(BASE, message="Private business request"))
         for url in ("/api/v1/inquiry-submissions/", "/api/v1/messages/",
                     "/api/v1/newsletter/"):
             with self.subTest(url=url):
@@ -503,6 +528,9 @@ class HandoffTestCase(TestCase):
         self.assertContains(r, "qa@example.com")
 
     def test_16_public_api_index_has_no_pricing_or_newsletter(self):
+        self.assertEqual(self.client.get("/api/").status_code, 403)
+        user = User.objects.create_superuser("apiindex", "index@example.com", "pass12345")
+        self.client.force_login(user)
         r = self.client.get("/api/")
         self.assertEqual(r.status_code, 200)
         body = r.content.decode("utf-8").lower()
@@ -549,3 +577,181 @@ class HandoffTestCase(TestCase):
         self.assertContains(r, "نام کامل")
         r = self.get("frontend_contact", "ar")
         self.assertContains(r, "الاسم الكامل")
+
+
+# ══════════════════════════════════════════════════════════════════════════
+#  Rev 1.2 corrections (client handoff, 08 December 2026)
+# ══════════════════════════════════════════════════════════════════════════
+
+class Revision12Tests(SiteTestBase):
+    """The five corrections the client listed for Rev 1.2."""
+
+    # ── 01 Official brand colours ───────────────────────────────────────
+    def test_rev12_uses_official_brand_colours(self):
+        from pathlib import Path
+        from django.conf import settings
+        css = (Path(settings.BASE_DIR) / "static" / "frontend" / "css" / "theme.css").read_text(encoding="utf-8").lower()
+        for colour in ("#400a56", "#ebcd6a", "#b4751b"):
+            self.assertIn(colour, css)
+        # The handoff's own proposed values are superseded by the brand file.
+        for retired in ("#281333", "#c5a367", "#530e69", "#e2a83e"):
+            self.assertNotIn(retired, css)
+
+    def test_rev12_dashboard_palette_starts_with_brand_colours(self):
+        from core.views import COLOR_PALETTE
+        self.assertEqual([c.lower() for c in COLOR_PALETTE[:3]], ["#400a56", "#2c0739", "#5a1276"])
+        self.assertIn("#ebcd6a", [c.lower() for c in COLOR_PALETTE])
+        self.assertIn("#b4751b", [c.lower() for c in COLOR_PALETTE])
+
+    # ── 02 How We Work matches the approved p.26 copy ───────────────────
+    def test_rev12_how_we_work_uses_approved_steps(self):
+        import html as html_lib
+        import re
+        html = self.text(self.get("frontend_home", "en"))
+        section = re.search(r'id="how-we-work".*?</section>', html, re.S)
+        self.assertIsNotNone(section)
+        block = section.group(0)
+        titles = [html_lib.unescape(t).strip() for t in re.findall(r'am-step__title">([^<]+)<', block)]
+        self.assertEqual(
+            titles,
+            ["Understand & Diagnose", "Strategize & Define",
+             "Create, Build & Activate", "Measure, Improve & Grow"],
+        )
+        for wrong in (">Research<", ">Strategy<", ">Execution<", ">Measure<"):
+            self.assertNotIn(wrong, block)
+
+    def test_rev12_how_we_work_is_translated(self):
+        for lang, first in (("fa", "درک و تشخیص"), ("ar", "افهم وحلل")):
+            with self.subTest(lang=lang):
+                self.assertContains(self.get("frontend_home", lang), first)
+
+    # ── 03 Approved social links, Instagram pending ─────────────────────
+    def test_rev12_footer_publishes_approved_social_links(self):
+        call_command("seed_data", verbosity=0)
+        html = self.text(self.get("frontend_home", "en"))
+        self.assertIn("linkedin.com/showcase/ambusinessintl", html)
+        self.assertIn("wa.me/96894749749", html)
+        self.assertNotIn("linkedin.com/company/ambusinessintl", html)
+        # The contact page's "Direct contact" block shows the same profiles.
+        contact = self.text(self.get("frontend_contact", "en"))
+        self.assertIn("linkedin.com/showcase/ambusinessintl", contact)
+        self.assertIn("wa.me/96894749749", contact)
+        self.assertNotIn("linkedin.com/company/ambusinessintl", contact)
+
+    def test_rev12_unconfirmed_instagram_is_not_published(self):
+        from core.models import SiteSettings
+        from core.views_frontend import INSTAGRAM_CONFIRMED
+        call_command("seed_data", verbosity=0)
+        site = SiteSettings.objects.first()
+        if site is not None:
+            # A full URL must be recognised and hidden just like a bare handle.
+            site.footer_instagram = "https://www.instagram.com/ambusinessintl/"
+            site.save(update_fields=["footer_instagram"])
+        html = self.text(self.get("frontend_home", "en"))
+        if not INSTAGRAM_CONFIRMED:
+            self.assertNotIn("instagram.com/ambusinessintl", html)
+
+    def test_rev12_social_url_normalisation(self):
+        from core.views_frontend import social_profile_url
+        self.assertEqual(
+            social_profile_url("showcase/ambusinessintl", "linkedin"),
+            "https://www.linkedin.com/showcase/ambusinessintl",
+        )
+        self.assertEqual(
+            social_profile_url("ambusinessintl", "linkedin"),
+            "https://www.linkedin.com/company/ambusinessintl",
+        )
+        self.assertEqual(
+            social_profile_url("https://example.com/x", "linkedin"),
+            "https://example.com/x",
+        )
+        self.assertEqual(
+            social_profile_url("+968 94 749 749", "whatsapp"),
+            "https://wa.me/96894749749",
+        )
+
+    # ── 04 Section numbering is annotated, never silently skipped ───────
+    def test_rev12_section_gaps_are_documented_in_templates(self):
+        from pathlib import Path
+        from django.conf import settings
+        root = Path(settings.BASE_DIR) / "templates" / "frontend"
+        self.assertIn("section 10 is internal-only",
+                      (root / "solutions.html").read_text(encoding="utf-8"))
+        # Work section 03 (verified snapshots) stays conditional and hidden
+        # until approved engagements exist.
+        self.assertIn("{% if snapshots %}", (root / "work.html").read_text(encoding="utf-8"))
+        self.assertIn('id="engagement-snapshots"', (root / "work.html").read_text(encoding="utf-8"))
+
+    def test_rev12_services_and_solutions_numbering_is_sequential(self):
+        import re
+        from pathlib import Path
+        from django.conf import settings
+        root = Path(settings.BASE_DIR) / "templates" / "frontend"
+        for name in ("services.html", "solutions.html", "work.html", "index.html", "about.html"):
+            text = (root / name).read_text(encoding="utf-8")
+            numbers = [int(n) for n in re.findall(r"═+ (\d{2}) [—-]", text)]
+            with self.subTest(template=name):
+                self.assertEqual(numbers, sorted(numbers))
+
+    def test_rev12_work_preview_stays_hidden_without_licensed_projects(self):
+        """W-04/H-10: no preview, no "coming soon" text, no broken tiles."""
+        self.assertEqual(WorkItem.objects.count(), 0)
+        home = self.text(self.get("frontend_home", "en"))
+        self.assertNotIn('id="work-preview"', home)
+        self.assertNotIn("Approved project image pending", home)
+        self.assertNotIn("published here", home)
+        work = self.text(self.get("frontend_work", "en"))
+        self.assertNotIn("published here", work)
+
+    # ── 05 Only the founder; no "hypothetical manager" impression ───────
+    def test_rev12_about_shows_only_the_founder(self):
+        call_command("seed_handoff", verbosity=0)
+        html = self.text(self.get("frontend_about", "en"))
+        self.assertIn("Dr. Ashkan Masoumian", html)
+        self.assertIn("Founder &amp; CEO", html)
+        self.assertNotIn("Creative Director", html)
+        self.assertNotIn("Media Production Director", html)
+        self.assertNotIn("Functional Leadership Across", html)
+        self.assertNotIn("hypothetical", html.lower())
+        self.assertNotIn("فرضی", html)
+
+    def test_rev12_leadership_repair_is_idempotent(self):
+        from core import repairs
+        repairs.normalize_leadership_roster()
+        first = list(LeadershipRole.objects.values_list("pk", "title_en"))
+        repairs.normalize_leadership_roster()
+        self.assertEqual(first, list(LeadershipRole.objects.values_list("pk", "title_en")))
+        self.assertEqual(len(first), 1)
+
+    def test_rev12_legacy_founder_bio_is_replaced_with_approved_copy(self):
+        """A database seeded before Rev 1.2 keeps the old bio; repair fixes it."""
+        from core import repairs
+        founder = LeadershipRole.objects.order_by("order", "id").first()
+        founder.bio_en = ("Founder and CEO of AM Business. Leads strategic direction, "
+                          "corporate growth, business development, partnerships and GCC expansion.")
+        founder.bio_fa = "بنیان‌گذار و مدیرعامل ای ام بیزینس. متن قدیمی."
+        founder.save(update_fields=["bio_en", "bio_fa"])
+
+        repairs.normalize_leadership_roster()
+
+        founder.refresh_from_db()
+        self.assertTrue(founder.bio_en.startswith("Leads the strategic direction, growth, "
+                                                  "major client relationships"))
+        self.assertNotIn("corporate growth", founder.bio_en)
+        self.assertNotIn("متن قدیمی", founder.bio_fa)
+
+        # The approved sentence reaches the rendered page.
+        html = self.text(self.get("frontend_about", "en"))
+        self.assertIn("Leads the strategic direction, growth, major client relationships", html)
+
+    def test_rev12_editor_written_bio_is_preserved(self):
+        """Only known legacy seed text is replaced; hand-written prose is not."""
+        from core import repairs
+        founder = LeadershipRole.objects.order_by("order", "id").first()
+        founder.bio_en = "An approved biography the owner wrote by hand."
+        founder.save(update_fields=["bio_en"])
+
+        repairs.normalize_leadership_roster()
+
+        founder.refresh_from_db()
+        self.assertEqual(founder.bio_en, "An approved biography the owner wrote by hand.")

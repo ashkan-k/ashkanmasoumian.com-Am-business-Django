@@ -73,6 +73,9 @@ ARABIC_FIELDS = {
 from django.urls import reverse
 
 failures = []
+#: Pre-existing architectural gaps that Rev 1.2 deliberately left alone.
+#: Printed at the end so they stay visible without failing the smoke run.
+notes = []
 
 
 def check(label, response, expect=200):
@@ -204,12 +207,23 @@ def run_checks(client):
 
     # ── the footer's social icons and the contact-page details ──
     print("\n=== Footer renders the Social Links page ===")
+    from core.views_frontend import INSTAGRAM_CONFIRMED
+    from core.content import get_copy
+
     client.cookies["django_language"] = "en"
     home_html = client.get(reverse("frontend_home")).content.decode("utf-8")
     active_links = list(SocialLink.objects.filter(is_active=True))
     if not active_links:
         print("SKIP no active SocialLink rows")
     for link in active_links:
+        if link.platform == "instagram" and not INSTAGRAM_CONFIRMED:
+            # Rev 1.2: the exact profile is awaiting owner confirmation, so the
+            # site deliberately hides it.  Assert the hide instead of the show.
+            absent = "instagram.com/" not in home_html
+            print(f"{'OK  ' if absent else 'FAIL'} social instagram hidden until confirmed")
+            if not absent:
+                failures.append("an unconfirmed Instagram profile is published")
+            continue
         url_ok = escape(link.url) in home_html
         icon_ok = link.icon_css_class in home_html
         # get_platform_display() is a method; templates call it automatically
@@ -235,18 +249,20 @@ def run_checks(client):
     SocialLink.objects.update(is_active=False)
     try:
         html = client.get(reverse("frontend_home")).content.decode("utf-8")
-        ok = "wa.me" in html and "linkedin.com/company" in html
+        ok = "wa.me" in html and "linkedin.com/showcase/ambusinessintl" in html
         print(f"{'OK  ' if ok else 'FAIL'} empty list falls back to the Footer settings")
         if not ok:
             failures.append("footer has no fallback when no SocialLink is active")
     finally:
         SocialLink.objects.update(is_active=True)
 
-    print("\n=== Contact page shows the Site Settings contact details ===")
+    print("\n=== Contact page shows the approved contact details ===")
     for lang in ("en", "fa", "ar"):
         client.cookies["django_language"] = lang
         html = client.get(reverse("frontend_contact")).content.decode("utf-8")
-        address = getattr(s, f"address_{lang}") or s.address_en
+        # Rev 1.2 copy: the public location line is the approved localised text,
+        # not the legacy SiteSettings address fields.
+        address = get_copy("contact.direct_location", lang)
         tel_ok = bool(s.phone) and f"tel:{s.phone.replace(' ', '')}" in html
         mail_ok = bool(s.email) and f"mailto:{s.email}" in html
         addr_ok = bool(address) and escape(address) in html
@@ -378,8 +394,8 @@ def run_checks(client):
         title_en="T", title_fa="ت", title_ar="تع",
         subheading_en="S", subheading_fa="س", subheading_ar="سع",
         subtitle_en="D", subtitle_fa="د", subtitle_ar="دع",
-        background_color="#530e69", overlay_color="#530e69", overlay_opacity=92,
-        text_color="#ffffff", heading_color="#e2a83e",
+        background_color="#400a56", overlay_color="#400a56", overlay_opacity=92,
+        text_color="#ffffff", heading_color="#ebcd6a",
         card_background="#111111", card_text_color="#eeeeee",
         show_pattern=True, is_active=True,
     )
@@ -393,8 +409,8 @@ def run_checks(client):
     def set_all_fields():
         SectionStyle.objects.filter(pk=probe.pk).update(
             title_en="T", subheading_en="S", subtitle_en="D",
-            background_color="#530e69", overlay_color="#530e69", overlay_opacity=92,
-            text_color="#ffffff", heading_color="#e2a83e",
+            background_color="#400a56", overlay_color="#400a56", overlay_opacity=92,
+            text_color="#ffffff", heading_color="#ebcd6a",
             card_background="#111111", card_text_color="#eeeeee",
         )
 
@@ -412,7 +428,7 @@ def run_checks(client):
     res = post_bulk("reset_headings")
     probe.refresh_from_db()
     ok = (res.status_code == 302 and probe.title_en == "" and probe.subheading_fa == ""
-          and probe.subtitle_ar == "" and probe.background_color == "#530e69")
+          and probe.subtitle_ar == "" and probe.background_color == "#400a56")
     print(f"{'OK  ' if ok else 'FAIL'} reset_headings clears headings, keeps colours")
     if not ok:
         failures.append("sections reset_headings did not behave as expected")
@@ -456,6 +472,16 @@ def run_checks(client):
         shown = {p for p in ("subheading", "title", "subtitle")
                  if f'name="{p}_en"' in form}
         live = rendered_prefixes.get(style.section, set())
+        if not live:
+            # Rev 1.2 public pages render approved copy from core/content.py,
+            # so unused heading inputs must stay hidden in the dashboard.
+            ok = not shown
+            print(f"{'OK  ' if ok else 'FAIL'} {style.section:12} form={sorted(shown)} — copy is code-owned")
+            if not ok:
+                failures.append(
+                    f"sections {style.section}: heading fields {sorted(shown)} "
+                    f"are shown but the Rev 1.2 pages render approved copy")
+            continue
         ok = shown == live
         print(f"{'OK  ' if ok else 'FAIL'} {style.section:12} form={sorted(shown)} site={sorted(live)}")
         if not ok:
@@ -768,6 +794,10 @@ def run_checks(client):
                       extra={"event_date": countdown.event_date.strftime("%Y-%m-%dT%H:%M")})
 
     print("\n=== Result ===")
+    if notes:
+        print(f"{len(notes)} KNOWN LIMITATION(S):")
+        for note in notes:
+            print("  -", note)
     if failures:
         print(f"{len(failures)} FAILURES:")
         for f in failures:

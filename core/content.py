@@ -1,9 +1,14 @@
 """Approved website copy for AM Business.
 
-The English strings below are transcribed verbatim from the client handoff
-``AM_Business_Website_FINAL_Visual_NoCode_Designer_Handoff_FA.pdf`` (v1.0,
-16 October 2026, pages 12–32).  The handoff states that the approved English
-copy is authoritative and must not be edited or expanded by the implementer.
+The English strings below are transcribed from the client handoff
+``AM_Business_Website_FINAL_Designer_Handoff_2027_REV1.2_FA_EN.pdf``
+(Rev 1.2, 08 December 2026), which supersedes the earlier v1.0 document.
+The handoff states that the approved English copy is authoritative and must
+not be edited or expanded by the implementer.
+
+Where Rev 1.2 itself is internally inconsistent (for example the p.19 "How We
+Work" mockup, which contradicts the p.26 approved copy), the approved copy
+wins and the deviation is noted at the point of use.
 
 Persian and Arabic are translations of that approved copy.  When a
 translation is omitted the English string is used as the fallback, so the
@@ -64,6 +69,17 @@ COMMON = {
     "label_why_solution": t("Why This Solution?", "چرا این راهکار؟", "لماذا هذا الحل؟"),
     "label_risk": t("What Can Happen Without a Clear Approach?", "بدون رویکردی روشن چه رخ میدهد؟", "ما الذي قد يحدث دون نهج واضح؟"),
     "label_approach": t("How AM Business Approaches It", "رویکرد ای ام بیزینس", "كيف يتعامل إي إم بيزنس مع ذلك"),
+    "consent_label": t(
+        "I agree to be contacted by AM Business regarding my inquiry. My information will be handled in accordance with the Privacy Policy.",
+        "موافقم که ای ام بیزینس درباره درخواستم با من تماس بگیرد. اطلاعات من مطابق سیاست حفظ حریم خصوصی پردازش خواهد شد.",
+        "أوافق على أن يتواصل معي إي إم بيزنس بخصوص استفساري. ستُعامل معلوماتي وفقاً لسياسة الخصوصية.",
+    ),
+    "sending": t("Sending...", "در حال ارسال...", "جارٍ الإرسال..."),
+    "view": t("View", "مشاهده", "عرض"),
+    "download": t("Download", "دانلود", "تنزيل"),
+    "all": t("All", "همه", "الكل"),
+    "change_selection": t("Change selection", "تغییر انتخاب", "تغيير الاختيار"),
+    "interested_in": t("Interested in", "علاقه‌مند به", "مهتم بـ"),
 }
 
 # ────────────────────────────────────────────────────────────────────────
@@ -102,8 +118,16 @@ ABOUT = {
         "نعمل كشريك نمو استراتيجي، نجمع بين البحث والاستراتيجية والإبداع والتسويق والقدرات الرقمية "
         "والذكاء الاصطناعي ضمن نموذج أعمال واحد متكامل.",
     ),
+    "hero_tagline": t("From Vision to Success.", "از چشم‌انداز تا موفقیت.", "من الرؤية إلى النجاح."),
+    "hero_line": t("Oman-Based. GCC-Focused.", "مستقر در عمان. متمرکز بر خلیج فارس.", "قاعدة في عُمان. تركيز على الخليج."),
+    "profile_link": t("Download Company Profile", "دانلود پروفایل شرکت", "تنزيل ملف الشركة"),
+    "connect_link": t("AM Business Connect", "ای ام بیزینس کانکت", "إي إم بيزنس كونكت"),
+    "connect_intro": t("Company documents and selected work examples in one shareable page.",
+                       "اسناد شرکت و نمونه‌های منتخب کار در یک صفحه قابل اشتراک‌گذاری.",
+                       "وثائق الشركة وأمثلة مختارة من الأعمال في صفحة واحدة قابلة للمشاركة."),
 
     "who_title": t("Who We Are", "ما کیستیم", "من نحن"),
+    "model_eyebrow": t("Our Business Model", "مدل کسب‌وکار ما", "نموذج أعمالنا"),
     "who_p1": t(
         "AM Business helps ambitious businesses and organizations make better decisions, build stronger brands, "
         "strengthen their market position, develop smarter capabilities, and accelerate sustainable growth.",
@@ -283,36 +307,52 @@ ABOUT = {
         "والوعي الثقافي وفرص النمو.",
     ),
 
-    "leadership_title": t("Leadership & Management Structure", "ساختار رهبری و مدیریت", "هيكل القيادة والإدارة"),
+    # ── 09 — FOUNDER & CEO ──────────────────────────────────────────────
+    # Rev 1.2, A-06: only the founder is presented on the site. The former
+    # "Creative Director" / "Media Production Director" / "Functional
+    # Leadership Across" cards were removed because they implied a management
+    # roster the client never approved. That is a *scope* decision, not a
+    # statement that other roles are illustrative or fictitious: Mr. Payam is
+    # a real person with an official portrait in the Company Profile, he is
+    # simply not introduced in this section.
+    "leadership_title": t("Leadership", "رهبری", "القيادة"),
     "leadership_note": t(
-        "Role titles do not imply named individuals or photos in the Leadership section.",
-        "عناوین نقشها به معنای حضور افراد نامبرده یا تصاویر در بخش رهبری نیست.",
-        "لا تعني مسميات الأدوار وجود أفراد محددين أو صور في قسم القيادة.",
+        "AM Business is led by its founder and supported by specialist expertise configured around each engagement.",
+        "ای ام بیزینس توسط بنیان‌گذار خود رهبری می‌شود و تخصص‌های تخصصی متناسب با هر پروژه پیرامون آن گرد می‌آیند.",
+        "يقود إي إم بيزنس مؤسسها، بدعم من خبرات متخصصة تُهيَّأ حول كل ارتباط.",
     ),
     "leadership_roles": [
         obj(
-            name=t("Founder & CEO", "بنیانگذار و مدیرعامل", "المؤسس والرئيس التنفيذي"),
-            text=t("Strategic Direction / Corporate Growth / Business Development / Partnerships / GCC Expansion",
-                   "جهتگیری استراتژیک / رشد سازمانی / توسعه کسبوکار / مشارکتها / گسترش در خلیج فارس",
-                   "التوجه الاستراتيجي / نمو الشركة / تطوير الأعمال / الشراكات / التوسع الخليجي"),
+            role_title=t("Founder & CEO", "بنیان‌گذار و مدیرعامل", "المؤسس والرئيس التنفيذي"),
+            name=t("Dr. Ashkan Masoumian", "دکتر اشکان معصومیان", "د. أشكان معصوميان"),
+            focus_label=t("Focus", "تمرکز", "التركيز"),
+            text=t(
+                "Business Strategy · Strategic Advisory · Business Development · Strategic Partnerships · GCC Growth",
+                "استراتژی کسب‌وکار · مشاوره استراتژیک · توسعه کسب‌وکار · مشارکت‌های استراتژیک · رشد در خلیج فارس",
+                "استراتيجية الأعمال · الاستشارات الاستراتيجية · تطوير الأعمال · الشراكات الاستراتيجية · النمو الخليجي",
+            ),
+            bio=t(
+                "Leads the strategic direction, growth, major client relationships, and overall development of AM Business.",
+                "رهبری جهت‌گیری استراتژیک، رشد، روابط با مشتریان کلیدی و توسعه کلی ای ام بیزینس.",
+                "يقود التوجه الاستراتيجي والنمو وعلاقات العملاء الرئيسيين والتطوير الشامل لإي إم بيزنس.",
+            ),
         ),
         obj(
-            name=t("Creative Director", "مدیر خلاقیت", "المدير الإبداعي"),
-            text=t("Creative Direction / Brand Standards / Visual Communication / Design Quality",
-                   "جهتدهی خلاقانه / استانداردهای برند / ارتباط بصری / کیفیت طراحی",
-                   "التوجيه الإبداعي / معايير العلامة / التواصل البصري / جودة التصميم"),
-        ),
-        obj(
-            name=t("Media Production Director", "مدیر تولید رسانه", "مدير إنتاج الوسائط"),
-            text=t("Photography / Videography / Production / Editing / Post-Production Quality",
-                   "عکاسی / فیلمبرداری / تولید / تدوین / کیفیت پساتولید",
-                   "التصوير / الفيديو / الإنتاج / المونتاج / جودة ما بعد الإنتاج"),
+            role_title=t("Operations & Project Delivery Manager", "مدیر عملیات و تحویل پروژه‌ها", "مدير العمليات وتسليم المشاريع"),
+            name=t("Payam Yarkhodaie", "پیام یارخدایی", "بيام يارخدايي"),
+            focus_label=t("Focus", "تمرکز", "التركيز"),
+            text=t(
+                "Operations Management · Project Coordination · Execution Follow-Up · Service Delivery · Workflow Organization",
+                "مدیریت عملیات · هماهنگی پروژه‌ها · پیگیری اجرا · تحویل خدمات · سازمان‌دهی گردش کار",
+                "إدارة العمليات · تنسيق المشاريع · متابعة التنفيذ · تسليم الخدمات · تنظيم سير العمل",
+            ),
+            bio=t(
+                "Oversees internal operations, project coordination, execution flow, and service delivery across selected AM Business engagements.",
+                "نظارت بر عملیات داخلی، هماهنگی پروژه‌ها، جریان اجرا و تحویل خدمات در همکاری‌های منتخب ای ام بیزینس.",
+                "يشرف على العمليات الداخلية وتنسيق المشاريع وسير التنفيذ وتسليم الخدمات في تعاقدات مختارة لإي إم بيزنس.",
+            ),
         ),
     ],
-    "leadership_functional_label": t("Functional Leadership Across", "رهبری کارکردی در حوزههای", "قيادة وظيفية عبر"),
-    "leadership_functional": t("Strategy / Marketing / Digital / AI / Technology / Research / Professional Advisory",
-                               "استراتژی / بازاریابی / دیجیتال / هوش مصنوعی / فناوری / پژوهش / مشاوره حرفهای",
-                               "الاستراتيجية / التسويق / الرقمنة / الذكاء الاصطناعي / التقنية / البحث / الاستشارات المهنية"),
 
     "standards_title": t("The Standard We Work By.", "استانداردی که با آن کار میکنیم.", "المعيار الذي نعمل به."),
     "standards_items": [
@@ -339,6 +379,74 @@ ABOUT = {
 
     "cta_title": t("Have a Business Challenge or Growth Opportunity?", "چالش کسبوکاری یا فرصت رشدی دارید؟", "لديك تحدٍّ في أعمالك أو فرصة نمو؟"),
     "cta_text": t("Let's start with a conversation.", "بیایید با یک گفتگو آغاز کنیم.", "لنبدأ بمحادثة."),
+}
+
+# ────────────────────────────────────────────────────────────────────────
+#  HOME (pages 25–27)
+# ────────────────────────────────────────────────────────────────────────
+
+HOME = {
+    "hero_eyebrow": t("INTEGRATED BUSINESS GROWTH & TRANSFORMATION COMPANY",
+                      "شرکت یکپارچه رشد و تحول کسب‌وکار",
+                      "شركة متكاملة لنمو الأعمال وتحولها"),
+    "hero_title": t("From Vision to Success.", "از چشم‌انداز تا موفقیت.", "من الرؤية إلى النجاح."),
+    "hero_services": t("Strategy · Creative · Marketing & Growth · Digital & AI",
+                       "استراتژی · خلاقیت · بازاریابی و رشد · دیجیتال و هوش مصنوعی",
+                       "الاستراتيجية · الإبداع · التسويق والنمو · الرقمنة والذكاء الاصطناعي"),
+    "hero_strip": t("Oman-Based · GCC-Focused · Four Integrated Divisions",
+                    "مستقر در عمان · متمرکز بر خلیج فارس · چهار بخش یکپارچه",
+                    "قاعدة في عُمان · تركيز على الخليج · أربعة أقسام متكاملة"),
+    "about_title": t("About AM Business", "درباره ای ام بیزینس", "عن إي إم بيزنس"),
+    "divisions_title": t("Four Integrated Divisions.", "چهار بخش یکپارچه.", "أربعة أقسام متكاملة."),
+    "divisions_intro": t("Strategy, creativity, marketing and digital capability — connected around your business objective.",
+                         "استراتژی، خلاقیت، بازاریابی و قابلیت دیجیتال — پیوسته حول هدف کسب‌وکار شما.",
+                         "الاستراتيجية والإبداع والتسويق والقدرة الرقمية — مترابطة حول هدف أعمالك."),
+    "solutions_eyebrow": t("BUSINESS SOLUTIONS", "راهکارهای کسب‌وکار", "حلول الأعمال"),
+    "scope_title": t("Build Your Own Scope.", "دامنه خود را بسازید.", "ابنِ نطاقك الخاص."),
+    "scope_eyebrow": t("Need a Specific Service?", "به یک خدمت مشخص نیاز دارید؟", "تحتاج خدمة محددة؟"),
+    "scope_text": t("Know which services you need? Choose the relevant divisions and services and tell us the approximate scope.",
+                    "می‌دانید به کدام خدمات نیاز دارید؟ بخش‌ها و خدمات مرتبط را انتخاب کنید و دامنه تقریبی را بگویید.",
+                    "تعرف الخدمات التي تحتاجها؟ اختر الأقسام والخدمات ذات الصلة وأخبرنا بالنطاق التقريبي."),
+    "why_eyebrow": t("WHY AM BUSINESS", "چرا ای ام بیزینس", "لماذا إي إم بيزنس"),
+    "who_serve_eyebrow": t("WHO WE SERVE", "به چه کسانی خدمت می‌کنیم", "من نخدم"),
+    "who_serve_title": t("Built Around Different Business Goals.", "ساخته‌شده حول اهداف گوناگون کسب‌وکار.", "مبني حول أهداف أعمال مختلفة."),
+    "gcc_eyebrow": t("REGIONAL PERSPECTIVE", "نگاه منطقه‌ای", "منظور إقليمي"),
+    "work_eyebrow": t("SELECTED WORK", "نمونه‌کارهای منتخب", "أعمال مختارة"),
+    "work_title": t("Relevant examples, shared where appropriate.", "نمونه‌های مرتبط، در صورت تناسب.", "أمثلة ذات صلة، تُشارك عند الاقتضاء."),
+    "work_text": t("Approved work examples are published here only where they are genuine and permitted. Relevant work can also be shared during qualified business discussions.",
+                   "نمونه‌های تأییدشده کار تنها در صورتی در اینجا منتشر می‌شوند که واقعی و دارای مجوز باشند. نمونه‌های مرتبط در گفتگوهای تجاری واجد شرایط نیز قابل ارائه هستند.",
+                   "تُنشر أمثلة الأعمال المعتمدة هنا فقط عندما تكون حقيقية ومسموحاً بها. ويمكن مشاركة الأعمال ذات الصلة خلال مناقشات أعمال مؤهلة."),
+    # Rev 1.2, correction 02: the approved four steps are the ones printed on
+    # p.26.  The p.19 mockup (Research / Strategy / Execution / Measure) is
+    # superseded and must never be reintroduced.  Templates render this list,
+    # so the wording has exactly one source.
+    "how_we_work_title": t(
+        "From Understanding to Growth.",
+        "از درک تا رشد.",
+        "من الفهم إلى النمو.",
+    ),
+    "steps": [
+        obj(
+            num="01",
+            name=t("Understand & Diagnose", "درک و تشخیص", "افهم وحلل"),
+            text=t("Research • Insight • Context", "پژوهش • بینش • زمینه", "البحث • الرؤية • السياق"),
+        ),
+        obj(
+            num="02",
+            name=t("Strategize & Define", "استراتژی و تعریف", "ضع الاستراتيجية وحدد"),
+            text=t("Direction • Priorities • Roadmap", "جهت • اولویت‌ها • نقشه راه", "الاتجاه • الأولويات • خارطة الطريق"),
+        ),
+        obj(
+            num="03",
+            name=t("Create, Build & Activate", "خلق، ساخت و فعال‌سازی", "أنشئ وابنِ وفعّل"),
+            text=t("Creative • Marketing • Digital • AI", "خلاقیت • بازاریابی • دیجیتال • هوش مصنوعی", "الإبداع • التسويق • الرقمنة • الذكاء الاصطناعي"),
+        ),
+        obj(
+            num="04",
+            name=t("Measure, Improve & Grow", "اندازه‌گیری، بهبود و رشد", "قِس وحسّن و انمُ"),
+            text=t("Performance • Optimization • Opportunity", "عملکرد • بهینه‌سازی • فرصت", "الأداء • التحسين • الفرصة"),
+        ),
+    ],
 }
 
 # ────────────────────────────────────────────────────────────────────────
@@ -434,9 +542,9 @@ SERVICES = {
                             "عکاسی سازمانی؛ عکاسی محصول؛ عکاسی سبک زندگی؛ عکاسی رویداد",
                             "التصوير المؤسسي؛ تصوير المنتجات؛ تصوير أسلوب الحياة؛ تصوير الفعاليات")),
                 obj(name=t("Video & Production", "ویدئو و تولید", "الفيديو والإنتاج"),
-                    items=t("Videography; Corporate Films; Commercial Video; Video Editing & Post-Production; Motion Graphics",
-                            "فیلمبرداری؛ فیلمهای سازمانی؛ ویدئوی تبلیغاتی؛ تدوین و پساتولید؛ موشن گرافیک",
-                            "التصوير بالفيديو؛ الأفلام المؤسسية؛ الفيديو التجاري؛ المونتاج وما بعد الإنتاج؛ الرسوم المتحركة")),
+                    items=t("Videography; Corporate Films; Commercial Video; Video Editing & Post-Production; Motion Graphics; AI-Powered Video Production",
+                            "فیلمبرداری؛ فیلمهای سازمانی؛ ویدئوی تبلیغاتی؛ تدوین و پساتولید؛ موشن گرافیک؛ تولید ویدئوی مبتنی بر هوش مصنوعی",
+                            "التصوير بالفيديو؛ الأفلام المؤسسية؛ الفيديو التجاري؛ المونتاج وما بعد الإنتاج؛ الرسوم المتحركة؛ إنتاج فيديو مدعوم بالذكاء الاصطناعي")),
             ],
         ),
         obj(
@@ -454,9 +562,9 @@ SERVICES = {
             ),
             groups=[
                 obj(name=t("Marketing Strategy & Planning", "استراتژی و برنامه ریزی بازاریابی", "استراتيجية التسويق والتخطيط"),
-                    items=t("Marketing Strategy; Campaign Strategy; Social Media Strategy; Go-to-Market; Execution & Launch Planning",
-                            "استراتژی بازاریابی؛ استراتژی کمپین؛ استراتژی شبکههای اجتماعی؛ ورود به بازار؛ برنامه ریزی اجرا و راهاندازی",
-                            "استراتيجية التسويق؛ استراتيجية الحملات؛ استراتيجية وسائل التواصل؛ الذهاب إلى السوق؛ تخطيط التنفيذ والإطلاق")),
+                    items=t("Marketing Strategy; Campaign Strategy; Social Media Strategy; Go-to-Market Execution & Launch Planning",
+                            "استراتژی بازاریابی؛ استراتژی کمپین؛ استراتژی شبکههای اجتماعی؛ اجرای ورود به بازار و برنامهریزی راهاندازی",
+                            "استراتيجية التسويق؛ استراتيجية الحملات؛ استراتيجية وسائل التواصل؛ تنفيذ الذهاب إلى السوق وتخطيط الإطلاق")),
                 obj(name=t("Digital Marketing & Growth", "بازاریابی دیجیتال و رشد", "التسويق الرقمي والنمو"),
                     items=t("Performance Marketing; Lead Generation; Digital Advertising; Campaign Management",
                             "بازاریابی عملکردی؛ تولید سرنخ؛ تبلیغات دیجیتال؛ مدیریت کمپین",
@@ -529,6 +637,11 @@ SERVICES = {
                    "قابلیتهای بههمپیوسته حول یک چالش کسبوکاری",
                    "قدرات مترابطة حول تحدٍّ في الأعمال")),
     ],
+    "engagement_note": t(
+        "Capabilities are configured according to each engagement and may be delivered directly by AM Business, through a hybrid model, or with selected specialist partners where appropriate.",
+        "قابلیتها متناسب با هر همکاری تنظیم میشوند و ممکن است مستقیماً توسط ای ام بیزینس، از طریق مدل ترکیبی، یا در صورت نیاز با شرکای متخصص منتخب ارائه شوند.",
+        "تُضبط القدرات بحسب كل تعاقد وقد تُقدَّم مباشرة من إي إم بيزنس، أو عبر نموذج هجين، أو مع شركاء متخصصين مختارين عند الاقتضاء.",
+    ),
 
     "specific_eyebrow": t("Need Something Specific?", "به چیز مشخصی نیاز دارید؟", "تحتاج شيئاً محدداً؟"),
     "specific_title": t("Know Exactly What You Need?", "دقیقاً میدانید چه میخواهید؟", "تعرف بالضبط ما تحتاجه؟"),
@@ -595,7 +708,7 @@ SOLUTIONS = {
 
     "solutions": [
         obj(
-            key="launch", num="03", name="AM Launch",
+            key="launch", num="01", name="AM Launch",
             tagline=t("Launch Smarter. Enter Stronger.", "هوشمندانهتر راهاندازی کنید. قویتر وارد شوید.", "أطلق بذكاء. ادخل بقوة."),
             intro=t("For businesses preparing to launch something new — or enter a new market with greater clarity and stronger direction.",
                     "برای کسبوکارهایی که آماده راهاندازی چیزی جدید هستند — یا میخواهند با وضوح و جهتگیری قویتر وارد بازاری تازه شوند.",
@@ -616,12 +729,21 @@ SOLUTIONS = {
                    "قد يؤدي الإطلاق دون فهم كافٍ للسوق وتوافق استراتيجي إلى تموضع ضعيف وإنفاق غير كفء وتواصل غامض واستجابة ضعيفة من العملاء وتصحيحات مكلفة بعد دخول السوق."),
             flow=[t("Understand", "درک", "فهم"), t("Assess", "ارزیابی", "تقييم"), t("Position", "جایگاهسازی", "تموضع"),
                   t("Plan", "برنامهریزی", "تخطيط"), t("Build", "ساخت", "بناء"), t("Activate", "فعالسازی", "تفعيل")],
-            caps=["Market Research", "Competitor Analysis", "Opportunity Assessment", "Market Entry Strategy",
-                  "Go-to-Market Strategy", "Brand & Identity", "Creative & Content", "Marketing",
-                  "Digital Platforms", "CRM / Automation"],
+            caps=[
+                t("Market Research", "پژوهش بازار", "بحوث السوق"),
+                t("Competitor Analysis", "تحلیل رقبا", "تحليل المنافسين"),
+                t("Opportunity Assessment", "ارزیابی فرصتها", "تقييم الفرص"),
+                t("Market Entry Strategy", "استراتژی ورود به بازار", "استراتيجية دخول السوق"),
+                t("Go-to-Market Strategy", "استراتژی ورود به بازار هدف", "استراتيجية الذهاب إلى السوق"),
+                t("Brand & Identity", "برند و هویت", "العلامة والهوية"),
+                t("Creative & Content", "خلاقیت و محتوا", "الإبداع والمحتوى"),
+                t("Marketing", "بازاریابی", "التسويق"),
+                t("Digital Platforms", "بسترهای دیجیتال", "المنصات الرقمية"),
+                t("CRM / Automation", "CRM / اتوماسیون", "إدارة علاقات العملاء / الأتمتة"),
+            ],
         ),
         obj(
-            key="boost", num="04", name="AM Boost",
+            key="boost", num="02", name="AM Boost",
             tagline=t("Find the Problem. Unlock the Growth.", "مشکل را پیدا کنید. رشد را آزاد کنید.", "اعثر على المشكلة. أطلق النمو."),
             intro=t("For active businesses that are operating — but not performing at their full potential.",
                     "برای کسبوکارهای فعالی که در حال کاراند — اما به ظرفیت کامل خود نرسیدهاند.",
@@ -643,12 +765,21 @@ SOLUTIONS = {
                    "قد تؤدي مشكلات النمو غير المعالجة إلى هدر الإنفاق التسويقي وبطء اكتساب العملاء وغموض الأولويات وضعف التموضع التنافسي وصعوبة متزايدة في توسيع الأعمال."),
             flow=[t("Discover", "کشف", "اكتشاف"), t("Diagnose", "تشخیص", "تشخيص"), t("Prioritize", "اولویتبندی", "تحديد الأولويات"),
                   t("Build", "ساخت", "بناء"), t("Execute", "اجرا", "تنفيذ"), t("Measure", "اندازهگیری", "قياس")],
-            caps=["Business & Growth Strategy", "Customer & Competitor Research", "Marketing Strategy", "Content & Campaigns",
-                  "Lead Generation", "Performance Marketing", "Brand Optimization", "CRM", "Automation",
-                  "Digital Optimization"],
+            caps=[
+                t("Business & Growth Strategy", "استراتژی کسبوکار و رشد", "استراتيجية الأعمال والنمو"),
+                t("Customer & Competitor Research", "پژوهش مشتری و رقبا", "بحوث العملاء والمنافسين"),
+                t("Marketing Strategy", "استراتژی بازاریابی", "استراتيجية التسويق"),
+                t("Content & Campaigns", "محتوا و کمپینها", "المحتوى والحملات"),
+                t("Lead Generation", "تولید سرنخ", "توليد العملاء المحتملين"),
+                t("Performance Marketing", "بازاریابی عملکردی", "تسويق الأداء"),
+                t("Brand Optimization", "بهینهسازی برند", "تحسين العلامة"),
+                t("CRM", "مدیریت ارتباط با مشتری", "إدارة علاقات العملاء"),
+                t("Automation", "اتوماسیون", "الأتمتة"),
+                t("Digital Optimization", "بهینهسازی دیجیتال", "التحسين الرقمي"),
+            ],
         ),
         obj(
-            key="next", num="05", name="AM Next",
+            key="next", num="03", name="AM Next",
             tagline=t("Modernize. Strengthen. Move Forward.", "نوسازی کنید. تقویت کنید. به جلو بروید.", "حدّث. قوِّ. تقدّم."),
             intro=t("For established businesses that have grown beyond some of their current systems, processes, brand capabilities, or digital infrastructure.",
                     "برای کسبوکارهای بالغی که از برخی سامانهها، فرآیندها، قابلیتهای برند یا زیرساخت دیجیتال فعلی خود فراتر رفتهاند.",
@@ -670,12 +801,21 @@ SOLUTIONS = {
                    "قد يصبح الاحتكاك التشغيلي والعمليات غير الكفئة وتجربة العميل غير المتسقة وضعف استخدام البيانات وقيود التوسع والعيوب التنافسية المتنامية أصعب وأكثر تكلفة في المعالجة."),
             flow=[t("Assess", "ارزیابی", "تقييم"), t("Prioritize", "اولویتبندی", "تحديد الأولويات"), t("Redesign", "بازطراحی", "إعادة تصميم"),
                   t("Build", "ساخت", "بناء"), t("Integrate", "یکپارچهسازی", "تكامل"), t("Optimize", "بهینهسازی", "تحسين")],
-            caps=["Business Transformation Advisory", "Business Process Review", "Brand Modernization", "Digital Platforms",
-                  "CRM Strategy & Implementation", "Workflow Automation", "AI Integration", "Data & Dashboards",
-                  "Systems Integration", "Digital Optimization"],
+            caps=[
+                t("Business Transformation Advisory", "مشاوره تحول کسبوکار", "استشارات تحول الأعمال"),
+                t("Business Process Review", "بازبینی فرآیند کسبوکار", "مراجعة عمليات الأعمال"),
+                t("Brand Modernization", "نوسازی برند", "تحديث العلامة"),
+                t("Digital Platforms", "بسترهای دیجیتال", "المنصات الرقمية"),
+                t("CRM Strategy & Implementation", "استراتژی و پیادهسازی CRM", "استراتيجية وتنفيذ إدارة علاقات العملاء"),
+                t("Workflow Automation", "اتوماسیون جریان کار", "أتمتة سير العمل"),
+                t("AI Integration", "یکپارچهسازی هوش مصنوعی", "دمج الذكاء الاصطناعي"),
+                t("Data & Dashboards", "داده و داشبوردها", "البيانات ولوحات المعلومات"),
+                t("Systems Integration", "یکپارچهسازی سامانهها", "تكامل الأنظمة"),
+                t("Digital Optimization", "بهینهسازی دیجیتال", "التحسين الرقمي"),
+            ],
         ),
         obj(
-            key="icon", num="06", name="AM Icon",
+            key="icon", num="04", name="AM Icon",
             tagline=t("Build Your Name. Own Your Position.", "نامتان را بسازید. جایگاهتان را از آن خود کنید.", "ابنِ اسمك. امتلك موقعك."),
             intro=t("For founders, CEOs, doctors, experts, consultants, and professionals whose reputation and expertise can become a stronger business asset.",
                     "برای بنیانگذاران، مدیران عامل، پزشکان، متخصصان، مشاوران و حرفهایهایی که شهرت و تخصصشان میتواند به دارایی تجاری قویتری تبدیل شود.",
@@ -696,8 +836,16 @@ SOLUTIONS = {
                    "قد تبقى الخبرة القوية غير مقدَّرة، وتذهب الفرص إلى منافسين أكثر ظهوراً، ويصبح التواصل غير متسق، ولا تتحول السمعة المهنية إلى قيمة أعمال حقيقية."),
             flow=[t("Discover", "کشف", "اكتشاف"), t("Position", "جایگاهسازی", "تموضع"), t("Build", "ساخت", "بناء"),
                   t("Communicate", "ارتباط", "تواصل"), t("Grow", "رشد", "نمو")],
-            caps=["Personal Positioning", "Brand Identity", "Content Strategy", "Photography & Video",
-                  "Thought Leadership Content", "Social Media", "PR & Communications", "Digital Presence"],
+            caps=[
+                t("Personal Positioning", "جایگاهسازی شخصی", "التموضع الشخصي"),
+                t("Brand Identity", "هویت برند", "هوية العلامة"),
+                t("Content Strategy", "استراتژی محتوا", "استراتيجية المحتوى"),
+                t("Photography & Video", "عکاسی و ویدئو", "التصوير والفيديو"),
+                t("Thought Leadership Content", "محتوای رهبری فکری", "محتوى القيادة الفكرية"),
+                t("Social Media", "شبکههای اجتماعی", "وسائل التواصل"),
+                t("PR & Communications", "روابط عمومی و ارتباطات", "العلاقات العامة والاتصالات"),
+                t("Digital Presence", "حضور دیجیتال", "الحضور الرقمي"),
+            ],
         ),
     ],
 
@@ -745,10 +893,10 @@ SOLUTIONS = {
 
     "guide_title": t("Quick Solution Guide", "راهنمای سریع راهکارها", "دليل سريع للحلول"),
     "guide_rows": [
-        obj(from_text=t("Launching a business, product, branch or market", "راهاندازی کسبوکار، محصول، شعبه یا بازار", "إطلاق عمل أو منتج أو فرع أو سوق"), to="AM Launch"),
-        obj(from_text=t("Active business with growth or performance issues", "کسبوکار فعال با مشکلات رشد یا عملکرد", "عمل نشط يعاني مشكلات نمو أو أداء"), to="AM Boost"),
-        obj(from_text=t("Established business requiring modernization", "کسبوکار بالغ نیازمند نوسازی", "عمل راسخ يحتاج تحديثاً"), to="AM Next"),
-        obj(from_text=t("Founder / CEO / Expert requiring stronger positioning", "بنیانگذار / مدیرعامل / متخصص نیازمند جایگاهسازی قویتر", "مؤسس / رئيس تنفيذي / خبير يحتاج تموضعاً أقوى"), to="AM Icon"),
+        obj(from_text=t("Launching a business, product, branch or market", "راهاندازی کسبوکار، محصول، شعبه یا بازار", "إطلاق عمل أو منتج أو فرع أو سوق"), to="AM Launch", anchor="solution-launch"),
+        obj(from_text=t("Active business with growth or performance issues", "کسبوکار فعال با مشکلات رشد یا عملکرد", "عمل نشط يعاني مشكلات نمو أو أداء"), to="AM Boost", anchor="solution-boost"),
+        obj(from_text=t("Established business requiring modernization", "کسبوکار بالغ نیازمند نوسازی", "عمل راسخ يحتاج تحديثاً"), to="AM Next", anchor="solution-next"),
+        obj(from_text=t("Founder / CEO / Expert requiring stronger positioning", "بنیانگذار / مدیرعامل / متخصص نیازمند جایگاهسازی قویتر", "مؤسس / رئيس تنفيذي / خبير يحتاج تموضعاً أقوى"), to="AM Icon", anchor="solution-icon"),
     ],
     "guide_note": t("Not sure? That's exactly what Discovery is for.", "مطمئن نیستید؟ دقیقاً به همین دلیل مرحله کشف وجود دارد.", "لست متأكداً؟ لهذا بالضبط وُجد الاكتشاف."),
 
@@ -811,6 +959,46 @@ WORK = {
 }
 
 # ────────────────────────────────────────────────────────────────────────
+#  WORK — Rev 1.4 overrides (kept in the same dictionary namespace)
+# ────────────────────────────────────────────────────────────────────────
+WORK.update({
+    "hero_eyebrow": t("WORK", "نمونه‌کارها", "أعمالنا"),
+    "hero_title": t("Selected Work. Real Business Context.", "آثار منتخب. بستر واقعی کسب‌وکار.", "أعمال مختارة. سياق أعمال حقيقي."),
+    "hero_p1": t(
+        "Relevant work and business engagements may be shared during qualified business discussions where appropriate, subject to confidentiality and client permission.",
+        "نمونه‌کارها و همکاری‌های تجاری مرتبط، در صورت تناسب و با رعایت محرمانگی و مجوز مشتری، در گفتگوهای تجاری واجد شرایط به اشتراک گذاشته می‌شوند.",
+        "يمكن مشاركة الأعمال والتعاقدات ذات الصلة خلال مناقشات الأعمال المؤهلة عند الاقتضاء، مع مراعاة السرية وإذن العميل.",
+    ),
+    "divisions_title": t("Explore Our Expertise & Portfolio", "تخصص‌ها و نمونه‌کارهای ما را کاوش کنید", "استكشف خبراتنا وأعمالنا"),
+    "view_projects": t("View Projects", "مشاهده پروژه‌ها", "عرض المشاريع"),
+    "cover_label": t("Approved Project Cover", "جلد پروژه تأییدشده", "غلاف مشروع معتمد"),
+    "filter_label": t("Filter portfolio by division", "فیلتر نمونه‌کار بر اساس بخش", "تصفیه الأعمال حسب القسم"),
+    "gallery_intro": t(
+        "Portfolio items are shown with an honest label: real approved work, in-house projects, demo projects or concept projects.",
+        "نمونه‌کارها با برچسب شفاف نمایش داده می‌شوند: کار واقعی تأییدشده، پروژه داخلی، پروژه نمایشی یا پروژه مفهومی.",
+        "تُعرض الأعمال بوسم صريح: عمل حقيقي معتمد، مشروع داخلي، مشروع تجريبي أو مشروع تصوري.",
+    ),
+    "gallery_empty": t(
+        "No approved public work is published in this category yet. Relevant examples may be shared during a qualified business discussion.",
+        "هنوز نمونه‌کار عمومی تأییدشده‌ای در این دسته منتشر نشده است. نمونه‌های مرتبط را می‌توان در یک گفتگوی تجاری واجد شرایط به اشتراک گذاشت.",
+        "لم يُنشر بعد أي عمل عام معتمد في هذه الفئة. يمكن مشاركة أمثلة ذات صلة خلال مناقشة أعمال مؤهلة.",
+    ),
+    "empty_cta": t("Discuss Your Project", "گفتگوی پروژه", "ناقش مشروعك"),
+    "confidential_title": t("Looking for Relevant Work and Confidentiality Matters?",
+                            "به دنبال نمونه‌کار مرتبط هستید و محرمانگی اهمیت دارد؟",
+                            "تبحث عن أعمال ذات صلة والسرية تهمك؟"),
+    "confidential_text": t(
+        "Some client engagements are not publicly displayed due to confidentiality and commercial sensitivity. Tell us what you are looking for; where appropriate, relevant examples may be shared during a qualified business discussion.",
+        "برخی همکاری‌ها به‌دلیل محرمانگی و حساسیت تجاری به‌صورت عمومی نمایش داده نمی‌شوند. بگویید به دنبال چه هستید؛ در صورت تناسب، نمونه‌های مرتبط در یک گفتگوی تجاری واجد شرایط به اشتراک گذاشته می‌شود.",
+        "لا تُعرض بعض تعاقدات العملاء علناً لأسباب تتعلق بالسرية والحساسية التجارية. أخبرنا بما تبحث عنه؛ وعند الاقتضاء، يمكن مشاركة أمثلة ذات صلة خلال مناقشة أعمال مؤهلة.",
+    ),
+    "cta_title": t("Looking for Relevant Work and Confidentiality Matters?",
+                   "به دنبال نمونه‌کار مرتبط هستید و محرمانگی اهمیت دارد؟",
+                   "تبحث عن أعمال ذات صلة والسرية تهمك؟"),
+    "connect_cta": t("View AM Business Connect", "مشاهده ای ام بیزینس کانکت", "عرض إي إم بيزنس كونكت"),
+})
+
+# ────────────────────────────────────────────────────────────────────────
 #  CONTACT (pages 29–32)
 # ────────────────────────────────────────────────────────────────────────
 CONTACT = {
@@ -824,6 +1012,9 @@ CONTACT = {
                  "سيراجع فريقنا طلبك ويوصي بالخطوة التالية المناسبة."),
 
     "paths_title": t("Choose Your Path", "مسیر خود را انتخاب کنید", "اختر مسارك"),
+    "path_project_line": t("I have a challenge or opportunity.", "چالش یا فرصتی دارم.", "لديّ تحدٍّ أو فرصة."),
+    "path_build_line": t("I know which services I need.", "می‌دانم به کدام خدمات نیاز دارم.", "أعرف الخدمات التي أحتاجها."),
+    "path_general_line": t("General inquiry or partnership.", "پرسش عمومی یا مشارکت.", "استفسار عام أو شراكة."),
     "paths": [
         obj(num="01", anchor="project-discussion", name=t("Discuss Your Project", "گفتگوی پروژه", "ناقش مشروعك"),
             text=t("For business challenges, growth opportunities, new initiatives, or projects where you would like AM Business to help identify the right direction.",
@@ -859,9 +1050,9 @@ CONTACT = {
         obj(num="5", label=t("Contact", "اطلاعات تماس", "بيانات التواصل")),
     ],
     "build_step1": t("One-Time Project / Monthly or Ongoing Support / Not Sure", "پروژه یکباره / پشتیبانی ماهانه یا مستمر / مطمئن نیستم", "مشروع لمرة واحدة / دعم شهري أو مستمر / غير متأكد"),
-    "build_scope_hint": t("Reels: 1 / 3 / 5 / 8 / Custom · Photography: 1 Hour / 2 Hours / Half Day / Full Day / Custom · Website: Landing Page / Up to 5 Pages / Up to 10 Pages / E-commerce / Custom",
-                           "ریلز: ۱ / ۳ / ۵ / ۸ / سفارشی · عکاسی: ۱ ساعت / ۲ ساعت / نیمروز / تمامروز / سفارشی · وبسایت: صفحه فرود / تا ۵ صفحه / تا ۱۰ صفحه / فروشگاهی / سفارشی",
-                           "الريلز: ١ / ٣ / ٥ / ٨ / مخصص · التصوير: ساعة / ساعتان / نصف يوم / يوم كامل / مخصص · الموقع: صفحة هبوط / حتى ٥ صفحات / حتى ١٠ صفحات / متجر إلكتروني / مخصص"),
+    "build_scope_hint": t("Reels: 1 / 3 / 5 / 8 / Custom · Video: 1 Hour / 2 Hours / Half Day / Full Day / Custom · Photography: 1 Hour / 2 Hours / Half Day / Full Day / Custom · Graphic Design: 1 / 5 / 10 / 20 / Custom · Website: Landing Page / Up to 5 Pages / Up to 10 Pages / E-commerce / Custom",
+                           "ریلز: ۱ / ۳ / ۵ / ۸ / سفارشی · فیلم: ۱ ساعت / ۲ ساعت / نیم‌روز / تمام‌روز / سفارشی · عکاسی: ۱ ساعت / ۲ ساعت / نیم‌روز / تمام‌روز / سفارشی · طراحی گرافیک: ۱ / ۵ / ۱۰ / ۲۰ / سفارشی · وب‌سایت: صفحه فرود / تا ۵ صفحه / تا ۱۰ صفحه / فروشگاهی / سفارشی",
+                           "الريلز: ١ / ٣ / ٥ / ٨ / مخصص · الفيديو: ساعة / ساعتان / نصف يوم / يوم كامل / مخصص · التصوير: ساعة / ساعتان / نصف يوم / يوم كامل / مخصص · التصميم الجرافيكي: ١ / ٥ / ١٠ / ٢٠ / مخصص · الموقع: صفحة هبوط / حتى ٥ صفحات / حتى ١٠ صفحات / متجر إلكتروني / مخصص"),
     "build_free_text_hint": t("Strategy, Market Entry, CRM, Automation, AI: Briefly describe what you need.",
                               "استراتژی، ورود به بازار، CRM، اتوماسیون، هوش مصنوعی: بهاختصار نیازتان را توضیح دهید.",
                               "الاستراتيجية، دخول السوق، CRM، الأتمتة، الذكاء الاصطناعي: صف احتياجك باختصار."),
@@ -870,8 +1061,10 @@ CONTACT = {
 
     "direct_title": t("Direct Contact", "تماس مستقیم", "تواصل مباشر"),
     "direct_location": t("Muscat, Sultanate of Oman", "مسقط، سلطنت عمان", "مسقط، سلطنة عُمان"),
-    "direct_email_label": t("Verified Company Email", "ایمیل تأییدشده شرکت", "بريد الشركة المعتمد"),
-    "direct_phone_label": t("Verified Phone / WhatsApp", "تلفن / واتساپ تأییدشده", "الهاتف / واتساب المعتمد"),
+    "direct_email_label": t("Email", "ایمیل", "البريد"),
+    "direct_phone_label": t("Phone / WhatsApp", "تلفن / واتساپ", "الهاتف / واتساب"),
+    "direct_location_label": t("Based In", "مستقر در", "المقر"),
+    "direct_social_label": t("Connect With Us", "با ما در ارتباط باشید", "تواصل معنا"),
     "direct_email_pending": t("Email to be confirmed", "ایمیل در انتظار تأیید", "البريد بانتظار التأكيد"),
     "direct_phone_pending": t("Phone to be confirmed", "تلفن در انتظار تأیید", "الهاتف بانتظار التأكيد"),
 
@@ -897,31 +1090,173 @@ CONTACT = {
 }
 
 # ────────────────────────────────────────────────────────────────────────
+#  CONTACT — Rev 1.4 overrides
+# ────────────────────────────────────────────────────────────────────────
+CONTACT.update({
+    "success_title": t("Thank you.", "متشکریم.", "شكراً لك."),
+    "success_text": t(
+        "Thank you. Your request has been received. Our team will review the information and contact you regarding the appropriate next step.",
+        "متشکریم. درخواست شما دریافت شد. تیم ما اطلاعات را بررسی کرده و درباره قدم بعدی مناسب با شما تماس می‌گیرد.",
+        "شكراً لك. تم استلام طلبك. سيراجع فريقنا المعلومات ويتواصل معك بشأن الخطوة التالية المناسبة.",
+    ),
+    "error_text": t(
+        "We couldn't submit your request. Please try again, or contact us directly.",
+        "درخواست شما ثبت نشد. لطفاً دوباره تلاش کنید یا مستقیماً با ما تماس بگیرید.",
+        "تعذّر إرسال طلبك. يرجى المحاولة مرة أخرى أو التواصل معنا مباشرة.",
+    ),
+    "build_intro": t(
+        "Already know what you need? Select the relevant services and provide the appropriate scope. Our team will review your request and prepare the appropriate next step.",
+        "از قبل می‌دانید چه می‌خواهید؟ خدمات مرتبط را انتخاب کنید و دامنه مناسب را مشخص نمایید. تیم ما درخواست را بررسی و قدم بعدی مناسب را آماده می‌کند.",
+        "هل تعرف ما تحتاجه مسبقاً؟ اختر الخدمات ذات الصلة وحدّد النطاق المناسب. سيراجع فريقنا الطلب ويُعدّ الخطوة التالية المناسبة.",
+    ),
+    "next_title": t("Every Business Starts From a Different Point.",
+                    "هر کسب‌وکاری از نقطه‌ای متفاوت آغاز می‌کند.",
+                    "كل عمل يبدأ من نقطة مختلفة."),
+    "direct_instagram_label": t("Instagram", "اینستاگرام", "إنستغرام"),
+    "direct_website_label": t("Website", "وب‌سایت", "الموقع"),
+    "context_interested": t("Interested in", "علاقه‌مند به", "مهتم بـ"),
+    "change_selection": t("Change selection", "تغییر انتخاب", "تغيير الاختيار"),
+    "change_solution_link": t("Change selection", "تغییر انتخاب", "تغيير الاختيار"),
+    "selected_context_div": t("Selected division", "بخش انتخاب‌شده", "القسم المختار"),
+    "not_sure_rule": t(
+        "Choosing “Not Sure – Please Recommend” clears the other options, and choosing any other option clears “Not Sure”.",
+        "انتخاب «مطمئن نیستم – پیشنهاد بدهید» سایر گزینه‌ها را پاک می‌کند و انتخاب هر گزینه دیگر «مطمئن نیستم» را پاک می‌کند.",
+        "اختيار «غير متأكد – يرجى التوصية» يمسح الخيارات الأخرى، واختيار أي خيار آخر يمسح «غير متأكد».",
+    ),
+    "min_division_service": t(
+        "Select at least one service for each selected division.",
+        "برای هر بخش انتخاب‌شده حداقل یک خدمت انتخاب کنید.",
+        "اختر خدمة واحدة على الأقل لكل قسم مختار.",
+    ),
+    "custom_scope_required": t(
+        "Please describe your custom quantity for",
+        "لطفاً مقدار سفارشی را توضیح دهید برای",
+        "يرجى وصف الكمية المخصصة لـ",
+    ),
+    "scope_notes_title": t("Scope / Quantity Notes", "یادداشت دامنه / تعداد", "ملاحظات النطاق / الكمية"),
+    "additional_details": t("Additional details", "جزئیات بیشتر", "تفاصيل إضافية"),
+    "custom_option": t("Custom", "سفارشی", "مخصص"),
+    "unit_reels": t("Reels", "ریلز", "الريلز"),
+    "unit_photography": t("Photography", "عکاسی", "التصوير"),
+    "unit_videography": t("Videography", "فیلمبرداری", "الفيديو"),
+    "unit_graphic_design": t("Graphic Design", "طراحی گرافیک", "التصميم الجرافيكي"),
+    "unit_website": t("Website", "وب‌سایت", "الموقع"),
+    "back": t("Back", "بازگشت", "رجوع"),
+    "continue": t("Continue", "ادامه", "متابعة"),
+})
+
+# ────────────────────────────────────────────────────────────────────────
+#  CONNECT (standalone page — brief V1.1)
+# ────────────────────────────────────────────────────────────────────────
+CONNECT = {
+    "hero_eyebrow": t("AM Business Connect", "ای ام بیزینس کانکت", "إي إم بيزنس كونكت"),
+    "hero_title": t("AM Business Connect", "ای ام بیزینس کانکت", "إي إم بيزنس كونكت"),
+    "hero_p1": t("From Vision to Success.", "از چشم‌انداز تا موفقیت.", "من الرؤية إلى النجاح."),
+    "hero_p2": t("Strategy, creative, marketing and digital solutions.",
+                 "استراتژی، خلاقیت، بازاریابی و راهکارهای دیجیتال.",
+                 "الاستراتيجية والإبداع والتسويق والحلول الرقمية."),
+    "hero_note": t(
+        "A shareable page for clients and partners: official company documents and clearly labelled work examples across our four divisions.",
+        "صفحه‌ای قابل اشتراک‌گذاری برای مشتریان و شرکا: اسناد رسمی شرکت و نمونه‌کارهای با برچسب شفاف در چهار بخش ما.",
+        "صفحة قابلة للمشاركة للعملاء والشركاء: وثائق الشركة الرسمية وأمثلة أعمال موسومة بوضوح عبر أقسامنا الأربعة.",
+    ),
+    "documents_title": t("Company Documents", "اسناد شرکت", "وثائق الشركة"),
+    "documents_intro": t("View a document in your browser or download the same approved file.",
+                         "سند را در مرورگر مشاهده کنید یا همان فایل تأییدشده را دانلود نمایید.",
+                         "اعرض الوثيقة في متصفحك أو نزّل الملف المعتمد نفسه."),
+    "documents_empty": t("Approved company documents will be published here.",
+                         "اسناد تأییدشده شرکت به‌زودی در اینجا منتشر می‌شوند.",
+                         "ستُنشر وثائق الشركة المعتمدة هنا."),
+    "explore_title": t("Explore Our Divisions", "بخش‌های ما را کاوش کنید", "استكشف أقسامنا"),
+    "explore_intro": t("Four integrated divisions. Open the exact services section or view that division’s portfolio.",
+                       "چهار بخش یکپارچه. بخش خدمات دقیق را باز کنید یا نمونه‌کارهای همان بخش را ببینید.",
+                       "أربعة أقسام متكاملة. افتح قسم الخدمات المحدد أو اعرض أعمال ذلك القسم."),
+    "explore_services": t("Explore Services", "مشاهده خدمات", "استكشف الخدمات"),
+    "view_projects": t("View Projects", "مشاهده پروژه‌ها", "عرض المشاريع"),
+    "portfolio_title": t("Portfolio by Division", "نمونه‌کارها بر اساس بخش", "الأعمال حسب القسم"),
+    "portfolio_intro": t("Every card carries an honest label: real approved work, in-house, demo or concept. Demo and concept items are illustrations of capability, not client work or promised outcomes.",
+                         "هر کارت برچسبی شفاف دارد: کار واقعی تأییدشده، داخلی، نمایشی یا مفهومی. موارد نمایشی و مفهومی نمونه‌ای از توانمندی هستند، نه کار مشتری یا تضمین نتیجه.",
+                         "كل بطاقة تحمل وسماً صريحاً: عمل حقيقي معتمد، داخلي، تجريبي أو تصوري. العناصر التجريبية والتصورية توضيح للقدرة وليست أعمال عملاء أو وعوداً بنتائج."),
+    "gallery_empty": t("No public approved examples in this division yet. Relevant examples may be shared in a qualified business discussion.",
+                       "هنوز نمونه‌های عمومی تأییدشده‌ای در این بخش وجود ندارد. نمونه‌های مرتبط را می‌توان در یک گفتگوی تجاری واجد شرایط به اشتراک گذاشت.",
+                       "لا توجد أمثلة عامة معتمدة في هذا القسم بعد. يمكن مشاركة أمثلة ذات صلة خلال مناقشة أعمال مؤهلة."),
+    "gallery_count_label": t("images", "تصویر", "صورة"),
+    "project_type_real": t("Approved Project", "پروژه تأییدشده", "مشروع معتمد"),
+    "project_type_in_house": t("In-house Project", "پروژه داخلی", "مشروع داخلي"),
+    "project_type_demo": t("Demo Project", "پروژه نمایشی", "مشروع تجريبي"),
+    "project_type_concept": t("Concept Project", "پروژه مفهومی", "مشروع تصوري"),
+    "policy_title": t("Publishing & Confidentiality Policy", "سیاست انتشار و محرمانگی", "سياسة النشر والسرية"),
+    "policy_text": t(
+        "Public examples are approved for viewing and sharing. Private examples are shared only with serious clients in a controlled environment, and confidential client information, raw files, credentials, source code and internal methods are never published. Hiding a page is not security.",
+        "نمونه‌های عمومی برای مشاهده و اشتراک‌گذاری تأیید شده‌اند. نمونه‌های خصوصی تنها با مشتریان جدی در محیطی کنترل‌شده به اشتراک گذاشته می‌شوند و اطلاعات محرمانه مشتری، فایل‌های خام، اعتبارنامه‌ها، کد منبع و روش‌های داخلی هرگز منتشر نمی‌شود. مخفی کردن صفحه به‌معنای امنیت نیست.",
+        "الأمثلة العامة معتمدة للعرض والمشاركة. تُشارك الأمثلة الخاصة فقط مع العملاء الجادين في بيئة مضبوطة، ولا تُنشر أبداً معلومات العملاء السرية أو الملفات الخام أو بيانات الدخول أو الشيفرة المصدرية أو المنهجيات الداخلية. إخفاء الصفحة ليس أماناً.",
+    ),
+    "showreel_title": t("Showreel", "شوریل", "شوريل"),
+    "showreel_note": t("Optional · 30–60 seconds · Click to play", "اختیاری · ۳۰ تا ۶۰ ثانیه · برای پخش کلیک کنید", "اختياري · ٣٠–٦٠ ثانية · انقر للتشغيل"),
+    "showreel_play": t("Play Showreel", "پخش شوریل", "تشغيل الشوريل"),
+    "social_title": t("Follow & Connect With Us", "ما را دنبال کنید و با ما در ارتباط باشید", "تابعنا وتواصل معنا"),
+    "cta_title": t("Let's discuss your business.", "بیایید درباره کسب‌وکارتان گفتگو کنیم.", "لنناقش أعمالك."),
+    "cta_text": t("Let's explore how AM Business can support your next step.",
+                  "بیایید بررسی کنیم ای ام بیزینس چگونه می‌تواند از قدم بعدی شما پشتیبانی کند.",
+                  "لنستكشف كيف يمكن لإي إم بيزنس دعم خطوتك التالية."),
+    "cta_button": t("Discuss Your Project", "گفتگوی پروژه", "ناقش مشروعك"),
+    "back_to_connect": t("Back to AM Business Connect", "بازگشت به ای ام بیزینس کانکت", "العودة إلى إي إم بيزنس كونكت"),
+    "meta_title": t("AM Business Connect — Company Documents & Portfolio",
+                    "ای ام بیزینس کانکت — اسناد شرکت و نمونه‌کارها",
+                    "إي إم بيزنس كونكت — وثائق الشركة والأعمال"),
+    "meta_description": t(
+        "AM Business Connect: official company documents and clearly labelled portfolio examples across Strategy, Creative, Marketing and Digital & AI.",
+        "ای ام بیزینس کانکت: اسناد رسمی شرکت و نمونه‌کارهای با برچسب شفاف در استراتژی، خلاقیت، بازاریابی و دیجیتال و هوش مصنوعی.",
+        "إي إم بيزنس كونكت: وثائق الشركة الرسمية وأمثلة أعمال موسومة بوضوح في الاستراتيجية والإبداع والتسويق والرقمنة والذكاء الاصطناعي.",
+    ),
+}
+
+# ────────────────────────────────────────────────────────────────────────
+#  CONNECT partner configuration (shown as secondary language on the page)
+# ────────────────────────────────────────────────────────────────────────
+CONNECT_LANGS = {
+    "EN": t("English", "انگلیسی", "الإنجليزية"),
+    "AR": t("Arabic", "عربی", "العربية"),
+    "FA": t("Persian", "فارسی", "الفارسية"),
+}
+
+# ────────────────────────────────────────────────────────────────────────
 #  Form labels / choice labels (used to localise ModelForm output)
 # ────────────────────────────────────────────────────────────────────────
 FORM_LABELS = {
-    "name": t("Full Name *", "نام کامل *", "الاسم الكامل *"),
-    "company": t("Company / Organization *", "شرکت / سازمان *", "الشركة / المؤسسة *"),
+    "name": t("Full Name", "نام کامل", "الاسم الكامل"),
+    "company": t("Company / Organization", "شرکت / سازمان", "الشركة / المؤسسة"),
     "role": t("Position / Role", "سمت / نقش", "المنصب / الدور"),
-    "email": t("Email *", "ایمیل *", "البريد الإلكتروني *"),
+    "email": t("Email", "ایمیل", "البريد الإلكتروني"),
     "country_code": t("Country Code", "کد کشور", "رمز الدولة"),
-    "phone": t("Phone / WhatsApp *", "تلفن / واتساپ *", "الهاتف / واتساب *"),
-    "country": t("Country / Market *", "کشور / بازار *", "الدولة / السوق *"),
+    "phone": t("Phone / WhatsApp", "تلفن / واتساپ", "الهاتف / واتساب"),
+    "country": t("Country / Market", "کشور / بازار", "الدولة / السوق"),
     "website": t("Website / Social Link", "وبسایت / لینک اجتماعی", "الموقع / رابط التواصل"),
-    "goal": t("What are you trying to achieve or solve? *", "میخواهید به چه چیزی برسید یا چه چیزی را حل کنید؟ *", "ما الذي تحاول تحقيقه أو حلّه؟ *"),
+    "goal": t("What are you trying to achieve or solve?", "می‌خواهید به چه چیزی برسید یا چه چیزی را حل کنید؟", "ما الذي تحاول تحقيقه أو حلّه؟"),
     "needs": t("What Best Describes Your Need?", "کدام گزینه بهترین توصیف نیاز شماست؟", "ما الذي يصف احتياجك بأفضل شكل؟"),
     "engagement": t("Preferred Engagement", "نوع همکاری ترجیحی", "التعاقد المفضل"),
     "timeline": t("Timeline", "زمانبندی", "الجدول الزمني"),
     "notes": t("Anything Else We Should Know?", "نکته دیگری که باید بدانیم؟", "هل هناك شيء آخر يجب أن نعرفه؟"),
-    "divisions": t("Divisions *", "بخشها *", "الأقسام *"),
-    "services": t("Services *", "خدمات *", "الخدمات *"),
+    "divisions": t("Divisions", "بخش‌ها", "الأقسام"),
+    "services": t("Services", "خدمات", "الخدمات"),
     "scope": t("Scope / Quantity Notes", "توضیحات دامنه / تعداد", "ملاحظات النطاق / الكمية"),
     "reason": t("Reason for Contact", "دلیل تماس", "سبب التواصل"),
-    "message": t("Message *", "پیام *", "الرسالة *"),
+    "message": t("Message", "پیام", "الرسالة"),
     "consent": t("I agree to be contacted by AM Business regarding my inquiry and accept the Privacy Policy.",
                  "موافقم که ای ام بیزینس درباره درخواستم با من تماس بگیرد و سیاست حفظ حریم خصوصی را میپذیرم.",
                  "أوافق على أن يتواصل معي إي إم بيزنس بخصوص استفساري وأقبل سياسة الخصوصية."),
 }
+
+FORM_LABELS.update({
+    "consent": t(
+        "I agree to be contacted by AM Business regarding my inquiry. My information will be handled in accordance with the Privacy Policy.",
+        "موافقم که ای ام بیزینس درباره درخواستم با من تماس بگیرد. اطلاعات من مطابق سیاست حفظ حریم خصوصی پردازش خواهد شد.",
+        "أوافق على أن يتواصل معي إي إم بيزنس بخصوص استفساري. ستُعامل معلوماتي وفقاً لسياسة الخصوصية.",
+    ),
+    "scope_notes": t("Additional details", "جزئیات بیشتر", "تفاصيل إضافية"),
+    "selected_division": t("Division", "بخش", "القسم"),
+    "selected_solution": t("Selected solution", "راهکار انتخاب‌شده", "الحل المختار"),
+})
 
 FORM_HELP = {
     "scope": t("Tell us the approximate quantity or scope you have in mind.",
@@ -941,9 +1276,26 @@ CHOICE_LABELS = {
     "ai_technology": t("AI / Technology", "هوش مصنوعی / فناوری", "الذكاء الاصطناعي / التقنية"),
     "transformation": t("Business Transformation", "تحول کسبوکار", "تحول الأعمال"),
     "personal_brand": t("Personal Brand", "برند شخصی", "العلامة الشخصية"),
-    "not_sure": t("Not Sure", "مطمئن نیستم", "غير متأكد"),
+    "not_sure": t("Not Sure – Please Recommend", "مطمئن نیستم – پیشنهاد بدهید", "غير متأكد – يرجى التوصية"),
     "one_time": t("One-Time Project", "پروژه یکباره", "مشروع لمرة واحدة"),
-    "ongoing": t("Ongoing / Monthly Support", "پشتیبانی مستمر / ماهانه", "دعم مستمر / شهري"),
+    "ongoing": t("Monthly or Ongoing Support", "پشتیبانی ماهانه یا مستمر", "دعم شهري أو مستمر"),
+    "not_sure": t("Not Sure", "مطمئن نیستم", "غير متأكد"),
+    "not_sure_need": t("Not Sure – Please Recommend", "مطمئن نیستم – پیشنهاد بدهید", "غير متأكد – يرجى التوصية"),
+    "scope_custom": t("Custom", "سفارشی", "مخصص"),
+    "1": t("1", "۱", "١"),
+    "3": t("3", "۳", "٣"),
+    "5": t("5", "۵", "٥"),
+    "8": t("8", "۸", "٨"),
+    "10": t("10", "۱۰", "١٠"),
+    "20": t("20", "۲۰", "٢٠"),
+    "1_hour": t("1 Hour", "۱ ساعت", "ساعة واحدة"),
+    "2_hours": t("2 Hours", "۲ ساعت", "ساعتان"),
+    "half_day": t("Half Day", "نیم‌روز", "نصف يوم"),
+    "full_day": t("Full Day", "تمام‌روز", "يوم كامل"),
+    "landing_page_scope": t("Landing Page", "صفحه فرود", "صفحة هبوط"),
+    "pages_5": t("Up to 5 Pages", "تا ۵ صفحه", "حتى ٥ صفحات"),
+    "pages_10": t("Up to 10 Pages", "تا ۱۰ صفحه", "حتى ١٠ صفحات"),
+    "ecommerce": t("E-commerce", "فروشگاهی", "متجر إلكتروني"),
     "asap": t("As Soon As Possible", "هرچه سریعتر", "في أقرب وقت ممكن"),
     "one_month": t("Within 1 Month", "ظرف یک ماه", "خلال شهر"),
     "one_to_three": t("1–3 Months", "۱ تا ۳ ماه", "١–٣ أشهر"),
@@ -977,6 +1329,7 @@ CHOICE_LABELS = {
     "reels": t("Reels", "ریلز", "الريلز"),
     "corporate_video": t("Corporate / Commercial Video", "ویدئوی سازمانی / تجاری", "فيديو مؤسسي / تجاري"),
     "motion_graphics": t("Motion Graphics", "موشن گرافیک", "الرسوم المتحركة"),
+    "ai_video": t("AI-Powered Video Production", "تولید ویدئوی مبتنی بر هوش مصنوعی", "إنتاج فيديو مدعوم بالذكاء الاصطناعي"),
     "marketing_strategy": t("Marketing Strategy", "استراتژی بازاریابی", "استراتيجية التسويق"),
     "social_media": t("Social Media Management", "مدیریت شبکههای اجتماعی", "إدارة وسائل التواصل"),
     "content_marketing": t("Content Marketing", "بازاریابی محتوا", "تسويق المحتوى"),
@@ -1005,10 +1358,10 @@ CHOICE_LABELS = {
 #  approval until the owner publishes the verified wording.
 # ────────────────────────────────────────────────────────────────────────
 LEGAL = {
-    "draft_notice": t(
-        "Draft for review — the final wording of this page must be approved by AM Business before publication.",
-        "پیشنویس برای بررسی — متن نهایی این صفحه باید پیش از انتشار به تأیید ای ام بیزینس برسد.",
-        "مسودة للمراجعة — يجب أن تعتمد إي إم بيزنس الصياغة النهائية لهذه الصفحة قبل النشر.",
+    "notice": t(
+        "This page applies to information you submit through this website and is reviewed as our services develop.",
+        "این صفحه درباره اطلاعاتی است که از طریق این وب‌سایت ارسال می‌کنید و هم‌زمان با توسعه خدمات بازبینی می‌شود.",
+        "تنطبق هذه الصفحة على المعلومات التي ترسلها عبر هذا الموقع، وتُراجع مع تطور خدماتنا.",
     ),
     "privacy": {
         "title": t("Privacy Policy", "سیاست حفظ حریم خصوصی", "سياسة الخصوصية"),
@@ -1068,15 +1421,15 @@ LEGAL = {
             obj(
                 heading=t("4. Storage & Access", "۴. نگهداری و دسترسی", "٤. التخزين والوصول"),
                 body=t(
-                    "Inquiries are stored in a retrievable, access-controlled inbox with an owner / status "
-                    "workflow (Unassigned, New, In Review, Contacted). They are accessible only to authorised "
-                    "AM Business staff. We do not sell or publish inquiry information.",
-                    "درخواستها در یک صندوق ورودی قابل بازیابی و با دسترسی کنترلشده، همراه با گردشکار مالک/وضعیت "
-                    "(تخصیصنیافته، جدید، در حال بررسی، تماس گرفته شده) نگهداری میشوند و تنها در دسترس کارکنان "
-                    "مجاز ای ام بیزینس هستند. اطلاعات درخواستها فروخته یا منتشر نمیشود.",
-                    "تُخزَّن الاستفسارات في صندوق وارد قابل الاسترجاع ومقيّد الوصول مع سير عمل للمالك والحالة "
-                    "(غير مخصص، جديد، قيد المراجعة، تم التواصل). ولا يصل إليها إلا الموظفون المخولون في "
-                    "إي إم بيزنس. لا نبيع معلومات الاستفسارات ولا ننشرها.",
+                    "Your inquiry is held in our access-controlled inquiry record and is available only to "
+                    "authorised AM Business staff who handle your request. We do not sell, publish or share "
+                    "inquiry information with third parties for marketing purposes.",
+                    "درخواست شما در سامانه درخواست‌های ما با دسترسی کنترل‌شده نگهداری می‌شود و تنها در اختیار "
+                    "کارکنان مجاز ای ام بیزینس است که به درخواست شما رسیدگی می‌کنند. اطلاعات درخواست‌ها را "
+                    "نمی‌فروشیم، منتشر نمی‌کنیم و برای بازاریابی در اختیار دیگران قرار نمی‌دهیم.",
+                    "يُحفظ استفسارك في سجل الاستفسارات المقيّد الوصول لدينا، ولا يتاح إلا للموظفين المخولين في "
+                    "إي إم بيزنس الذين يعالجون طلبك. لا نبيع معلومات الاستفسارات ولا ننشرها ولا نشاركها مع "
+                    "أطراف ثالثة لأغراض تسويقية.",
                 ),
             ),
             obj(
@@ -1096,13 +1449,12 @@ LEGAL = {
             obj(
                 heading=t("6. Contact", "۶. تماس", "٦. التواصل"),
                 body=t(
-                    "For any question about this policy or about your information, please use the Contact page. "
-                    "The verified company email and phone / WhatsApp details are published there once confirmed "
-                    "by AM Business.",
-                    "برای هر پرسش درباره این سیاست یا اطلاعاتتان، لطفاً از صفحه تماس استفاده کنید. ایمیل و شماره "
-                    "تلفن/واتساپ تأییدشده شرکت پس از تأیید ای ام بیزینس در همان صفحه منتشر میشود.",
-                    "لأي استفسار حول هذه السياسة أو حول بياناتك، يُرجى استخدام صفحة الاتصال. وتُنشر بيانات "
-                    "البريد والهاتف أو واتساب المعتمدة للشركة هناك بعد اعتمادها من إي إم بيزنس.",
+                    "For any question about this policy, or to review, correct or delete the information you "
+                    "sent us, write to us through the Contact page and our team will respond directly.",
+                    "برای هر پرسش درباره این سیاست، یا برای مشاهده، اصلاح یا حذف اطلاعاتی که برای ما فرستاده‌اید، "
+                    "از صفحه تماس برای ما بنویسید؛ تیم ما مستقیماً پاسخ می‌دهد.",
+                    "لأي استفسار حول هذه السياسة، أو لمراجعة المعلومات التي أرسلتها إلينا أو تصحيحها أو حذفها، "
+                    "راسلنا عبر صفحة الاتصال وسيجيبك فريقنا مباشرة.",
                 ),
             ),
         ],
@@ -1187,15 +1539,16 @@ LEGAL = {
             obj(
                 heading=t("6. Intellectual Property", "۶. مالکیت فکری", "٦. الملكية الفكرية"),
                 body=t(
-                    "The AM Business name, logo, visual identity and website content belong to their respective "
-                    "owners and may not be reproduced or modified without permission. Brand assets shown on "
-                    "this site are used only as references and must not be recreated or altered.",
-                    "نام، لوگو، هویت بصری و محتوای وبسایت ای ام بیزینس متعلق به صاحبان آن است و بدون اجازه "
-                    "نمیتوان آنها را تکثیر یا تغییر داد. داراییهای برند نمایش دادهشده در این سایت صرفاً "
-                    "بهعنوان مرجع هستند و نباید بازسازی یا دگرگون شوند.",
-                    "يعود اسم إي إم بيزنس وشعارها وهويتها البصرية ومحتوى الموقع إلى أصحابها، ولا يجوز "
-                    "نسخها أو تعديلها دون إذن. وتُستخدم أصول العلامة المعروضة كمراجع فقط، ولا يجوز "
-                    "إعادة إنشائها أو تغييرها.",
+                    "The AM Business name, logo, visual identity and the content of this website belong to "
+                    "AM Business and may not be reproduced, adapted or used commercially without written "
+                    "permission. Third-party names and marks that appear here remain the property of their "
+                    "respective owners.",
+                    "نام، لوگو، هویت بصری و محتوای این وب‌سایت متعلق به ای ام بیزینس است و بدون اجازه کتبی "
+                    "قابل تکثیر، اقتباس یا استفاده تجاری نیست. نام‌ها و نشان‌های دیگر که در اینجا دیده می‌شوند "
+                    "متعلق به صاحبان خود هستند.",
+                    "يعود اسم إي إم بيزنس وشعارها وهويتها البصرية ومحتوى هذا الموقع إلى إي إم بيزنس، ولا يجوز "
+                    "نسخها أو اقتباسها أو استخدامها تجارياً دون إذن كتابي. وتبقى الأسماء والعلامات الأخرى "
+                    "الظاهرة هنا ملكاً لأصحابها.",
                 ),
             ),
             obj(
@@ -1217,12 +1570,15 @@ LEGAL = {
 
 COPY = {
     "common": COMMON,
+    "home": HOME,
     "home_cta": HOME_CTA,
     "about": ABOUT,
     "services": SERVICES,
     "solutions": SOLUTIONS,
     "work": WORK,
     "contact": CONTACT,
+    "connect": CONNECT,
+    "connect_lang": CONNECT_LANGS,
     "form": FORM_LABELS,
     "form_help": FORM_HELP,
     "choice": CHOICE_LABELS,
@@ -1298,7 +1654,11 @@ def localize_form(form, lang):
                         group_label = get_copy(f"choice.division_{value}", lang, "") or get_copy(f"choice.{value}", lang, "") or value
                         out.append((group_label, _localize(text)))
                     else:
-                        out.append((value, get_copy(f"choice.{value}", lang, "") or text))
+                        prefix = getattr(field, "choice_prefix", "")
+                        label_text = (get_copy(f"choice.{prefix}{value}", lang, "")
+                                      or get_copy(f"choice.{value}", lang, "")
+                                      or text)
+                        out.append((value, label_text))
                 return out
 
             new_choices = _localize(field.choices)

@@ -1,90 +1,97 @@
-(function(){
+(function () {
+  'use strict';
 
-	'use strict'
+  var siteMenuClone = function () {
+    var jsCloneNavs = document.querySelectorAll('.js-clone-nav');
+    var siteMobileMenuBody = document.querySelector('.site-mobile-menu-body');
+    var mobileMenu = document.querySelector('.site-mobile-menu');
+    var menuToggle = document.querySelectorAll('.js-menu-toggle');
 
+    if (jsCloneNavs.length && siteMobileMenuBody) {
+      jsCloneNavs.forEach(function (nav) {
+        var navCloned = nav.cloneNode(true);
+        navCloned.removeAttribute('id');
+        navCloned.querySelectorAll('[id]').forEach(function (el) { el.removeAttribute('id'); });
+        navCloned.setAttribute('class', 'site-nav-wrap');
+        siteMobileMenuBody.appendChild(navCloned);
+      });
 
-	var siteMenuClone = function() {
-		var jsCloneNavs = document.querySelectorAll('.js-clone-nav');
-		var siteMobileMenuBody = document.querySelector('.site-mobile-menu-body');
-		
+      var hasChildren = mobileMenu ? mobileMenu.querySelectorAll('.has-children') : [];
+      var counter = 0;
+      hasChildren.forEach(function (hasChild) {
+        var refEl = hasChild.querySelector('a');
+        if (!refEl) return;
+        var dropdown = hasChild.querySelector('.dropdown');
+        if (!dropdown) return;
+        var newElSpan = document.createElement('span');
+        newElSpan.className = 'arrow-collapse collapsed';
+        newElSpan.setAttribute('role', 'button');
+        newElSpan.setAttribute('tabindex', '0');
+        newElSpan.setAttribute('aria-expanded', 'false');
+        newElSpan.setAttribute('aria-label', 'Toggle submenu');
+        hasChild.insertBefore(newElSpan, refEl);
 
+        var collapseId = 'collapseItem' + counter;
+        dropdown.classList.add('collapse');
+        dropdown.id = collapseId;
+        newElSpan.setAttribute('data-bs-toggle', 'collapse');
+        newElSpan.setAttribute('data-bs-target', '#' + collapseId);
 
-		jsCloneNavs.forEach(nav => {
-			var navCloned = nav.cloneNode(true);
-			navCloned.setAttribute('class', 'site-nav-wrap');
-			siteMobileMenuBody.appendChild(navCloned);
-		});
+        var toggleSubmenu = function () {
+          var open = dropdown.classList.toggle('show');
+          newElSpan.classList.toggle('collapsed', !open);
+          newElSpan.setAttribute('aria-expanded', open ? 'true' : 'false');
+        };
+        newElSpan.addEventListener('click', toggleSubmenu);
+        newElSpan.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleSubmenu();
+          }
+        });
+        counter++;
+      });
+    }
 
-		setTimeout(function(){
+    function setMenu(open) {
+      document.body.classList.toggle('offcanvas-menu', open);
+      menuToggle.forEach(function (btn) {
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    }
 
-			var hasChildrens = document.querySelector('.site-mobile-menu').querySelectorAll(' .has-children');
+    menuToggle.forEach(function (btn) {
+      if (!btn.hasAttribute('aria-label')) {
+        btn.setAttribute('aria-label', 'Toggle navigation menu');
+      }
+      if (!btn.hasAttribute('aria-expanded')) {
+        btn.setAttribute('aria-expanded', 'false');
+      }
+      btn.addEventListener('click', function () {
+        setMenu(!document.body.classList.contains('offcanvas-menu'));
+      });
+    });
 
-			var counter = 0;
-			hasChildrens.forEach( hasChild => {
-				
-				var refEl = hasChild.querySelector('a');
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && document.body.classList.contains('offcanvas-menu')) {
+        setMenu(false);
+        if (menuToggle.length) menuToggle[0].focus();
+      }
+    });
 
-				var newElSpan = document.createElement('span');
-				newElSpan.setAttribute('class', 'arrow-collapse collapsed');
+    if (mobileMenu) {
+      document.addEventListener('click', function (event) {
+        if (!document.body.classList.contains('offcanvas-menu')) return;
+        if (mobileMenu.contains(event.target)) return;
+        var insideToggle = false;
+        menuToggle.forEach(function (btn) {
+          if (btn.contains(event.target)) insideToggle = true;
+        });
+        if (!insideToggle) setMenu(false);
+      });
+    }
+  };
 
-				// prepend equivalent to jquery
-				hasChild.insertBefore(newElSpan, refEl);
-
-				var arrowCollapse = hasChild.querySelector('.arrow-collapse');
-				arrowCollapse.setAttribute('data-bs-toggle', 'collapse');
-				arrowCollapse.setAttribute('data-bs-target', '#collapseItem' + counter);
-
-				var dropdown = hasChild.querySelector('.dropdown');
-				dropdown.setAttribute('class', 'collapse');
-				dropdown.setAttribute('id', 'collapseItem' + counter);
-
-				counter++;
-			});
-
-		}, 1000);
-
-
-		// Click js-menu-toggle
-
-		var menuToggle = document.querySelectorAll(".js-menu-toggle");
-		var mTog;
-		menuToggle.forEach(mtoggle => {
-			mTog = mtoggle;
-			mtoggle.addEventListener("click", (e) => {
-				if ( document.body.classList.contains('offcanvas-menu') ) {
-					document.body.classList.remove('offcanvas-menu');
-					mtoggle.classList.remove('active');
-					mTog.classList.remove('active');
-				} else {
-					document.body.classList.add('offcanvas-menu');
-					mtoggle.classList.add('active');
-					mTog.classList.add('active');
-				}
-			});
-		})
-
-
-
-		var specifiedElement = document.querySelector(".site-mobile-menu");
-		var mt, mtoggleTemp;
-		document.addEventListener('click', function(event) {
-			var isClickInside = specifiedElement.contains(event.target);
-			menuToggle.forEach(mtoggle => {
-				mtoggleTemp = mtoggle
-				mt = mtoggle.contains(event.target);
-			})
-
-			if (!isClickInside && !mt) {
-				if ( document.body.classList.contains('offcanvas-menu') ) {
-					document.body.classList.remove('offcanvas-menu');
-					mtoggleTemp.classList.remove('active');
-				}
-			}
-
-		});
-
-	}; 
-	siteMenuClone();
-
-
-})()
+  siteMenuClone();
+})();

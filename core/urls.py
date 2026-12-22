@@ -1,8 +1,10 @@
+from django.contrib.sitemaps.views import sitemap
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
 from . import views
 from . import views_frontend
 from . import api
+from .sitemaps import SITEMAPS
 
 router = DefaultRouter()
 router.register(r"site-settings", api.SiteSettingsViewSet, basename="api-site-settings")
@@ -53,17 +55,28 @@ urlpatterns = [
     path("admin-panel/messages/<int:pk>/", views.message_detail_view, name="admin_message_detail"),
     path("admin-panel/newsletter/", views.newsletter_view, name="admin_newsletter"),
     path("admin-panel/pages/", views.pages_view, name="admin_pages"),
+    path("admin-panel/seo/", views.seo_view, name="admin_seo"),
     path("admin-panel/inquiries/", views.inquiries_view, name="admin_inquiries"),
     path("admin-panel/inquiries/<int:pk>/", views.inquiry_detail_view, name="admin_inquiry_detail"),
     path("admin-panel/content/<str:key>/", views.content_hub_view, name="admin_content_hub"),
 
     # Frontend Pages
+    # SEO
+    path("sitemap.xml", sitemap, {"sitemaps": SITEMAPS},
+         name="django.contrib.sitemaps.views.sitemap"),
+    path("robots.txt", views_frontend.robots_txt, name="robots_txt"),
+
     path("", views_frontend.frontend_home, name="frontend_home"),
     path("about/", views_frontend.frontend_about, name="frontend_about"),
     path("services/", views_frontend.frontend_services, name="frontend_services"),
     path("solutions/", views_frontend.frontend_solutions, name="frontend_solutions"),
     path("work/", views_frontend.frontend_work, name="frontend_work"),
     path("contact/", views_frontend.frontend_contact, name="frontend_contact"),
+    path("connect/", views_frontend.frontend_connect, name="frontend_connect"),
+    path("connect/documents/<slug:slug>/view/", views_frontend.frontend_connect_document_view,
+         name="frontend_connect_document_view"),
+    path("connect/documents/<slug:slug>/download/", views_frontend.frontend_connect_document_download,
+         name="frontend_connect_document_download"),
     path("page/<slug:slug>/", views_frontend.frontend_page, name="frontend_page"),
     path("newsletter/subscribe/", views_frontend.frontend_newsletter_subscribe, name="frontend_newsletter_subscribe"),
 

@@ -84,43 +84,41 @@ class Command(BaseCommand):
             elif fill_empty(obj, {"name_fa": names["fa"], "name_ar": names["ar"]}):
                 created["industries"] += 1
 
-        # ── 3. Leadership roles (titles only — never names or photos) ────
-        for order in range(3):
-            titles = {lang: translated(f"about.leadership_roles.{order}.name", lang) for lang in LANGS}
-            if not titles["en"]:
-                continue
+        # ── 3. Founder & CEO — one card only (Rev 1.2, A-06) ────────────
+        # The card label comes from the approved section heading; the person's
+        # name, profile and focus areas come from the single approved entry.
+        label = {lang: translated("about.leadership_title", lang) for lang in LANGS}
+        names = {lang: translated("about.leadership_roles.0.name", lang) for lang in LANGS}
+        if label["en"] and names["en"]:
             values = {
-                "title_fa": titles["fa"], "title_ar": titles["ar"],
-                "responsibilities_en": translated(f"about.leadership_roles.{order}.text", "en"),
-                "responsibilities_fa": translated(f"about.leadership_roles.{order}.text", "fa"),
-                "responsibilities_ar": translated(f"about.leadership_roles.{order}.text", "ar"),
+                "title_fa": label["fa"], "title_ar": label["ar"],
+                "name_fa": names["fa"], "name_ar": names["ar"],
+                "bio_en": translated("about.leadership_roles.0.bio", "en"),
+                "bio_fa": translated("about.leadership_roles.0.bio", "fa"),
+                "bio_ar": translated("about.leadership_roles.0.bio", "ar"),
+                "responsibilities_en": translated("about.leadership_roles.0.text", "en"),
+                "responsibilities_fa": translated("about.leadership_roles.0.text", "fa"),
+                "responsibilities_ar": translated("about.leadership_roles.0.text", "ar"),
             }
             obj, was_created = LeadershipRole.objects.get_or_create(
-                title_en=titles["en"],
-                defaults={"role": "functional", "order": order, "is_active": True, **values},
+                title_en=label["en"],
+                defaults={"role": "executive", "order": 0, "is_active": True,
+                          "name_en": names["en"], **values},
             )
             if was_created:
                 created["leadership"] += 1
-            elif fill_empty(obj, values):
+            elif fill_empty(obj, {"name_en": names["en"], **values}):
                 created["leadership"] += 1
 
         # ── 4. Six-page navigation ──────────────────────────────────────
-        nav = [
-            ("Home", "خانه", "الرئيسية", "/"),
-            ("About", "درباره ما", "من نحن", "/about/"),
-            ("Services", "خدمات", "الخدمات", "/services/"),
-            ("Solutions", "راهکارها", "الحلول", "/solutions/"),
-            ("Work", "نمونهکارها", "أعمالنا", "/work/"),
-            ("Contact", "تماس", "اتصل بنا", "/contact/"),
-        ]
-        for order, (en, fa, ar, url) in enumerate(nav, start=1):
-            if Navigation.objects.filter(url=url, parent=None).exists():
-                continue
-            Navigation.objects.create(
-                title_en=en, title_fa=fa, title_ar=ar,
-                url=url, order=order, is_active=True,
-            )
-            created["navigation"] += 1
+        # Canonical order Home / About / Services / Solutions / Work / Contact,
+        # plus the four Services anchors.  Shared with ``seed_data`` so the two
+        # commands can no longer create duplicate menu rows (review §03-01).
+        from core.repairs import NAV_CANON, normalize_navigation
+
+        before = Navigation.objects.count()
+        normalize_navigation()
+        created["navigation"] = max(0, Navigation.objects.count() - before)
 
         self.stdout.write(self.style.SUCCESS(
             "Handoff seed complete — solutions: {solutions}, industries: {industries}, "

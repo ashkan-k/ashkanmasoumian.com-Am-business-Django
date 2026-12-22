@@ -8,9 +8,13 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = "django-insecure-0ja(heys*qpa8(y$nhq3a4f1sad-l6*zfj0n#z8+^#=55dpuam"
 
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = ["*"]
+ALLOWED_HOSTS = [
+    "am-business-demo.ashkanmasoumian.com",
+    "127.0.0.1",
+    "localhost",
+]
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -19,6 +23,7 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "django.contrib.sitemaps",
     # Third party
     "rest_framework",
     "corsheaders",
@@ -129,7 +134,31 @@ SWAGGER_SETTINGS = {
     },
 }
 
+# Inquiry e-mail notifications. SMTP credentials are supplied by the host
+# environment so they never live in the repository; without them the
+# submission is still stored and the delivery error is recorded on the row.
+EMAIL_BACKEND = os.environ.get("EMAIL_BACKEND", "django.core.mail.backends.smtp.EmailBackend")
+EMAIL_HOST = os.environ.get("EMAIL_HOST", "localhost")
+EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "25"))
+EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
+EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
+EMAIL_USE_TLS = os.environ.get("EMAIL_USE_TLS", "").lower() in ("1", "true", "yes")
+EMAIL_USE_SSL = os.environ.get("EMAIL_USE_SSL", "").lower() in ("1", "true", "yes")
+EMAIL_TIMEOUT = int(os.environ.get("EMAIL_TIMEOUT", "10"))
+DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "AM Business <info@ambusinessintl.com>")
+SERVER_EMAIL = DEFAULT_FROM_EMAIL
+ADMINS = [
+    ("AM Business", address.strip())
+    for address in os.environ.get("INQUIRY_ADMIN_EMAILS", "").split(",")
+    if address.strip()
+]
+
 # Auth
 LOGIN_URL = "/accounts/login/"
 LOGIN_REDIRECT_URL = "/admin-panel/"
 LOGOUT_REDIRECT_URL = "/accounts/login/"
+
+CSRF_TRUSTED_ORIGINS = [
+    "http://am-business-demo.ashkanmasoumian.com",
+    "https://am-business-demo.ashkanmasoumian.com",
+]

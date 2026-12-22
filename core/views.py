@@ -19,15 +19,15 @@ from .models import (
     Page, HomeSection, SectionStyle, SUPPORTED_LANGUAGES, RTL_LANGUAGES,
     SECTION_KEYS, ICON_LIBRARY, safe_css_color, get_sections,
     Solution, WorkItem, EngagementSnapshot, Industry, LeadershipRole,
-    InquirySubmission,
+    InquirySubmission, PageSEO, LegalSection, CompanyDocument, ConnectShowreel,
 )
 from django.forms import modelform_factory
 
 
 #: Palette offered next to every colour input (brand colours first).
 COLOR_PALETTE = [
-    "#530e69", "#3a0a4a", "#6d1a8a", "#8b2fa8",
-    "#e2a83e", "#c4912e", "#f5d68a", "#fdf3dd",
+    "#400a56", "#2c0739", "#5a1276", "#7a2395",
+    "#ebcd6a", "#b4751b", "#f4e3a6", "#fdf8e7",
     "#222222", "#111827", "#475569", "#94a3b8",
     "#ffffff", "#f8f9fa", "#efefef", "#e2e8f0",
     "#0f766e", "#1d4ed8", "#b91c1c", "#15803d",
@@ -71,7 +71,7 @@ def set_language_view(request, lang):
     if lang not in supported:
         lang = settings.LANGUAGE_CODE
 
-    response = redirect(_safe_referer(request, "admin_dashboard"))
+    response = redirect(_safe_referer(request, "frontend_home"))
     response.set_cookie(
         settings.LANGUAGE_COOKIE_NAME,
         lang,
@@ -98,7 +98,7 @@ def set_theme_view(request, theme):
     """Set theme preference via cookie"""
     if theme not in ("light", "dark"):
         theme = "light"
-    response = redirect(request.META.get("HTTP_REFERER", "/admin-panel/"))
+    response = redirect(_safe_referer(request, "frontend_home"))
     response.set_cookie("theme", theme, max_age=365 * 24 * 60 * 60)
     return response
 
@@ -499,10 +499,17 @@ def site_settings_view(request):
         obj.copyright_text_ar = request.POST.get("copyright_text_ar", obj.copyright_text_ar)
         obj.footer_phone = request.POST.get("footer_phone", obj.footer_phone)
         obj.footer_location = request.POST.get("footer_location", obj.footer_location)
+        obj.footer_location_fa = request.POST.get("footer_location_fa", obj.footer_location_fa)
+        obj.footer_location_ar = request.POST.get("footer_location_ar", obj.footer_location_ar)
         obj.footer_linkedin = request.POST.get("footer_linkedin", obj.footer_linkedin)
         obj.footer_whatsapp = request.POST.get("footer_whatsapp", obj.footer_whatsapp)
         obj.footer_instagram = request.POST.get("footer_instagram", obj.footer_instagram)
         obj.footer_email = request.POST.get("footer_email", obj.footer_email)
+        obj.notify_email = request.POST.get("notify_email", obj.notify_email)
+        for code in ("en", "fa", "ar"):
+            for field in ("form_success_title", "form_success_text"):
+                name = f"{field}_{code}"
+                setattr(obj, name, request.POST.get(name, getattr(obj, name)))
         obj.footer_background_color = safe_css_color(
             request.POST.get("footer_background_color")) or "#f7f4ef"
         obj.footer_show_pattern = "footer_show_pattern" in request.POST
@@ -1240,26 +1247,27 @@ ALL_SECTION_TEXT_FIELDS = SECTION_TEXT_FIELDS
 #: Description; settings that only one section has (the countdown date, image
 #: and CTA, or a home block's picture) stay on that section's own page.
 SECTION_FEATURES = {
+    # Only the countdown block still prints dashboard headings on the public
+    # site.  The six Rev 1.2 pages render approved copy from core/content.py,
+    # so their heading inputs stay hidden and cannot mislead an editor.
     "countdown": {"headings": True, "cards": False, "background": True, "icon": "ph-buildings",
                   "text_fields": SECTION_TEXT_FIELDS},
-    "pricing": {"headings": True, "cards": True, "background": True, "icon": "ph-currency-dollar",
-                "text_fields": SECTION_TEXT_FIELDS},
-    "features": {"headings": True, "cards": True, "background": True, "icon": "ph-star",
-                 "text_fields": SECTION_TEXT_FIELDS},
-    "testimonials": {"headings": True, "cards": True, "background": True, "icon": "ph-quotes",
-                     "text_fields": SECTION_TEXT_FIELDS},
-    "why": {"headings": True, "cards": False, "background": True, "icon": "ph-question",
-            "text_fields": SECTION_TEXT_FIELDS},
-    "team": {"headings": True, "cards": False, "background": True, "icon": "ph-users",
-             "text_fields": SECTION_TEXT_FIELDS},
-    "services": {"headings": True, "cards": True, "background": True, "icon": "ph-wrench",
-                 "text_fields": SECTION_TEXT_FIELDS},
-    "about_home": {"headings": True, "cards": False, "background": True, "icon": "ph-buildings",
-                   "text_fields": SECTION_TEXT_FIELDS},
-    # The newsletter block prints an <h2> and one paragraph — there is no
-    # subheading element, so that input is not offered.
-    "newsletter": {"headings": True, "cards": False, "background": True, "icon": "ph-megaphone",
-                   "text_fields": ("title", "subtitle")},
+    "pricing": {"headings": False, "cards": True, "background": True, "icon": "ph-currency-dollar",
+                "text_fields": ()},
+    "features": {"headings": False, "cards": True, "background": True, "icon": "ph-star",
+                 "text_fields": ()},
+    "testimonials": {"headings": False, "cards": True, "background": True, "icon": "ph-quotes",
+                     "text_fields": ()},
+    "why": {"headings": False, "cards": False, "background": True, "icon": "ph-question",
+            "text_fields": ()},
+    "team": {"headings": False, "cards": False, "background": True, "icon": "ph-users",
+             "text_fields": ()},
+    "services": {"headings": False, "cards": True, "background": True, "icon": "ph-wrench",
+                 "text_fields": ()},
+    "about_home": {"headings": False, "cards": False, "background": True, "icon": "ph-buildings",
+                   "text_fields": ()},
+    "newsletter": {"headings": False, "cards": False, "background": True, "icon": "ph-megaphone",
+                   "text_fields": ()},
 }
 
 #: Which text fields a home block still owns.  Every heading lives on the
@@ -1351,10 +1359,10 @@ def sections_view(request):
     for style in items:
         opts = SECTION_FEATURES.get(style.section, {})
         style.ui_cards = bool(opts.get("cards"))
-        style.ui_headings = bool(opts.get("headings", True))
+        style.ui_headings = bool(opts.get("headings", False))
         style.ui_icon = opts.get("icon", "ph-square")
         # Only these heading slots reach the website; the form hides the rest.
-        style.ui_text_fields = opts.get("text_fields", SECTION_TEXT_FIELDS)
+        style.ui_text_fields = opts.get("text_fields", ())
 
     return render(request, "admin_panel/sections.html", {
         "lang": lang,
@@ -1511,7 +1519,7 @@ def message_detail_view(request, pk):
 #  Inquiry inbox (CRM-lite) — added for the v1.0 handoff
 # ════════════════════════════════════════════════════════════════════════
 
-INQUIRY_STATUSES = ("unassigned", "new", "in_review", "contacted")
+INQUIRY_STATUSES = tuple(value for value, _label in InquirySubmission.STATUS_CHOICES)
 
 
 @login_required(login_url="/accounts/login/")
@@ -1520,11 +1528,59 @@ def inquiries_view(request):
     lang = get_lang(request)
     status_filter = request.GET.get("status", "")
     form_filter = request.GET.get("form", "")
+    owner_filter = request.GET.get("owner", "").strip()
+    search_query = request.GET.get("q", "").strip()
+    date_from = request.GET.get("from", "").strip()
+    date_to = request.GET.get("to", "").strip()
     items = InquirySubmission.objects.all()
+    if search_query:
+        from django.db.models import Q
+        items = items.filter(
+            Q(submission_id__icontains=search_query)
+            | Q(name__icontains=search_query)
+            | Q(email__icontains=search_query)
+            | Q(company__icontains=search_query)
+            | Q(phone__icontains=search_query)
+            | Q(message__icontains=search_query)
+            | Q(cta_id__icontains=search_query)
+        )
     if status_filter in INQUIRY_STATUSES:
         items = items.filter(status=status_filter)
     if form_filter in ("project_discussion", "build_request", "general_contact"):
         items = items.filter(form_type=form_filter)
+    if owner_filter:
+        items = items.filter(owner__icontains=owner_filter)
+    if date_from:
+        items = items.filter(created_at__date__gte=date_from)
+    if date_to:
+        items = items.filter(created_at__date__lte=date_to)
+
+    if request.GET.get("export") == "csv":
+        response = HttpResponse(content_type="text/csv; charset=utf-8")
+        response["Content-Disposition"] = 'attachment; filename="inquiries.csv"'
+        writer = csv.writer(response)
+        writer.writerow([
+            "Submission ID", "Received", "Route", "Language", "Status", "Owner",
+            "Support Owner", "Name", "Email", "Phone", "Company", "Country",
+            "Reason", "Needs", "Divisions", "Services", "Scope", "Timeline",
+            "Message", "Consent", "Privacy Version", "Source", "CTA",
+            "Solution", "UTM Source", "UTM Medium", "UTM Campaign",
+            "Notification Sent", "Notification Error",
+        ])
+        for row in items:
+            writer.writerow([
+                row.submission_id, row.created_at.isoformat(), row.form_type,
+                row.language, row.status, row.owner, row.support_owner,
+                row.name, row.email,
+                f"{row.country_code} {row.phone}".strip(), row.company, row.country,
+                row.reason, row.needs, row.divisions, row.services, row.scope,
+                row.timeline, row.message, "yes" if row.consent else "no",
+                row.privacy_version, row.source_page, row.cta_id,
+                row.selected_solution, row.utm_source, row.utm_medium,
+                row.utm_campaign,
+                "yes" if row.notification_sent else "no", row.notification_error,
+            ])
+        return response
 
     if request.method == "POST":
         action = request.POST.get("action", "")
@@ -1556,10 +1612,16 @@ def inquiries_view(request):
     return render(request, "admin_panel/inquiries.html", {
         "lang": lang, "items": items, "page_title": "Inquiry Inbox",
         "status_filter": status_filter, "form_filter": form_filter,
+        "owner_filter": owner_filter, "search_query": search_query,
+        "date_from": date_from, "date_to": date_to,
         "status_choices": InquirySubmission.STATUS_CHOICES,
         "form_choices": InquirySubmission.FORM_TYPES,
         "total_count": InquirySubmission.objects.count(),
         "new_count": InquirySubmission.objects.filter(status__in=("unassigned", "new")).count(),
+        "status_counts": [
+            (value, label, InquirySubmission.objects.filter(status=value).count())
+            for value, label in InquirySubmission.STATUS_CHOICES
+        ],
     })
 
 
@@ -1577,6 +1639,7 @@ def inquiry_detail_view(request, pk):
         if status in INQUIRY_STATUSES:
             obj.status = status
         obj.owner = request.POST.get("owner", obj.owner)[:200]
+        obj.support_owner = request.POST.get("support_owner", obj.support_owner)[:200]
         obj.notes = request.POST.get("notes", obj.notes)
         obj.is_read = "is_read" in request.POST
         obj.is_replied = "is_replied" in request.POST
@@ -1594,6 +1657,67 @@ def inquiry_detail_view(request, pk):
 
 
 # ════════════════════════════════════════════════════════════════════════
+#  Page SEO — title and description of every page, editable in the dashboard
+# ════════════════════════════════════════════════════════════════════════
+
+SEO_FIELDS = ("title", "description")
+SEO_LANGS = ("en", "fa", "ar")
+
+
+@login_required(login_url="/accounts/login/")
+def seo_view(request):
+    """Edit the meta title and description of each page.
+
+    One row per page; each row carries title and description in the three
+    languages, so the owner can answer the "SEO for every page" item of the
+    pre-launch checklist without touching code.
+    """
+    lang = get_lang(request)
+    for spec in PageSEO.PAGE_CHOICES:
+        PageSEO.objects.get_or_create(page=spec[0])
+
+    if request.method == "POST":
+        slug = request.POST.get("page", "")
+        if not slug:
+            messages.error(request, say(request, "Unknown page.", "صفحه نامشخص است.", "صفحة غير معروفة."))
+            return redirect("admin_seo")
+        row, _created = PageSEO.objects.get_or_create(page=slug)
+        updated = []
+        for field in SEO_FIELDS:
+            for code in SEO_LANGS:
+                name = f"{field}_{code}"
+                value = request.POST.get(name, None)
+                if value is not None:
+                    setattr(row, name, value.strip())
+                    updated.append(name)
+        if updated:
+            row.save(update_fields=updated)
+        messages.success(request, say(
+            request,
+            "SEO saved.",
+            "تنظیمات سئو ذخیره شد.",
+            "تم حفظ إعدادات SEO.",
+        ))
+        return redirect("admin_seo")
+
+    rows = list(PageSEO.objects.all())
+    missing = [
+        {"label": row.get_page_display(), "page": row.page}
+        for row in rows
+        if not (row.title_en.strip() and row.title_fa.strip() and row.title_ar.strip()
+                and row.description_en.strip() and row.description_fa.strip()
+                and row.description_ar.strip())
+    ]
+    return render(request, "admin_panel/seo.html", {
+        "lang": lang,
+        "rows": rows,
+        "missing": missing,
+        "page_title": "Page SEO",
+        "seo_languages": SEO_LANGS,
+    })
+
+
+# ════════════════════════════════════════════════════════════════════════
 #  Content hub — CRUD for the five new content models
 # ════════════════════════════════════════════════════════════════════════
 
@@ -1603,6 +1727,9 @@ CONTENT_HUB = {
     "snapshots": (EngagementSnapshot, "Engagement Snapshots"),
     "industries": (Industry, "Selected Industries"),
     "leadership": (LeadershipRole, "Leadership Roles"),
+    "legal": (LegalSection, "Legal Pages"),
+    "connect_documents": (CompanyDocument, "Connect Documents"),
+    "connect_showreel": (ConnectShowreel, "Connect Showreel"),
 }
 
 

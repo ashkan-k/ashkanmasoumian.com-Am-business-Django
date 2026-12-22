@@ -20,7 +20,7 @@ own CTA wording while keeping a safe fallback:
             {% if cta_text %}<p class="am-cta__text">{{ cta_text }}</p>{% endif %}
             <div class="am-cta__actions">
                 {% if cta_button %}
-                <a href="{% if cta_url %}{{ cta_url }}{% else %}{% url 'frontend_contact' %}#project-discussion{% endif %}" class="am-btn am-btn--gold">{{ cta_button }}</a>
+                <a href="{% if cta_url %}{{ cta_url }}{% else %}{% url 'frontend_contact' %}?cta={{ cta_id|default:'final' }}#project-discussion{% endif %}" class="am-btn am-btn--gold">{{ cta_button }}</a>
                 {% endif %}
                 {% if secondary_button %}
                 <a href="{{ secondary_url|default:'#' }}" class="am-btn am-btn--outline">{{ secondary_button }}</a>
