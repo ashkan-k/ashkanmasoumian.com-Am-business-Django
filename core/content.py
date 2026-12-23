@@ -1174,9 +1174,9 @@ CONNECT = {
     "explore_services": t("Explore Services", "مشاهده خدمات", "استكشف الخدمات"),
     "view_projects": t("View Projects", "مشاهده پروژه‌ها", "عرض المشاريع"),
     "portfolio_title": t("Portfolio by Division", "نمونه‌کارها بر اساس بخش", "الأعمال حسب القسم"),
-    "portfolio_intro": t("Every card carries an honest label: real approved work, in-house, demo or concept. Demo and concept items are illustrations of capability, not client work or promised outcomes.",
-                         "هر کارت برچسبی شفاف دارد: کار واقعی تأییدشده، داخلی، نمایشی یا مفهومی. موارد نمایشی و مفهومی نمونه‌ای از توانمندی هستند، نه کار مشتری یا تضمین نتیجه.",
-                         "كل بطاقة تحمل وسماً صريحاً: عمل حقيقي معتمد، داخلي، تجريبي أو تصوري. العناصر التجريبية والتصورية توضيح للقدرة وليست أعمال عملاء أو وعوداً بنتائج."),
+    "portfolio_intro": t("Only work with a viewable output and recorded management approval is published here. Every card carries an honest label — real approved work, in-house, demo or concept — and demo or concept items are never presented as client work or promised outcomes.",
+                         "تنها کارهایی که خروجی قابل مشاهده و تأیید مدیریت دارند در اینجا منتشر می‌شوند. هر کارت برچسبی شفاف دارد — کار واقعی تأییدشده، داخلی، نمایشی یا مفهومی — و موارد نمایشی یا مفهومی هرگز به‌عنوان کار مشتری یا نتیجه تضمین‌شده ارائه نمی‌شوند.",
+                         "لا يُنشر هنا إلا العمل ذو المخرج القابل للعرض والموافقة الإدارية المسجلة. كل بطاقة تحمل وسماً صريحاً — عمل حقيقي معتمد، داخلي، تجريبي أو تصوري — ولا تُعرض العناصر التجريبية أو التصورية أبداً كأعمال عملاء أو نتائج مضمونة."),
     "gallery_empty": t("No public approved examples in this division yet. Relevant examples may be shared in a qualified business discussion.",
                        "هنوز نمونه‌های عمومی تأییدشده‌ای در این بخش وجود ندارد. نمونه‌های مرتبط را می‌توان در یک گفتگوی تجاری واجد شرایط به اشتراک گذاشت.",
                        "لا توجد أمثلة عامة معتمدة في هذا القسم بعد. يمكن مشاركة أمثلة ذات صلة خلال مناقشة أعمال مؤهلة."),
@@ -1348,6 +1348,155 @@ CHOICE_LABELS = {
     "+other": t("Other", "سایر", "أخرى"),
     "": t("— Select —", "— انتخاب کنید —", "— اختر —"),
 }
+
+CHOICE_LABELS.update({
+    "+968": t("Oman +968", "عمان +968", "عُمان +968"),
+    "+971": t("UAE +971", "امارات +971", "الإمارات +971"),
+    "+966": t("Saudi Arabia +966", "عربستان +966", "السعودية +966"),
+    "+974": t("Qatar +974", "قطر +974", "قطر +974"),
+    "+973": t("Bahrain +973", "بحرین +973", "البحرين +973"),
+    "+965": t("Kuwait +965", "کویت +965", "الكويت +965"),
+    "+98": t("Iran +98", "ایران +98", "إيران +98"),
+    "+91": t("India +91", "هند +91", "الهند +91"),
+    "+44": t("UK +44", "بریتانیا +44", "المملكة المتحدة +44"),
+    "+1": t("USA / Canada +1", "آمریکا / کانادا +1", "الولايات المتحدة / كندا +1"),
+})
+
+# Rev 1.5 (R04): form validation errors and dynamic messages in all three languages.
+_FORM_ERROR_TEXT = {
+    "This field is required.": (
+        "این فیلد اجباری است.",
+        "هذا الحقل مطلوب.",
+    ),
+    "Enter a valid value.": (
+        "یک مقدار معتبر وارد کنید.",
+        "أدخل قيمة صحيحة.",
+    ),
+    "Enter a valid email address.": (
+        "یک آدرس ایمیل معتبر وارد کنید.",
+        "أدخل بريداً إلكترونياً صحيحاً.",
+    ),
+    "Enter a valid URL.": (
+        "یک نشانی وب معتبر وارد کنید.",
+        "أدخل عنوان موقع إلكتروني صحيحاً.",
+    ),
+    "Please enter your full name.": (
+        "لطفاً نام کامل خود را وارد کنید.",
+        "يرجى إدخال اسمك الكامل.",
+    ),
+    "Please enter a valid country code, e.g. +90.": (
+        "لطفاً یک کد کشور معتبر وارد کنید، مثلاً +90.",
+        "يرجى إدخال رمز دولة صحيح، مثل +90.",
+    ),
+    "Please enter a valid phone number (7–15 digits).": (
+        "لطفاً یک شماره تلفن معتبر (۷ تا ۱۵ رقم) وارد کنید.",
+        "يرجى إدخال رقم هاتف صحيح (من ٧ إلى ١٥ رقماً).",
+    ),
+    "Oman numbers must be 8 digits starting with 9 (e.g. 9xxxxxxx).": (
+        "شماره‌های عمان باید ۸ رقم بوده و با ۹ شروع شوند (مثلاً 9xxxxxxx).",
+        "يجب أن تتكون أرقام عُمان من ٨ أرقام تبدأ بـ 9 (مثل 9xxxxxxx).",
+    ),
+    "Please enter a valid web address.": (
+        "لطفاً یک نشانی وب معتبر وارد کنید.",
+        "يرجى إدخال عنوان موقع إلكتروني صحيح.",
+    ),
+    "Please describe what you want to achieve.": (
+        "لطفاً توضیح دهید به چه چیزی می‌خواهید برسید.",
+        "يرجى وصف ما تريد تحقيقه.",
+    ),
+    "'Not Sure – Please Recommend' cannot be combined with other options.": (
+        "گزینه «مطمئن نیستم – پیشنهاد بدهید» را نمی‌توان با گزینه‌های دیگر ترکیب کرد.",
+        "لا يمكن الجمع بين «غير متأكد – يرجى التوصية» وخيارات أخرى.",
+    ),
+    "Please select at least one division.": (
+        "لطفاً حداقل یک بخش انتخاب کنید.",
+        "يرجى اختيار قسم واحد على الأقل.",
+    ),
+    "Please select at least one service.": (
+        "لطفاً حداقل یک خدمت انتخاب کنید.",
+        "يرجى اختيار خدمة واحدة على الأقل.",
+    ),
+    "Please select services from the list.": (
+        "لطفاً خدمات را از فهرست انتخاب کنید.",
+        "يرجى اختيار الخدمات من القائمة.",
+    ),
+    "Selected services must belong to the selected divisions.": (
+        "خدمات انتخاب‌شده باید متعلق به بخش‌های انتخاب‌شده باشند.",
+        "يجب أن تنتمي الخدمات المختارة إلى الأقسام المختارة.",
+    ),
+    "Please select at least one service for each selected division.": (
+        "لطفاً برای هر بخش انتخاب‌شده حداقل یک خدمت انتخاب کنید.",
+        "يرجى اختيار خدمة واحدة على الأقل لكل قسم مختار.",
+    ),
+    "Please select divisions from the list.": (
+        "لطفاً بخش‌ها را از فهرست انتخاب کنید.",
+        "يرجى اختيار الأقسام من القائمة.",
+    ),
+    "Please describe the requested quantity or scope.": (
+        "لطفاً تعداد یا دامنه درخواستی را توضیح دهید.",
+        "يرجى وصف الكمية أو النطاق المطلوب.",
+    ),
+    "Please enter your message.": (
+        "لطفاً پیام خود را وارد کنید.",
+        "يرجى إدخال رسالتك.",
+    ),
+    "Please agree to the Privacy Policy so we can contact you.": (
+        "لطفاً سیاست حفظ حریم خصوصی را بپذیرید تا بتوانیم با شما تماس بگیریم.",
+        "يرجى الموافقة على سياسة الخصوصية حتى نتمكن من التواصل معك.",
+    ),
+    "Select a valid choice. That choice is not one of the available choices.": (
+        "یک گزینه معتبر انتخاب کنید.",
+        "اختر خياراً صحيحاً.",
+    ),
+}
+
+_ERROR_PREFIX_TEXT = {
+    "Ensure this value has at most ": (
+        "این مقدار حداکثر می‌تواند ",
+        "يجب ألا تتجاوز هذه القيمة ",
+    ),
+}
+
+
+def translate_error_message(message, lang=None):
+    """Translate known form validation errors (Rev 1.5 R04)."""
+    lang = (lang or "en").split("-")[0]
+    if lang not in ("fa", "ar") or not message:
+        return message
+    index = 0 if lang == "fa" else 1
+    if message in _FORM_ERROR_TEXT:
+        return _FORM_ERROR_TEXT[message][index]
+    return message
+
+
+def localize_form_errors(form, lang=None):
+    """Rewrite already-collected validation errors in the active language."""
+    from django.core.exceptions import ValidationError
+
+    lang = (lang or "en").split("-")[0]
+    if lang not in ("fa", "ar"):
+        return form
+    for field_name in list(form.errors):
+        error_list = form.errors[field_name]
+        try:
+            current = list(error_list)
+        except Exception:
+            continue
+        updated = []
+        changed = False
+        for err in current:
+            if isinstance(err, ValidationError):
+                text = translate_error_message(err.message % err.params if err.params else err.message, lang)
+                code = err.code
+            else:
+                text = translate_error_message(str(err), lang)
+                code = "invalid"
+            if text != (err.message if isinstance(err, ValidationError) else str(err)):
+                changed = True
+            updated.append(ValidationError(text, code=code))
+        if changed:
+            error_list.data = updated
+    return form
 
 # ────────────────────────────────────────────────────────────────────────
 #  Legal pages (Privacy Policy / Terms)

@@ -47,7 +47,7 @@
         <span class="am-context-banner__label">{% txt "contact.context_interested" %}:</span>
         {% if context_solution_label %}<strong class="am-context-banner__value">{{ context_solution_label }}</strong>{% endif %}
         {% if context_division_label %}<strong class="am-context-banner__value">{{ context_division_label }}</strong>{% endif %}
-        <a href="{{ context_solution_url }}" class="am-textlink am-context-banner__change">{% txt "common.change_selection" %}</a>
+        <a href="{{ context_solution_url|default:context_division_url }}" class="am-textlink am-context-banner__change">{% txt "common.change_selection" %}</a>
     </div>
 </div>
 {% endif %}
@@ -58,7 +58,25 @@
         <div class="am-success__icon">&#10003;</div>
         <div>
             <p class="am-success__title">{% txt "contact.success_text" %}</p>
-            {% if contact_reference %}<p class="am-success__text">{% tr "Reference" "شناسه" "المرجع" %}: {{ contact_reference }}</p>{% endif %}
+            {% if contact_reference %}<p class="am-success__text"><strong>{% tr "Lead ID / Reference" "شناسه سرنخ / مرجع" "معرّف العميل المحتمل / المرجع" %}:</strong> {{ contact_reference }}</p>{% endif %}
+            {% if contact_form_type == "project_discussion" %}
+            <p class="am-success__text">{% tr "Request type" "نوع درخواست" "نوع الطلب" %}: {% tr "Project Discussion" "گفتگوی پروژه" "مناقشة المشروع" %}</p>
+            {% elif contact_form_type == "build_request" %}
+            <p class="am-success__text">{% tr "Request type" "نوع درخواست" "نوع الطلب" %}: {% tr "Build Request" "درخواست خدمات" "طلب الخدمة" %}</p>
+            {% elif contact_form_type == "general_contact" %}
+            <p class="am-success__text">{% tr "Request type" "نوع درخواست" "نوع الطلب" %}: {% tr "General Contact" "تماس عمومی" "تواصل عام" %}</p>
+            {% endif %}
+            {% if contact_lead_email_masked %}<p class="am-success__text">{% tr "Confirmation contact" "ایمیل تأیید" "بريد التأكيد" %}: {{ contact_lead_email_masked }}</p>{% endif %}
+            {% if contact_lead %}
+            <p class="am-success__text">
+                {% if contact_lead.notification_sent %}
+                {% tr "Team notification: sent." "اطلاع‌رسانی به تیم: ارسال شد." "إشعار الفريق: تم الإرسال." %}
+                {% else %}
+                {% tr "Team notification: recorded in the dashboard for follow-up." "اطلاع‌رسانی به تیم: در داشبورد برای پیگیری ثبت شد." "إشعار الفريق: مسجّل في لوحة المتابعة للمتابعة." %}
+                {% endif %}
+            </p>
+            {% endif %}
+            <p class="am-success__text">{% tr "Please keep this Lead ID for follow-up." "لطفاً این شناسه سرنخ را برای پیگیری نگه دارید." "يرجى الاحتفاظ بمعرّف العميل المحتمل هذا للمتابعة." %}</p>
         </div>
     </div>
 </div>
@@ -72,7 +90,12 @@
             <h2 class="am-form-title">{% txt "contact.project_title" %}</h2>
             <p class="am-form-intro">{% txt "contact.project_intro" %}</p>
 
-            <form method="post" action="{% url 'frontend_submit_project_discussion' %}" novalidate data-inquiry-form>
+            <form method="post" action="{% url 'frontend_submit_project_discussion' %}" novalidate data-inquiry-form id="projectForm"
+                  data-msg-required="{% tr 'This field is required.' 'این فیلد الزامی است.' 'هذا الحقل مطلوب.' %}"
+                  data-msg-check="{% tr 'Please tick this box.' 'لطفاً این گزینه را تیک بزنید.' 'يرجى تحديد هذا المربع.' %}"
+                  data-msg-email="{% tr 'Please enter a valid email address.' 'لطفاً یک ایمیل معتبر وارد کنید.' 'يرجى إدخال بريد إلكتروني صحيح.' %}"
+                  data-msg-url="{% tr 'Please enter a valid link.' 'لطفاً یک لینک معتبر وارد کنید.' 'يرجى إدخال رابط صحيح.' %}"
+                  data-msg-invalid="{% tr 'Please check this field.' 'لطفاً این فیلد را بررسی کنید.' 'يرجى التحقق من هذا الحقل.' %}">
                 {% csrf_token %}
                 {% if project_form.errors or project_form.non_field_errors %}
                 <div class="am-form-error" role="alert">{% txt "contact.error_text" %}</div>
@@ -134,10 +157,16 @@
             </ul>
 
             <form method="post" action="{% url 'frontend_submit_build_request' %}" novalidate data-inquiry-form data-wizard-form id="buildForm"
+                  data-msg-required="{% tr 'This field is required.' 'این فیلد الزامی است.' 'هذا الحقل مطلوب.' %}"
+                  data-msg-check="{% tr 'Please tick this box.' 'لطفاً این گزینه را تیک بزنید.' 'يرجى تحديد هذا المربع.' %}"
+                  data-msg-email="{% tr 'Please enter a valid email address.' 'لطفاً یک ایمیل معتبر وارد کنید.' 'يرجى إدخال بريد إلكتروني صحيح.' %}"
+                  data-msg-url="{% tr 'Please enter a valid link.' 'لطفاً یک لینک معتبر وارد کنید.' 'يرجى إدخال رابط صحيح.' %}"
+                  data-msg-invalid="{% tr 'Please check this field.' 'لطفاً این فیلد را بررسی کنید.' 'يرجى التحقق من هذا الحقل.' %}"
                   data-msg-division="{% tr 'Please select at least one division.' 'لطفاً حداقل یک بخش انتخاب کنید.' 'يرجى اختيار قسم واحد على الأقل.' %}"
                   data-msg-service="{% tr 'Please select at least one service.' 'لطفاً حداقل یک خدمت انتخاب کنید.' 'يرجى اختيار خدمة واحدة على الأقل.' %}"
                   data-msg-per-division="{% txt 'contact.min_division_service' %}"
-                  data-msg-custom="{% tr 'Please describe the requested custom scope.' 'لطفاً دامنه سفارشی درخواستی را توضیح دهید.' 'يرجى وصف النطاق المخصص المطلوب.' %}">
+                  data-msg-custom="{% tr 'Please describe the requested custom scope.' 'لطفاً دامنه سفارشی درخواستی را توضیح دهید.' 'يرجى وصف النطاق المخصص المطلوب.' %}"
+                  data-msg-custom-field="{% tr 'Please describe the requested scope.' 'لطفاً دامنه درخواستی را توضیح دهید.' 'يرجى وصف النطاق المطلوب.' %}">
                 {% csrf_token %}
                 {% if build_form.errors or build_form.non_field_errors %}
                 <div class="am-form-error" role="alert">{% txt "contact.error_text" %}</div>
@@ -259,7 +288,12 @@
             <span class="am-eyebrow">{% tr "Route 03" "مسیر ۰۳" "المسار ٠٣" %}</span>
             <h2 class="am-form-title">{% txt "contact.general_title" %}</h2>
 
-            <form method="post" action="{% url 'frontend_submit_general_contact' %}" novalidate data-inquiry-form>
+            <form method="post" action="{% url 'frontend_submit_general_contact' %}" novalidate data-inquiry-form id="generalForm"
+                  data-msg-required="{% tr 'This field is required.' 'این فیلد الزامی است.' 'هذا الحقل مطلوب.' %}"
+                  data-msg-check="{% tr 'Please tick this box.' 'لطفاً این گزینه را تیک بزنید.' 'يرجى تحديد هذا المربع.' %}"
+                  data-msg-email="{% tr 'Please enter a valid email address.' 'لطفاً یک ایمیل معتبر وارد کنید.' 'يرجى إدخال بريد إلكتروني صحيح.' %}"
+                  data-msg-url="{% tr 'Please enter a valid link.' 'لطفاً یک لینک معتبر وارد کنید.' 'يرجى إدخال رابط صحيح.' %}"
+                  data-msg-invalid="{% tr 'Please check this field.' 'لطفاً این فیلد را بررسی کنید.' 'يرجى التحقق من هذا الحقل.' %}">
                 {% csrf_token %}
                 {% if general_form.errors or general_form.non_field_errors %}
                 <div class="am-form-error" role="alert">{% txt "contact.error_text" %}</div>
@@ -322,13 +356,21 @@
                     <p class="am-direct__value">{% if site_settings.footer_phone %}{{ site_settings.footer_phone }}{% else %}{% txt "contact.direct_phone_pending" %}{% endif %}</p>
                 </div>
             </a>
+            {% if site_settings.official_website %}
+            <a class="am-direct__item" href="{{ site_settings.official_website }}" target="_blank" rel="noopener">
+                <span class="am-direct__icon"><span class="icon-globe"></span></span>
+                <div>
+                    <p class="am-direct__label">{% tr "Website" "وب‌سایت" "الموقع الإلكتروني" %}</p>
+                    <p class="am-direct__value">{{ site_settings.official_website }}</p>
+                </div>
+            </a>
+            {% endif %}
             <div class="am-direct__item">
                 <span class="am-direct__icon"><span class="icon-linkedin"></span></span>
                 <div>
                     <p class="am-direct__label">{% txt "contact.direct_social_label" %}</p>
                     <p class="am-direct__value am-direct__socials">
-                        {% for social in footer_socials %}{% if social.label != "Email" %}<a href="{{ social.url }}" target="_blank" rel="noopener">{{ social.label }}</a>{% endif %}{% endfor %}
-                    </p>
+                        {% for social in footer_socials %}{% if social.label != "Email" %}<a href="{{ social.url }}" target="_blank" rel="noopener">{% if social.label == "Website" %}{% tr "Website" "وب‌سایت" "الموقع الإلكتروني" %}{% elif social.label == "WhatsApp" %}{% tr "WhatsApp" "واتساپ" "واتساب" %}{% else %}{{ social.label }}{% endif %}</a>{% endif %}{% endfor %}                    </p>
                 </div>
             </div>
         </div>

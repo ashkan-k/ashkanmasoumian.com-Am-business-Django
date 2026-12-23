@@ -36,12 +36,13 @@
     {% if site_settings and site_settings.favicon %}
     <link rel="icon" type="image/png" href="{{ site_settings.favicon.url }}">
     {% else %}
-    <link rel="icon" type="image/png" href="{% static 'frontend/images/hero-default.png' %}">
+    <link rel="icon" type="image/svg+xml" href="{% static 'frontend/images/favicon.svg' %}">
     {% endif %}
     <link rel="stylesheet" href="{% static 'frontend/fonts/icomoon/style.css' %}">
     <link rel="stylesheet" href="{% static 'frontend/css/style.css' %}?v=5">
-    <link rel="stylesheet" href="{% static 'frontend/css/theme.css' %}?v=14">
-    <link rel="stylesheet" href="{% static 'frontend/css/rev14.css' %}?v=2">
+    <link rel="stylesheet" href="{% static 'frontend/css/theme.css' %}?v=15">
+    <link rel="stylesheet" href="{% static 'frontend/css/rev14.css' %}?v=3">
+    <link rel="stylesheet" href="{% static 'frontend/css/rev15.css' %}?v=2">
     {% if is_rtl %}
     <link rel="stylesheet" href="{% static 'frontend/css/theme-rtl.css' %}?v=14">
     <link rel="stylesheet" href="{% static 'frontend/css/rtl.css' %}?v=6">
@@ -253,8 +254,8 @@
     {% endblock %}
 
     <script defer src="{% static 'frontend/js/bootstrap.bundle.min.js' %}"></script>
-    <script defer src="{% static 'frontend/js/navbar.js' %}?v=14"></script>
-    <script defer src="{% static 'frontend/js/forms.js' %}?v=1"></script>
+    <script defer src="{% static 'frontend/js/navbar.js' %}?v=15"></script>
+    <script defer src="{% static 'frontend/js/forms.js' %}?v=2"></script>
     {% block extra_js %}{% endblock %}
 </body>
 </html>

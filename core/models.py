@@ -180,6 +180,11 @@ class SiteSettings(TimestampedModel):
     footer_whatsapp = models.CharField(max_length=50, blank=True, default="+968 94 749 749", verbose_name="WhatsApp Number")
     footer_instagram = models.CharField(max_length=200, blank=True, default="ambusinessintl", verbose_name="Instagram Username")
     footer_email = models.EmailField(blank=True, default="info@ambusinessintl.com", verbose_name="Footer Email")
+    official_website = models.URLField(
+        blank=True, default="https://ambusinessintl.com",
+        verbose_name="Official Website",
+        help_text="Public company website shown on Connect and Contact.",
+    )
     notify_email = models.EmailField(
         blank=True, default="", verbose_name="Inquiry Notification Email",
         help_text="Where new inquiry notifications are sent. Leave empty to keep them in the dashboard only.",
@@ -1289,6 +1294,16 @@ class WorkItem(TimestampedModel):
     video_url = models.URLField(blank=True, default="", verbose_name="Video / Demo URL (click to play)")
     is_featured = models.BooleanField(default=False, verbose_name="Featured on Connect")
     is_active = models.BooleanField(default=True, verbose_name="Is Active")
+    # Rev 1.5 (W02): nothing appears publicly until management approval is
+    # explicitly recorded here, in addition to being active/public/viewable.
+    is_public_approved = models.BooleanField(
+        default=False, verbose_name="Management Approved for Public Display",
+        help_text="Only approved items with a viewable output are shown on Work, Connect and Home.",
+    )
+    year = models.PositiveSmallIntegerField(null=True, blank=True, verbose_name="Project Year")
+    deliverables_en = models.CharField(max_length=300, blank=True, default="", verbose_name="Deliverables (EN)")
+    deliverables_fa = models.CharField(max_length=300, blank=True, default="", verbose_name="Deliverables (FA)")
+    deliverables_ar = models.CharField(max_length=300, blank=True, default="", verbose_name="Deliverables (AR)")
     order = models.PositiveIntegerField(default=0, verbose_name="Order")
 
     class Meta:
@@ -1338,6 +1353,18 @@ class WorkItem(TimestampedModel):
         """The visible chip label — custom label first, then the default."""
         custom = pick_lang(self, "category_label", lang)
         return custom or self.get_category_display()
+
+    def get_deliverables(self, lang='en'):
+        return pick_lang(self, "deliverables", lang)
+
+    @property
+    def has_viewable_output(self):
+        """Rev 1.5 (W02): a public card needs something real to open or view."""
+        return bool(
+            (self.image and getattr(self.image, "name", ""))
+            or (self.video_url or "").strip()
+            or (self.external_link or "").strip()
+        )
 
 
 class EngagementSnapshot(TimestampedModel):
@@ -1537,6 +1564,10 @@ class InquirySubmission(TimestampedModel):
     services = models.TextField(blank=True, default="", verbose_name="Selected Services")
     divisions = models.TextField(blank=True, default="", verbose_name="Selected Divisions")
     scope = models.TextField(blank=True, default="", verbose_name="Scope / Quantity Notes")
+    selected_division = models.CharField(max_length=40, blank=True, default="",
+                                         verbose_name="Selected Division")
+    scope_items = models.JSONField(default=list, blank=True,
+                                   verbose_name="Structured Scope Items")
     engagement = models.CharField(max_length=80, blank=True, default="", verbose_name="Preferred Engagement")
     timeline = models.CharField(max_length=80, blank=True, default="", verbose_name="Timeline")
     reason = models.CharField(max_length=120, blank=True, default="", verbose_name="Reason for Contact")
@@ -1589,6 +1620,14 @@ class InquirySubmission(TimestampedModel):
     def __str__(self):
         return f"[{self.get_form_type_display()}] {self.name} — {self.email}"
 
+    @property
+    def phone_display(self):
+        phone = (self.phone or "").strip()
+        if phone.startswith("+"):
+            return phone
+        code = (self.country_code or "").strip()
+        return f"{code} {phone}".strip()
+
     def save(self, *args, **kwargs):
         if not self.submission_id:
             self.submission_id = self.generate_id()
@@ -1618,6 +1657,7 @@ class InquirySubmission(TimestampedModel):
         labels = {
             "en": {"unassigned": "Unassigned", "new": "New",
                    "in_review": "In Review", "contacted": "Contacted",
+                   "qualified": "Qualified", "meeting": "Meeting",
                    "discovery_scope": "Discovery / Scope", "proposal": "Proposal",
                    "won": "Won", "lost": "Lost"},
             "fa": {"unassigned": "تخصیص‌نیافته", "new": "جدید",

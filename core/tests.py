@@ -318,7 +318,7 @@ class HandoffTestCase(SiteTestBase):
         self.assertRegex(obj.submission_id, r"^AM-[0-9A-F]{10}$")
         self.assertIsNotNone(obj.created_at)
         self.assertTrue(obj.consent)
-        self.assertEqual(obj.privacy_version, "v1.4")
+        self.assertEqual(obj.privacy_version, "v1.5")
         self.assertIn("Response to website inquiry", obj.consent_purpose)
         self.assertEqual(obj.status, "new")
 
@@ -426,7 +426,10 @@ class HandoffTestCase(SiteTestBase):
         self.assertContains(r, 'hreflang="ar"')
 
     def test_13_images_have_alt_text(self):
-        WorkItem.objects.create(title_en="Real approved project", category="brand")
+        WorkItem.objects.create(title_en="Real approved project", category="brand",
+                                project_type="real", is_public_approved=True,
+                                access_level="public",
+                                external_link="https://ambusinessintl.com")
         r = self.get("frontend_work")
         # Placeholder tiles carry descriptive text, never an empty alt.
         self.assertNotContains(r, 'alt=""')

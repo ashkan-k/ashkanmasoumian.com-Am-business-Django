@@ -332,10 +332,15 @@ def normalize_navigation(dry_run=False, backup_dir=None, force_labels=True):
 
 def normalize_site_settings(dry_run=False):
     """One address, one copyright line, in all three languages."""
+    from django.db import connection
     from .models import SiteSettings
 
     report = {"updated": [], "created": False}
-    site = SiteSettings.objects.first()
+    table = SiteSettings._meta.db_table
+    with connection.cursor() as cursor:
+        existing = {col.name for col in connection.introspection.get_table_description(cursor, table)}
+    fields = [f.name for f in SiteSettings._meta.concrete_fields if f.name in existing]
+    site = SiteSettings.objects.only(*fields).first()
     if site is None:
         return report
 
@@ -343,20 +348,20 @@ def normalize_site_settings(dry_run=False):
 
     for lang in ("en", "fa", "ar"):
         field = f"address_{lang}"
-        value = getattr(site, field, "") or ""
-        if (not value.strip()) or any(m in value.lower() for m in LEGACY_ADDRESS_MARKERS):
+        value = getattr(site, field, "") or "" if field in existing else ""
+        if field in existing and ((not value.strip()) or any(m in value.lower() for m in LEGACY_ADDRESS_MARKERS)):
             setattr(site, field, ADDRESS_BY_LANG[lang])
             changed.append(field)
 
         location_field = "footer_location" if lang == "en" else f"footer_location_{lang}"
-        location = getattr(site, location_field, "") or ""
-        if (not location.strip()) or any(m in location.lower() for m in LEGACY_ADDRESS_MARKERS):
+        location = getattr(site, location_field, "") or "" if location_field in existing else ""
+        if location_field in existing and ((not location.strip()) or any(m in location.lower() for m in LEGACY_ADDRESS_MARKERS)):
             setattr(site, location_field, ADDRESS_BY_LANG[lang])
             changed.append(location_field)
 
         copy_field = f"copyright_text_{lang}"
-        copy = getattr(site, copy_field, "") or ""
-        if (not copy.strip()) or any(m in copy.lower() for m in LEGACY_COPYRIGHT_MARKERS):
+        copy = getattr(site, copy_field, "") or "" if copy_field in existing else ""
+        if copy_field in existing and ((not copy.strip()) or any(m in copy.lower() for m in LEGACY_COPYRIGHT_MARKERS)):
             setattr(site, copy_field, COPYRIGHT_BY_LANG[lang])
             changed.append(copy_field)
 
@@ -415,14 +420,19 @@ def normalize_social_profiles(dry_run=False):
     from .models import SiteSettings, SocialLink
 
     report = {"updated": []}
-    site = SiteSettings.objects.first()
+    from django.db import connection
+    table = SiteSettings._meta.db_table
+    with connection.cursor() as cursor:
+        existing = {col.name for col in connection.introspection.get_table_description(cursor, table)}
+    fields = [f.name for f in SiteSettings._meta.concrete_fields if f.name in existing]
+    site = SiteSettings.objects.only(*fields).first()
     if site is not None:
         changed = []
-        linkedin = (site.footer_linkedin or "").strip()
-        if not linkedin or "company/ambusinessintl" in linkedin.lower() or linkedin.lower() == "ambusinessintl":
+        linkedin = (site.footer_linkedin or "").strip() if "footer_linkedin" in existing else ""
+        if "footer_linkedin" in existing and (not linkedin or "company/ambusinessintl" in linkedin.lower() or linkedin.lower() == "ambusinessintl"):
             site.footer_linkedin = "showcase/ambusinessintl"
             changed.append("footer_linkedin")
-        if not (site.footer_whatsapp or "").strip():
+        if "footer_whatsapp" in existing and not (site.footer_whatsapp or "").strip():
             site.footer_whatsapp = "+968 94 749 749"
             changed.append("footer_whatsapp")
         if changed:
@@ -670,8 +680,13 @@ def normalize_brand_colours(dry_run=False):
             if not dry_run:
                 row.save(update_fields=changed)
 
-    site = SiteSettings.objects.first()
-    if site is not None:
+    from django.db import connection
+    table = SiteSettings._meta.db_table
+    with connection.cursor() as cursor:
+        existing = {col.name for col in connection.introspection.get_table_description(cursor, table)}
+    fields = [f.name for f in SiteSettings._meta.concrete_fields if f.name in existing]
+    site = SiteSettings.objects.only(*fields).first()
+    if site is not None and "footer_background_color" in existing:
         value = (site.footer_background_color or "").strip()
         replacement = BRAND_COLOUR_MAP.get(value.lower())
         if replacement:

@@ -152,6 +152,13 @@ ADMINS = [
     for address in os.environ.get("INQUIRY_ADMIN_EMAILS", "").split(",")
     if address.strip()
 ]
+# Optional private escalation inbox(es), e.g. a management mailbox configured
+# on the host. Kept in the server environment so it is never published.
+INQUIRY_MANAGER_EMAILS = [
+    address.strip()
+    for address in os.environ.get("INQUIRY_MANAGER_EMAILS", "").split(",")
+    if address.strip()
+]
 
 # Search indexing (Rev 1.2, QA-05). Production stays indexable. The demo
 # host is excluded automatically; set AM_SITE_INDEXABLE=0 to force noindex.

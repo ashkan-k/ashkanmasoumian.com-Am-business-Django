@@ -505,6 +505,7 @@ def site_settings_view(request):
         obj.footer_whatsapp = request.POST.get("footer_whatsapp", obj.footer_whatsapp)
         obj.footer_instagram = request.POST.get("footer_instagram", obj.footer_instagram)
         obj.footer_email = request.POST.get("footer_email", obj.footer_email)
+        obj.official_website = request.POST.get("official_website", obj.official_website)
         obj.notify_email = request.POST.get("notify_email", obj.notify_email)
         for code in ("en", "fa", "ar"):
             for field in ("form_success_title", "form_success_text"):
@@ -1543,6 +1544,8 @@ def inquiries_view(request):
             | Q(phone__icontains=search_query)
             | Q(message__icontains=search_query)
             | Q(cta_id__icontains=search_query)
+            | Q(selected_division__icontains=search_query)
+            | Q(scope__icontains=search_query)
         )
     if status_filter in INQUIRY_STATUSES:
         items = items.filter(status=status_filter)
@@ -1562,22 +1565,26 @@ def inquiries_view(request):
         writer.writerow([
             "Submission ID", "Received", "Route", "Language", "Status", "Owner",
             "Support Owner", "Name", "Email", "Phone", "Company", "Country",
-            "Reason", "Needs", "Divisions", "Services", "Scope", "Timeline",
-            "Message", "Consent", "Privacy Version", "Source", "CTA",
-            "Solution", "UTM Source", "UTM Medium", "UTM Campaign",
-            "Notification Sent", "Notification Error",
+            "Reason", "Needs", "Divisions", "Services", "Structured Scope",
+            "Scope", "Timeline", "Message", "Consent", "Privacy Version", "Source",
+            "CTA", "Solution", "Selected Division", "UTM Source", "UTM Medium",
+            "UTM Campaign", "Notification Sent", "Notification Error",
         ])
         for row in items:
+            scope_items = " | ".join(
+                f"{item.get('service_label', item.get('service', ''))}: {item.get('display', item.get('value', ''))}"
+                for item in (row.scope_items or []) if isinstance(item, dict)
+            )
             writer.writerow([
                 row.submission_id, row.created_at.isoformat(), row.form_type,
                 row.language, row.status, row.owner, row.support_owner,
                 row.name, row.email,
-                f"{row.country_code} {row.phone}".strip(), row.company, row.country,
-                row.reason, row.needs, row.divisions, row.services, row.scope,
-                row.timeline, row.message, "yes" if row.consent else "no",
+                f"{row.phone_display}", row.company, row.country,
+                row.reason, row.needs, row.divisions, row.services, scope_items,
+                row.scope, row.timeline, row.message, "yes" if row.consent else "no",
                 row.privacy_version, row.source_page, row.cta_id,
-                row.selected_solution, row.utm_source, row.utm_medium,
-                row.utm_campaign,
+                row.selected_solution, row.selected_division,
+                row.utm_source, row.utm_medium, row.utm_campaign,
                 "yes" if row.notification_sent else "no", row.notification_error,
             ])
         return response
@@ -1635,6 +1642,25 @@ def inquiry_detail_view(request, pk):
             obj.delete()
             messages.success(request, say(request, "Inquiry deleted!", "درخواست حذف شد!", "تم حذف الطلب!"))
             return redirect("admin_inquiries")
+        if action == "resend_notification":
+            from .views_frontend import _notify_new_inquiry
+            _notify_new_inquiry(obj)
+            obj.refresh_from_db()
+            if obj.notification_sent:
+                messages.success(request, say(
+                    request,
+                    "Notification sent successfully.",
+                    "اعلان با موفقیت ارسال شد.",
+                    "تم إرسال الإشعار بنجاح.",
+                ))
+            else:
+                messages.warning(request, say(
+                    request,
+                    "Notification could not be sent; the error is recorded on this inquiry.",
+                    "اعلان ارسال نشد؛ خطا روی این درخواست ثبت شد.",
+                    "تعذّر إرسال الإشعار؛ الخطأ مسجّل على هذا الطلب.",
+                ))
+            return redirect("admin_inquiry_detail", pk=pk)
         status = request.POST.get("status", "")
         if status in INQUIRY_STATUSES:
             obj.status = status
@@ -1653,6 +1679,7 @@ def inquiry_detail_view(request, pk):
     return render(request, "admin_panel/inquiry_detail.html", {
         "lang": lang, "obj": obj, "page_title": "Inquiry Inbox",
         "status_choices": InquirySubmission.STATUS_CHOICES,
+        "lang_label": ({"en": "English", "fa": "فارسی", "ar": "العربية"}).get(obj.language, obj.language or "—"),
     })
 
 

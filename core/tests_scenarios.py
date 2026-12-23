@@ -233,7 +233,7 @@ class InquiryScenarioTests(SiteTestBase):
             message = mail.outbox[0]
             self.assertIn("info@ambusinessintl.com", message.to)
             self.assertIn("New website inquiry", message.subject)
-            self.assertIn("Reference:", message.body)
+            self.assertIn("Reference / Lead ID:", message.body)
         obj = InquirySubmission.objects.get()
         self.assertTrue(obj.notification_sent)
         self.assertEqual(obj.notification_error, "")
@@ -243,7 +243,7 @@ class InquiryScenarioTests(SiteTestBase):
         site.notify_email = "owner@example.com"
         site.save()
         with override_settings(EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend"):
-            with patch("django.core.mail.send_mail", side_effect=RuntimeError("smtp down")):
+            with patch("django.core.mail.EmailMessage.send", side_effect=RuntimeError("smtp down")):
                 r = self.post_inquiry("frontend_submit_project_discussion", self._project())
         self.assertEqual(r.status_code, 302)
         obj = InquirySubmission.objects.get()

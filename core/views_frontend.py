@@ -26,7 +26,7 @@ from .models import (
     SUPPORTED_LANGUAGES, get_sections
 )
 from .forms import INQUIRY_FORMS, SERVICE_CATALOG, SCOPE_CHOICES, SCOPED_SERVICES
-from .content import get_copy, localize_form
+from .content import get_copy, localize_form, localize_form_errors
 
 logger = logging.getLogger(__name__)
 
@@ -231,6 +231,8 @@ def _footer_socials(site, social_links):
             add(social_profile_url(site.footer_whatsapp, "whatsapp"), "WhatsApp", "icon-whatsapp")
         if getattr(site, "footer_email", ""):
             add(f"mailto:{site.footer_email}", "Email", "icon-envelope")
+        if getattr(site, "official_website", ""):
+            add(site.official_website, "Website", "icon-globe")
 
     for link in social_links or []:
         if (link.platform or "").strip().lower() == "instagram":
@@ -442,17 +444,17 @@ def _record_notification(instance, sent, error=""):
                          instance.submission_id)
 
 
-def _notify_new_inquiry(instance):
-    """Best-effort e-mail notification for a stored inquiry.
+def public_work_items():
+    """Rev 1.5 (W02): only active, management-approved, public and viewable work."""
+    rows = WorkItem.objects.filter(
+        is_active=True, is_public_approved=True, access_level="public",
+    ).order_by("order", "id")
+    return [item for item in rows if item.has_viewable_output]
 
-    Recipients come from the "Inquiry Notification Email" field in Site
-    Settings plus ``settings.ADMINS``.  With no mailbox configured the
-    function is silent: the dashboard inbox is the primary store either way,
-    and the handoff forbids inventing contact details.  Whatever happens, the
-    outcome is written back onto the record so the owner and the technical
-    contact can see why a notification did not arrive (LE-12).
-    """
-    from django.core.mail import send_mail
+
+def _notify_new_inquiry(instance):
+    """Best-effort e-mail notification for a stored inquiry (Rev 1.5 T09)."""
+    from django.core.mail import EmailMessage
 
     recipients = []
     site = SiteSettings.objects.first()
@@ -461,6 +463,15 @@ def _notify_new_inquiry(instance):
     for _name, address in getattr(settings, "ADMINS", None) or []:
         if address:
             recipients.append(address)
+    managers = getattr(settings, "INQUIRY_MANAGER_EMAILS", None) or []
+    if isinstance(managers, str):
+        managers = managers.split(",")
+    for address in managers:
+        address = (address or "").strip()
+        if address:
+            recipients.append(address)
+    # Preserve order while removing duplicates.
+    recipients = list(dict.fromkeys(recipients))
     if not recipients:
         _record_notification(
             instance, False,
@@ -469,27 +480,51 @@ def _notify_new_inquiry(instance):
         )
         return
 
-    subject = f"New website inquiry {instance.submission_id} - {instance.get_form_type_display()}"
+    scope_lines = []
+    for item in instance.scope_items or []:
+        if isinstance(item, dict) and item.get("service_label") and item.get("display"):
+            scope_lines.append(f"- {item['service_label']}: {item['display']}")
+    scope_block = "\n".join(scope_lines) or instance.scope or "-"
+    subject = (
+        f"New website inquiry {instance.submission_id} - "
+        f"{instance.get_form_type_display()}"
+    )
     body = (
         f"Form: {instance.get_form_type_display()}\n"
-        f"Reference: {instance.submission_id}\n"
+        f"Reference / Lead ID: {instance.submission_id}\n"
+        f"Received: {instance.created_at:%Y-%m-%d %H:%M %Z}\n"
+        f"Language: {instance.language or 'unknown'}\n"
         f"Name: {instance.name}\nEmail: {instance.email}\n"
-        f"Phone: {instance.country_code} {instance.phone}\n"
-        f"Company: {instance.company}\nCountry: {instance.country}\n\n"
-        f"Request:\n{instance.goal or instance.services or instance.message}\n\n"
+        f"Phone: {instance.phone_display}\n"
+        f"Company: {instance.company}\nRole: {instance.role or '-'}\n"
+        f"Country: {instance.country}\nWebsite: {instance.website or '-'}\n\n"
+        f"Request:\n"
+        f"Goal / Need: {instance.goal or '-'}\n"
+        f"Needs: {instance.needs or '-'}\n"
+        f"Divisions: {instance.divisions or '-'}\n"
+        f"Services: {instance.services or '-'}\n"
+        f"Structured scope:\n{scope_block}\n"
+        f"Scope notes: {instance.scope or '-'}\n"
+        f"Engagement: {instance.engagement or '-'}\n"
+        f"Timeline: {instance.timeline or '-'}\n"
+        f"Reason: {instance.reason or '-'}\n"
+        f"Message / notes: {instance.message or '-'}\n\n"
+        f"Consent: {'yes' if instance.consent else 'no'} "
+        f"(privacy {instance.privacy_version or '-'})\n"
         f"Source: {instance.source_page or 'unknown'} | CTA: {instance.cta_id or 'unknown'}\n"
-        f"Open the admin panel to review and assign this inquiry."
+        f"Solution: {instance.selected_solution or '-'} | Division: {instance.selected_division or '-'}\n"
+        f"UTM: {instance.utm_source or '-'} / {instance.utm_medium or '-'} / {instance.utm_campaign or '-'}\n"
+        f"Open the admin panel to review, assign and follow up this inquiry."
     )
     try:
-        sent = send_mail(
-            subject,
-            body,
+        message = EmailMessage(
+            subject, body,
             getattr(settings, "DEFAULT_FROM_EMAIL", None),
             recipients,
-            fail_silently=False,
+            reply_to=[instance.email] if instance.email else None,
         )
+        sent = message.send(fail_silently=False)
     except Exception as exc:  # noqa: BLE001 - any mail failure is recorded
-        # Never let a mail outage break a submission that is already stored.
         logger.warning("Inquiry notification failed for %s: %s",
                        instance.submission_id, exc)
         _record_notification(instance, False, f"{type(exc).__name__}: {exc}")
@@ -513,7 +548,7 @@ def frontend_home(request):
     features = list(apply_limit(Feature.objects.filter(is_active=True), styles, "features", 3))
     solutions = list(Solution.objects.filter(is_active=True).order_by("order", "id"))
     work_items = list(apply_limit(
-        WorkItem.objects.filter(is_active=True, project_type="real"), styles, "work", 4))
+        public_work_items(), styles, "work", 4))
 
     ctx.update({
         "hero": HeroSection.objects.filter(page="home", is_active=True).first(),
@@ -620,7 +655,7 @@ def frontend_work(request):
     """Selected work — quality and context, never volume or invented metrics."""
     ctx = frontend_context(request)
     lang = ctx["lang"]
-    all_items = list(WorkItem.objects.filter(is_active=True).order_by("order", "id"))
+    all_items = public_work_items()
     active_division = (request.GET.get("division") or "").strip().lower()
     valid_divisions = {d["key"] for d in CONNECT_DIVISIONS}
     if active_division not in valid_divisions:
@@ -691,6 +726,7 @@ def _contact_initial(request):
         "source_page": (_public_source_path(request.GET.get("source_page") or request.GET.get("source")) or referer or "")[:300],
         "cta_id": (request.GET.get("cta") or "")[:120],
         "selected_solution": (request.GET.get("solution") or "")[:120],
+        "selected_division": (request.GET.get("division") or "").strip().lower()[:40],
     }
     for key in UTM_KEYS:
         initial[key] = (request.GET.get(key) or attribution.get(key) or "")[:120]
@@ -741,13 +777,23 @@ def frontend_contact(request):
 
     project_form = localize_form(
         INQUIRY_FORMS["project_discussion"](
-            prefix=FORM_PREFIXES["project_discussion"], initial=initial), lang)
+            prefix=FORM_PREFIXES["project_discussion"], initial=initial, lang=lang), lang)
     build_form = localize_form(
         INQUIRY_FORMS["build_request"](
-            prefix=FORM_PREFIXES["build_request"], initial=build_initial), lang)
+            prefix=FORM_PREFIXES["build_request"], initial=build_initial, lang=lang), lang)
     general_form = localize_form(
         INQUIRY_FORMS["general_contact"](
-            prefix=FORM_PREFIXES["general_contact"], initial=initial), lang)
+            prefix=FORM_PREFIXES["general_contact"], initial=initial, lang=lang), lang)
+
+    contact_reference = (request.GET.get("ref") or "").strip()
+    contact_lead = None
+    if request.GET.get("sent") == "1" and contact_reference:
+        contact_lead = InquirySubmission.objects.filter(
+            submission_id=contact_reference,
+        ).only(
+            "submission_id", "form_type", "email", "notification_sent",
+            "notification_at", "created_at",
+        ).first()
 
     ctx.update({
         "hero": HeroSection.objects.filter(page="contact", is_active=True).first(),
@@ -756,8 +802,12 @@ def frontend_contact(request):
         "build_form": build_form,
         "general_form": general_form,
         "contact_success": request.GET.get("sent") == "1",
-        "contact_form_type": request.GET.get("form", ""),
-        "contact_reference": request.GET.get("ref", ""),
+        "contact_form_type": (contact_lead.form_type if contact_lead else request.GET.get("form", "")),
+        "contact_reference": contact_reference,
+        "contact_lead": contact_lead,
+        "contact_lead_email_masked": (
+            _mask_email(contact_lead.email) if contact_lead else ""
+        ),
         "meta_title": _meta_title(lang, ctx, "Contact", "تماس با ما", "اتصل بنا", page_key="contact"),
         "meta_description": say(
             request,
@@ -773,6 +823,15 @@ def frontend_contact(request):
     ctx.update(_contact_context_banner(request, lang))
     ctx["meta_description"] = _meta_description(lang, "contact", ctx.get("meta_description", ""))
     return render(request, "frontend/contact.html", ctx)
+
+
+def _mask_email(value):
+    value = (value or "").strip()
+    if "@" not in value:
+        return ""
+    local, domain = value.split("@", 1)
+    shown = local[:1] if local else ""
+    return f"{shown}***@{domain}"
 
 
 LEGAL_SLUGS = ("privacy", "terms")
@@ -820,7 +879,7 @@ def _connect_docs(lang):
 
 
 def _connect_portfolio():
-    items = list(WorkItem.objects.filter(is_active=True).order_by("order", "id"))
+    items = public_work_items()
     groups = {}
     for d in CONNECT_DIVISIONS:
         groups[d["key"]] = [item for item in items if item.division == d["key"]]
@@ -862,7 +921,7 @@ def frontend_connect(request):
             for code in ("EN", "AR", "FA")
         ],
         "connect_cta_url": "/contact/?cta=connect-project&source_page=connect#project-discussion",
-        "connect_socials": [s for s in ctx.get("footer_socials", []) if s.get("label") != "Email"],
+        "connect_socials": list(ctx.get("footer_socials", [])),
         "meta_title": get_copy("connect.meta_title", lang, "AM Business Connect") + f" - {_site_name(ctx, lang)}",
         "meta_description": _meta_description(
             lang, "connect", get_copy("connect.meta_description", lang, ""),
@@ -988,10 +1047,10 @@ def _contact_form_context(request, form, form_type, error_message=None):
     initial = _contact_initial(request)
     forms = {
         name: localize_form(INQUIRY_FORMS[name](
-            prefix=FORM_PREFIXES.get(name), initial=initial), lang)
+            prefix=FORM_PREFIXES.get(name), initial=initial, lang=lang), lang)
         for name in INQUIRY_FORMS
     }
-    forms[form_type] = localize_form(form, lang)
+    forms[form_type] = localize_form_errors(localize_form(form, lang), lang)
     ctx.update({
         "hero": HeroSection.objects.filter(page="contact", is_active=True).first(),
         "testimonials": Testimonial.objects.filter(is_active=True),
@@ -1006,9 +1065,12 @@ def _contact_form_context(request, form, form_type, error_message=None):
     # Keep the selected context visible even when the bound form came from
     # a POST whose hidden context fields are preserved.
     selected = ""
+    selected_division = ""
     if hasattr(form, "cleaned_data"):
         selected = str(form.cleaned_data.get("selected_solution") or "")
-    ctx.update(_contact_context_banner(request, lang, solution_override=selected))
+        selected_division = str(form.cleaned_data.get("selected_division") or "")
+    ctx.update(_contact_context_banner(
+        request, lang, solution_override=selected, division_override=selected_division))
     if error_message:
         messages.error(request, say(request, *error_message))
     return ctx
@@ -1067,11 +1129,14 @@ def _lead_context(request, form):
     cta = (form.cleaned_data.get("cta_id") or "").strip() or request.GET.get("cta", "")
     solution = (form.cleaned_data.get("selected_solution") or "").strip() \
         or request.GET.get("solution", "")
+    division = (form.cleaned_data.get("selected_division") or "").strip().lower() \
+        or (request.GET.get("division") or "").strip().lower()
     attribution = capture_attribution(request)
     context = {
         "source_page": source[:300],
         "cta_id": cta[:120],
         "selected_solution": solution[:120],
+        "selected_division": division[:40],
         "language": get_lang(request),
     }
     for key in UTM_KEYS:
@@ -1105,7 +1170,8 @@ def frontend_submit_inquiry(request, form_type):
     if form_class is None:
         return redirect(reverse("frontend_contact"))
 
-    form = form_class(request.POST, prefix=FORM_PREFIXES.get(form_type))
+    form = form_class(request.POST, prefix=FORM_PREFIXES.get(form_type),
+                      lang=get_lang(request))
 
     if _rate_limited(request, form_type):
         ctx = _contact_form_context(

@@ -264,7 +264,9 @@ class Command(BaseCommand):
         site.footer_email = "info@ambusinessintl.com"
         site.footer_instagram = "ambusinessintl"
         site.footer_linkedin = site.footer_linkedin or "showcase/ambusinessintl"
-        site.notify_email = "info@ambusinessintl.com"
+        site.notify_email = site.notify_email or "info@ambusinessintl.com"
+        if not site.official_website:
+            site.official_website = "https://ambusinessintl.com"
         site.save()
         socials = [
             ("linkedin", "https://www.linkedin.com/showcase/ambusinessintl/", 1),
@@ -322,18 +324,23 @@ class Command(BaseCommand):
                     "video_url": "",
                     "is_featured": i <= 2,
                     "is_active": True,
+                    "is_public_approved": False,
                     "order": global_index,
                 }
                 match = {"title_en": title_en}
                 existing = WorkItem.objects.filter(**match).order_by("id").first()
                 if existing:
+                    # Built-in concept/demo covers stay hidden; never overwrite a
+                    # management approval or real deliverables on a re-run.
                     for k, v in defaults.items():
+                        if k in ("is_public_approved", "year", "deliverables_en", "deliverables_fa", "deliverables_ar"):
+                            continue
                         setattr(existing, k, v)
                     existing.save()
                 else:
                     WorkItem.objects.create(**defaults)
                 gallery_count += 1
-        report["gallery_items"] = gallery_count
+        report["gallery_items_hidden"] = gallery_count
 
         # 7. Navigation canonical order (Connect stays out of the main menu)
         from core.repairs import normalize_navigation

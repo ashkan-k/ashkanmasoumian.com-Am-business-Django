@@ -145,9 +145,9 @@ class SolutionAdmin(admin.ModelAdmin):
 
 @admin.register(WorkItem)
 class WorkItemAdmin(admin.ModelAdmin):
-    list_display = ["title_en", "category", "is_active", "order"]
-    list_filter = ["is_active", "category"]
-    list_editable = ["is_active", "order"]
+    list_display = ["title_en", "division", "project_type", "is_public_approved", "is_active", "year", "order"]
+    list_filter = ["is_active", "is_public_approved", "division", "project_type", "access_level", "category"]
+    list_editable = ["is_public_approved", "is_active", "order"]
     search_fields = ["title_en", "title_fa", "title_ar", "category_label_en"]
 
 
@@ -179,9 +179,9 @@ class LeadershipRoleAdmin(admin.ModelAdmin):
 class InquirySubmissionAdmin(admin.ModelAdmin):
     list_display = [
         "submission_id", "form_type", "name", "email", "country",
-        "status", "owner", "created_at",
+        "selected_division", "status", "owner", "notification_sent", "created_at",
     ]
-    list_filter = ["form_type", "status", "is_read", "is_replied"]
+    list_filter = ["form_type", "status", "selected_division", "notification_sent", "is_read", "is_replied"]
     list_editable = ["status", "owner"]
     search_fields = [
         "submission_id", "name", "email", "company", "goal",

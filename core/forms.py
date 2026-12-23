@@ -134,7 +134,7 @@ FREE_TEXT_SERVICES = {
 COUNTRY_CODES = [
     ("+968", "Oman +968"), ("+971", "UAE +971"), ("+966", "Saudi Arabia +966"),
     ("+974", "Qatar +974"), ("+973", "Bahrain +973"), ("+965", "Kuwait +965"),
-    ("+91", "India +91"), ("+44", "UK +44"),
+    ("+98", "Iran +98"), ("+91", "India +91"), ("+44", "UK +44"),
     ("+1", "USA / Canada +1"), ("+other", "Other"),
 ]
 
@@ -166,7 +166,7 @@ class ConsentMixin:
     def consent_record(self):
         return {
             "consent": True,
-            "privacy_version": "v1.4",
+            "privacy_version": "v1.5",
             "consent_purpose": "Response to website inquiry and relevant business communication",
         }
 
@@ -193,7 +193,8 @@ class BaseInquiryForm(forms.ModelForm):
             "company", "role", "website",
         ]
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, lang=None, **kwargs):
+        self.lang = lang or "en"
         super().__init__(*args, **kwargs)
         for name in self.REQUIRED_FIELDS:
             if name in self.fields:
@@ -202,7 +203,8 @@ class BaseInquiryForm(forms.ModelForm):
             required=False, widget=forms.HiddenInput(),
         )
         for name in ("source_page", "cta_id", "selected_solution",
-                     "utm_source", "utm_medium", "utm_campaign"):
+                     "selected_division", "utm_source", "utm_medium",
+                     "utm_campaign"):
             self.fields[name] = forms.CharField(
                 required=False, widget=forms.HiddenInput(),
             )
@@ -212,7 +214,8 @@ class BaseInquiryForm(forms.ModelForm):
         order = ["name", "company", "role", "email", "country_code",
                  "country_code_other", "phone", "country", "website",
                  "website_url", "source_page", "cta_id", "selected_solution",
-                 "utm_source", "utm_medium", "utm_campaign", "consent"]
+                 "selected_division", "utm_source", "utm_medium",
+                 "utm_campaign", "consent"]
         self.order_fields([n for n in order if n in self.fields])
         for field in self.fields.values():
             if isinstance(field.widget, (forms.TextInput, forms.Textarea,
@@ -262,6 +265,13 @@ class BaseInquiryForm(forms.ModelForm):
                     "Oman numbers must be 8 digits starting with 9 (e.g. 9xxxxxxx)."
                 )
             cleaned = "+968 " + local
+        elif (self.cleaned_data.get("country_code") or "").startswith("+"):
+            code = self.cleaned_data["country_code"]
+            cc_digits = re.sub(r"\D", "", code)
+            local = digits[len(cc_digits):] if digits.startswith(cc_digits) else digits
+            if len(local) < 6:
+                raise forms.ValidationError("Please enter a valid phone number (7–15 digits).")
+            cleaned = f"{code} {local}"
         return cleaned[:60]
 
     def clean_website(self):
@@ -462,11 +472,15 @@ class BuildRequestForm(BaseInquiryForm, ConsentMixin):
         cleaned = super().clean()
         selected = cleaned.get("services") or []
         parts = []
+        scope_items = []
         for service_key, scope_key in SCOPED_SERVICES.items():
             if service_key not in selected:
                 continue
             value = cleaned.get(f"scope_{service_key}") or ""
             custom = _strip_html(cleaned.get(f"scope_{service_key}_custom") or "")
+            service_label = dict(SERVICE_CATALOG_ITEMS).get(
+                service_key, service_key.replace("_", " ").title()
+            )
             if value == "custom":
                 if not custom:
                     self.add_error(
@@ -474,13 +488,24 @@ class BuildRequestForm(BaseInquiryForm, ConsentMixin):
                         "Please describe the requested quantity or scope.",
                     )
                     continue
-                label = dict(SERVICE_CATALOG_ITEMS).get(service_key, service_key.replace("_", " ").title())
-                parts.append(f"{label}: {custom}")
+                parts.append(f"{service_label}: {custom}")
+                scope_items.append({
+                    "service": service_key,
+                    "service_label": service_label,
+                    "value": "custom",
+                    "display": custom,
+                })
             elif value:
-                label = dict(SERVICE_CATALOG_ITEMS).get(service_key, service_key.replace("_", " ").title())
                 text = dict(SCOPE_CHOICES[scope_key]).get(value, value)
-                parts.append(f"{label}: {text}")
+                parts.append(f"{service_label}: {text}")
+                scope_items.append({
+                    "service": service_key,
+                    "service_label": service_label,
+                    "value": value,
+                    "display": text,
+                })
         self._scope_summary = " · ".join(parts)
+        self._scope_items = scope_items
         return cleaned
 
     @property
@@ -497,6 +522,7 @@ class BuildRequestForm(BaseInquiryForm, ConsentMixin):
         instance.divisions = ", ".join(self.cleaned_data.get("divisions") or [])
         instance.services = ", ".join(self.cleaned_data.get("services") or [])
         instance.scope = self.composed_scope
+        instance.scope_items = getattr(self, "_scope_items", [])
         instance.message = self.cleaned_data.get("notes", "")
         consent = self.consent_record()
         instance.consent = consent["consent"]

@@ -63,15 +63,16 @@ class ConnectTests(SiteTestBase):
             self.assertIn(f'href="/services/#{key}"', html)
             self.assertIn(f'href="/work/?division={key}"', html)
 
-    def test_connect_gallery_counts_and_honest_labels(self):
-        self.assertEqual(WorkItem.objects.filter(division="strategy", is_active=True).count(), 8)
-        self.assertEqual(WorkItem.objects.filter(division="creative", is_active=True).count(), 12)
-        self.assertEqual(WorkItem.objects.filter(division="marketing", is_active=True).count(), 13)
-        self.assertEqual(WorkItem.objects.filter(division="digital", is_active=True).count(), 11)
+    def test_connect_gallery_hides_unapproved_concept_and_demo_items(self):
+        # REV 1.5: the 44 built-in concept/demo covers stay seeded but are not
+        # management-approved, so nothing is published on Connect.
+        self.assertEqual(WorkItem.objects.filter(is_active=True).count(), 44)
+        self.assertEqual(WorkItem.objects.filter(is_public_approved=True).count(), 0)
         self.assertEqual(WorkItem.objects.filter(project_type="real").count(), 0)
         html = self.text(self.get("frontend_connect", "en"))
-        self.assertIn("Demo Project", html)
-        self.assertIn("Concept Project", html)
+        self.assertIn("No public approved examples in this division yet", html)
+        self.assertNotIn("Concept Project", html)
+        self.assertNotIn("Demo Project", html)
         self.assertNotIn("Client", html)
         self.assertNotIn("ROI", html)
 
@@ -273,9 +274,12 @@ class WorkAndAboutRev14Tests(SiteTestBase):
     def test_work_filter_by_division(self):
         html = self.text(self.client.get("/work/?division=creative"))
         self.assertIn("View AM Business Connect", html)
-        self.assertIn("Concept Project", html)
         self.assertIn("Creative", html)
         self.assertIn('aria-current="page"', html)
+        # REV 1.5: unapproved concept/demo covers are never shown.
+        self.assertIn("No approved public work is published in this category yet", html)
+        self.assertNotIn("Concept Project", html)
+        self.assertNotIn("Demo Project", html)
 
     def test_work_page_has_no_fake_clients_or_metrics(self):
         html = self.text(self.client.get("/work/")).lower()

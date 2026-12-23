@@ -9,6 +9,90 @@
     return el.closest(".am-field, .am-consent, .am-scope-service");
   }
 
+  // ── Draft preservation across refresh / error (sessionStorage) ────────
+  var DRAFT_PREFIX = "am-inquiry-draft:";
+
+  function draftKey(form) {
+    return DRAFT_PREFIX + location.pathname + ":" + (form.id || form.getAttribute("action") || "form");
+  }
+
+  function skipDraftField(el) {
+    if (!el.name || el.disabled) return true;
+    if (el.name === "csrfmiddlewaretoken" || el.name === "website_url") return true;
+    if (el.type === "hidden" || el.type === "submit" || el.type === "button" || el.type === "file") return true;
+    return false;
+  }
+
+  function serializeForm(form) {
+    var data = {};
+    var checkSeen = {};
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (skipDraftField(el)) return;
+      if (el.type === "checkbox") {
+        if (!checkSeen[el.name]) {
+          checkSeen[el.name] = true;
+          data[el.name] = [];
+        }
+        if (el.checked) data[el.name].push(el.value);
+      } else if (el.type === "radio") {
+        if (el.checked) data[el.name] = el.value;
+      } else {
+        data[el.name] = el.value;
+      }
+    });
+    return data;
+  }
+
+  function clearAllDrafts() {
+    try {
+      var keys = [];
+      for (var i = 0; i < sessionStorage.length; i++) {
+        var k = sessionStorage.key(i);
+        if (k && k.indexOf(DRAFT_PREFIX) === 0) keys.push(k);
+      }
+      keys.forEach(function (k) { sessionStorage.removeItem(k); });
+    } catch (e) {}
+  }
+
+  function restoreDraft(form) {
+    // Server-rendered values (validation errors, bound forms) always win.
+    if (form.querySelector(".has-error, .am-form-error, .am-field--invalid, [data-build-server-errors]")) return;
+    var raw = null;
+    try { raw = sessionStorage.getItem(draftKey(form)); } catch (e) { return; }
+    if (!raw) return;
+    var data;
+    try { data = JSON.parse(raw); } catch (e) { return; }
+    if (!data || typeof data !== "object") return;
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (skipDraftField(el)) return;
+      if (!Object.prototype.hasOwnProperty.call(data, el.name)) return;
+      var val = data[el.name];
+      if (el.type === "checkbox") {
+        el.checked = Array.isArray(val) && val.indexOf(el.value) !== -1;
+      } else if (el.type === "radio") {
+        el.checked = val === el.value;
+      } else if (typeof val === "string") {
+        if (el.tagName === "SELECT" && val !== "" && !Array.prototype.some.call(el.options, function (o) { return o.value === val; })) return;
+        el.value = val;
+      }
+    });
+    form.dataset.draftRestored = "1";
+  }
+
+  function setupDraft(form) {
+    var timer = null;
+    function save() {
+      try { sessionStorage.setItem(draftKey(form), JSON.stringify(serializeForm(form))); } catch (e) {}
+    }
+    function queueSave() {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(save, 250);
+    }
+    form.addEventListener("input", queueSave);
+    form.addEventListener("change", queueSave);
+    form.addEventListener("submit", save);
+  }
+
   // ── "Not Sure" exclusivity ────────────────────────────────────────────
   function setupNotSure(form) {
     var boxes = byName(form, "-needs");
@@ -243,6 +327,9 @@
       if (!step) return true;
       clearInvalid(step);
       var valid = true;
+      var msgRequired = form.getAttribute("data-msg-required") || "This field is required.";
+      var msgCheck = form.getAttribute("data-msg-check") || "Please tick this box.";
+      var msgInvalid = form.getAttribute("data-msg-invalid") || "Please check this field.";
 
       step.querySelectorAll("input, select, textarea").forEach(function (el) {
         if (el.disabled || el.type === "hidden") return;
@@ -250,15 +337,19 @@
         if (el.closest(".am-field[hidden]")) return;
         if (el.required && !el.value.trim()) {
           valid = false;
-          markInvalid(el, "This field is required.");
+          markInvalid(el, msgRequired);
         }
         if (el.type === "checkbox" && el.required && !el.checked) {
           valid = false;
-          markInvalid(el, "Please tick this box.");
+          markInvalid(el, msgCheck);
         }
         if (el.checkValidity && !el.checkValidity()) {
           valid = false;
-          markInvalid(el, el.validationMessage);
+          var message = msgInvalid;
+          if (el.validity && el.validity.valueMissing) message = msgRequired;
+          else if (el.validity && el.validity.typeMismatch && el.type === "email") message = form.getAttribute("data-msg-email") || msgInvalid;
+          else if (el.validity && el.validity.typeMismatch && el.type === "url") message = form.getAttribute("data-msg-url") || msgInvalid;
+          markInvalid(el, message);
         }
       });
 
@@ -293,7 +384,7 @@
             var custom = panel ? panel.querySelector("[data-scope-custom-for]") : null;
             if (!custom || !custom.value.trim()) {
               valid = false;
-              if (custom) markInvalid(custom, "Please describe the requested scope.");
+              if (custom) markInvalid(custom, form.getAttribute("data-msg-custom-field") || form.getAttribute("data-msg-custom") || "Please describe the requested scope.");
               showError(step, form.getAttribute("data-msg-custom") || "Please describe your custom scope.");
             }
           }
@@ -418,17 +509,15 @@
   }
 
   function init() {
+    var params = new URLSearchParams(location.search);
+    if (params.get("sent") === "1" || params.get("submitted") === "1") clearAllDrafts();
     document.querySelectorAll("[data-inquiry-form]").forEach(function (form) {
+      restoreDraft(form);
       setupNotSure(form);
       setupCountryCode(form);
       setupFormSubmit(form);
       if (form.hasAttribute("data-wizard-form")) setupBuildForm(form);
-      if (!form.hasAttribute("data-wizard-form")) {
-        form.querySelectorAll('input[type="checkbox"]').forEach(function (box) {});
-      }
-    });
-    document.querySelectorAll('[data-inquiry-form]:not([data-wizard-form])').forEach(function (form) {
-      // no-op: non-wizard forms already set up above
+      setupDraft(form);
     });
     setupShowreel();
   }

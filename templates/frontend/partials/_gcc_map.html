@@ -1,20 +1,58 @@
 {% load i18n_custom %}
-<div class="am-gcc-map" role="img" aria-label="{% tr 'Map of the GCC region highlighting Muscat, Sultanate of Oman' 'نقشه منطقه خلیج فارس با نمایش مسقط، سلطنت عمان' 'خريطة منطقة الخليج مع إبراز مسقط، سلطنة عُمان' %}">
-    <svg viewBox="0 0 600 380" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-        <rect width="600" height="380" rx="18" fill="#1d1222"/>
-        <path d="M70 120 L170 70 L300 55 L430 80 L520 130 L535 210 L470 290 L360 320 L230 305 L120 280 L55 210 Z" fill="#2b1a33" stroke="#b4751b" stroke-width="1.2"/>
-        <path d="M205 95 L330 80 L430 105 L455 170 L410 225 L320 240 L230 220 L185 165 Z" fill="#400a56" fill-opacity=".55" stroke="#ebcd6a" stroke-opacity=".35" stroke-width="1"/>
-        <path d="M405 225 L495 200 L520 250 L465 295 L380 300 L355 265 Z" fill="#400a56" fill-opacity=".75" stroke="#ebcd6a" stroke-opacity=".5" stroke-width="1"/>
-        <text x="300" y="150" text-anchor="middle" fill="#f8f5f0" font-family="Montserrat, sans-serif" font-size="13" font-weight="600">Saudi Arabia</text>
-        <text x="450" y="200" text-anchor="middle" fill="#f8f5f0" font-family="Montserrat, sans-serif" font-size="11">Kuwait</text>
-        <text x="496" y="238" text-anchor="middle" fill="#f8f5f0" font-family="Montserrat, sans-serif" font-size="10">Bahrain</text>
-        <text x="484" y="262" text-anchor="middle" fill="#f8f5f0" font-family="Montserrat, sans-serif" font-size="11">Qatar</text>
-        <text x="458" y="282" text-anchor="middle" fill="#f8f5f0" font-family="Montserrat, sans-serif" font-size="11">UAE</text>
-        <text x="405" y="326" text-anchor="middle" fill="#f8f5f0" font-family="Montserrat, sans-serif" font-size="12" font-weight="600">Oman</text>
-        <circle cx="470" cy="258" r="7" fill="#ebcd6a"/>
-        <circle cx="470" cy="258" r="14" fill="none" stroke="#ebcd6a" stroke-width="1.2" stroke-opacity=".6"/>
-        <line x1="470" y1="250" x2="470" y2="228" stroke="#ebcd6a" stroke-width="1"/>
-        <text x="510" y="228" text-anchor="middle" fill="#ebcd6a" font-family="Montserrat, sans-serif" font-size="11" font-weight="700">Muscat</text>
-        <text x="70" y="350" fill="#695e6d" font-family="Montserrat, sans-serif" font-size="10" letter-spacing="2">GCC · MUSCAT · SULTANATE OF OMAN</text>
+<div class="am-gcc-map" role="img" aria-label="{% tr 'Stylised map of the GCC region highlighting Oman and Muscat' 'نقشه شماتیک کشورهای خلیج فارس با برجسته‌سازی عمان و مسقط' 'خريطة توضيحية لدول الخليج مع إبراز عُمان ومسقط' %}">
+    <svg viewBox="0 0 640 470" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <rect width="640" height="470" rx="16" fill="#1B1220"/>
+        <text x="28" y="40" fill="#EBCD6A" font-family="Montserrat, Vazirmatn, Cairo, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5">{% tr "GCC REGION" "منطقه خلیج فارس" "منطقة الخليج" %}</text>
+        <line x1="28" y1="52" x2="150" y2="52" stroke="#B4751B" stroke-width="1"/>
+
+        <!-- Arabian Peninsula land -->
+        <path d="M52 196 L118 108 L250 72 L372 82 L438 132 L476 170 L544 186 L612 226 L628 294 L604 382 L492 430 L352 432 L226 386 L132 314 L62 252 Z"
+              fill="#2B1A33" stroke="#B4751B" stroke-width="1.2"/>
+
+        <!-- Saudi Arabia -->
+        <path d="M132 126 L250 92 L370 100 L392 132 L424 168 L444 228 L438 274 L410 332 L354 384 L300 386 L244 350 L172 300 L112 224 L116 170 Z"
+              fill="#3A2144" stroke="#EBCD6A" stroke-opacity=".32" stroke-width="1"/>
+        <text x="264" y="246" text-anchor="middle" fill="#F8F5F0" font-family="Montserrat, Vazirmatn, Cairo, sans-serif" font-size="15" font-weight="600">{% tr "Saudi Arabia" "عربستان سعودی" "السعودية" %}</text>
+
+        <!-- Kuwait -->
+        <path d="M366 96 L396 88 L406 112 L378 124 Z" fill="#4C2B5A" stroke="#EBCD6A" stroke-opacity=".6" stroke-width="1"/>
+        <line x1="386" y1="92" x2="392" y2="62" stroke="#B4751B" stroke-width="1"/>
+        <text x="394" y="54" text-anchor="middle" fill="#F8F5F0" font-family="Montserrat, Vazirmatn, Cairo, sans-serif" font-size="11" font-weight="600">{% tr "Kuwait" "کویت" "الكويت" %}</text>
+
+        <!-- Bahrain -->
+        <ellipse cx="434" cy="207" rx="7" ry="9" fill="#4C2B5A" stroke="#EBCD6A" stroke-opacity=".7" stroke-width="1"/>
+        <line x1="432" y1="200" x2="416" y2="172" stroke="#B4751B" stroke-width="1"/>
+        <text x="412" y="160" text-anchor="middle" fill="#F8F5F0" font-family="Montserrat, Vazirmatn, Cairo, sans-serif" font-size="11" font-weight="600">{% tr "Bahrain" "بحرین" "البحرين" %}</text>
+
+        <!-- Qatar -->
+        <path d="M449 207 L466 199 L474 230 L454 242 L445 229 Z" fill="#4C2B5A" stroke="#EBCD6A" stroke-opacity=".6" stroke-width="1"/>
+        <line x1="458" y1="242" x2="446" y2="274" stroke="#B4751B" stroke-width="1"/>
+        <text x="444" y="288" text-anchor="middle" fill="#F8F5F0" font-family="Montserrat, Vazirmatn, Cairo, sans-serif" font-size="11" font-weight="600">{% tr "Qatar" "قطر" "قطر" %}</text>
+
+        <!-- UAE -->
+        <path d="M478 248 L506 192 L548 188 L564 218 L534 250 L500 258 Z" fill="#4C2B5A" stroke="#EBCD6A" stroke-opacity=".6" stroke-width="1"/>
+        <line x1="520" y1="194" x2="520" y2="166" stroke="#B4751B" stroke-width="1"/>
+        <text x="520" y="156" text-anchor="middle" fill="#F8F5F0" font-family="Montserrat, Vazirmatn, Cairo, sans-serif" font-size="11" font-weight="600">{% tr "UAE" "امارات متحده عربی" "الإمارات" %}</text>
+
+        <!-- Oman (highlighted) -->
+        <path d="M500 258 L534 250 L564 218 L612 234 L630 296 L604 382 L492 430 L448 414 L430 366 L462 320 L484 284 Z"
+              fill="#400A56" stroke="#EBCD6A" stroke-width="1.8"/>
+        <text x="520" y="356" text-anchor="middle" fill="#F8F5F0" font-family="Montserrat, Vazirmatn, Cairo, sans-serif" font-size="15" font-weight="700">{% tr "Sultanate of Oman" "سلطنت عمان" "سلطنة عُمان" %}</text>
+        <text x="520" y="374" text-anchor="middle" fill="#EBCD6A" font-family="Montserrat, Vazirmatn, Cairo, sans-serif" font-size="10.5">{% tr "Home market & headquarters" "بازار اصلی و مرکز فعالیت" "السوق الرئيسي والمقر" %}</text>
+
+        <!-- Muscat -->
+        <circle cx="588" cy="242" r="7" fill="#EBCD6A"/>
+        <circle cx="588" cy="242" r="15" fill="none" stroke="#EBCD6A" stroke-width="1.4" stroke-opacity=".7"/>
+        <line x1="586" y1="232" x2="578" y2="198" stroke="#EBCD6A" stroke-width="1.2"/>
+        <text x="574" y="184" text-anchor="middle" fill="#EBCD6A" font-family="Montserrat, Vazirmatn, Cairo, sans-serif" font-size="13" font-weight="700">{% tr "Muscat" "مسقط" "مسقط" %}</text>
+        <text x="574" y="170" text-anchor="middle" fill="#F3EEE5" font-family="Montserrat, Vazirmatn, Cairo, sans-serif" font-size="9.5">{% tr "Capital" "پایتخت" "العاصمة" %}</text>
+
+        <!-- Compass -->
+        <g transform="translate(44, 380)">
+            <circle r="18" fill="none" stroke="#EBCD6A" stroke-opacity=".45" stroke-width="1"/>
+            <path d="M0 -13 L4 4 L0 1 L-4 4 Z" fill="#EBCD6A"/>
+            <text x="0" y="-22" text-anchor="middle" fill="#F3EEE5" font-family="Montserrat, sans-serif" font-size="9">N</text>
+        </g>
+        <text x="616" y="450" text-anchor="end" fill="#C9BFD2" font-family="Montserrat, Vazirmatn, Cairo, sans-serif" font-size="9.5">{% tr "Stylised GCC map · not to scale" "نقشه شماتیک خلیج فارس · بدون مقیاس" "خريطة توضيحية · ليست بمقياس" %}</text>
     </svg>
 </div>

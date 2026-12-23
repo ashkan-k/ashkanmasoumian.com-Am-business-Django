@@ -112,7 +112,7 @@
         <div class="am-connect-gallery" id="gallery-{{ d.key }}">
             <div class="am-connect-gallery__head">
                 <h3 class="am-connect-gallery__title">{{ d.name }}</h3>
-                <span class="am-connect-gallery__count">{{ d.count }} {{ d.count|pluralize }} · {% txt "connect.gallery_count_label" %}</span>
+                <span class="am-connect-gallery__count">{% if d.count %}{{ d.count }} · {% txt "connect.gallery_count_label" %}{% else %}{% tr "Awaiting approved public work" "در انتظار کارهای عمومی تأییدشده" "بانتظار الأعمال العامة المعتمدة" %}{% endif %}</span>
             </div>
             {% if d.items %}
             <div class="am-connect-gallery__grid">
@@ -183,7 +183,7 @@
             {% for social in connect_socials %}
             <a class="am-connect-social" href="{{ social.url }}" target="_blank" rel="noopener" aria-label="{{ social.label }}">
                 <span class="{{ social.icon }}" aria-hidden="true"></span>
-                <span>{{ social.label }}</span>
+                <span>{% if social.label == "Email" %}{% tr "Email" "ایمیل" "البريد الإلكتروني" %}{% elif social.label == "Website" %}{% tr "Website" "وب‌سایت" "الموقع الإلكتروني" %}{% elif social.label == "WhatsApp" %}{% tr "WhatsApp" "واتساپ" "واتساب" %}{% else %}{{ social.label }}{% endif %}</span>
             </a>
             {% empty %}
             <a class="am-connect-social" href="mailto:info@ambusinessintl.com" aria-label="Email"><span class="icon-envelope" aria-hidden="true"></span><span>Email</span></a>

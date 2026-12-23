@@ -202,9 +202,12 @@
             <article class="am-pillar am-leader{% if role.has_profile %} am-leader--named{% endif %}">
                 {% if role.photo %}
                 {% tget role "name" as leader_photo_alt %}
-                <img class="am-leader__photo" src="{{ role.photo.url }}" alt="{{ leader_photo_alt|default:role.title_en }}" loading="lazy">
-                {% elif role.has_profile and role.monogram %}
-                <span class="am-leader__monogram" aria-hidden="true">{{ role.monogram }}</span>
+                <img class="am-leader__photo" src="{{ role.photo.url }}" alt="{{ leader_photo_alt|default:role.title_en }}" loading="lazy" width="1200" height="1500">
+                {% else %}
+                <div class="am-leader__placeholder" role="img" aria-label="{% tr 'Manager portrait pending management approval' 'پرتره مدیر در انتظار تأیید مدیریت' 'صورة المدير بانتظار موافقة الإدارة' %}">
+                    <span class="am-leader__placeholder-icon" aria-hidden="true"><span class="icon-account_circle"></span></span>
+                    <span class="am-leader__placeholder-text">{% tr "Portrait pending approval" "پرتره در انتظار تأیید" "الصورة بانتظار الموافقة" %}</span>
+                </div>
                 {% endif %}
                 {% tget role "name" as leader_name %}
                 {% if leader_name %}<h3 class="am-leader__name">{{ leader_name }}</h3>{% endif %}

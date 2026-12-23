@@ -56,8 +56,8 @@
                     <td>{{ item.company|default:"—" }}</td>
                     <td><a href="mailto:{{ item.email }}">{{ item.email }}</a></td>
                     <td>
-                        {% if item.status == 'contacted' %}<span class="badge badge-success">{{ item.get_status_display }}</span>
-                        {% elif item.status == 'in_review' %}<span class="badge badge-info">{{ item.get_status_display }}</span>
+                        {% if item.status == 'contacted' or item.status == 'won' %}<span class="badge badge-success">{{ item.get_status_display }}</span>
+                        {% elif item.status == 'in_review' or item.status == 'qualified' or item.status == 'meeting' or item.status == 'discovery_scope' or item.status == 'proposal' %}<span class="badge badge-info">{{ item.get_status_display }}</span>
                         {% elif item.status == 'new' %}<span class="badge badge-warning">{{ item.get_status_display }}</span>
                         {% else %}<span class="badge badge-danger">{{ item.get_status_display }}</span>{% endif %}
                         {% if item.owner %}<div style="font-size:12px;font-weight:400">{{ item.owner }}</div>{% endif %}

@@ -11,6 +11,7 @@
 {% txt "solutions.guide_rows" as guide_rows %}
 {% txt "common.btn_find_solution" as btn_find_solution %}
 {% txt "common.btn_discuss" as btn_discuss %}
+{% txt "common.btn_build" as btn_build %}
 {% txt "common.label_you_may_need" as label_signals %}
 {% txt "common.label_why_solution" as label_why %}
 {% txt "common.label_risk" as label_without %}
@@ -131,12 +132,18 @@
                 <ul class="am-quotes">
                     {% for quote in service_examples %}<li>{{ quote }}</li>{% endfor %}
                 </ul>
+                <div class="am-compare__action">
+                    <a href="{% url 'frontend_contact' %}?cta=solutions-compare&source_page=solutions#build-request" class="am-btn am-btn--gold">{{ btn_build }} &rarr;</a>
+                </div>
             </div>
             <div class="am-compare__col am-compare__col--accent">
                 <p class="am-compare__label">{% txt "solutions.compare_solution_label" %}</p>
                 <ul class="am-quotes">
                     {% for quote in solution_examples %}<li>{{ quote }}</li>{% endfor %}
                 </ul>
+                <div class="am-compare__action">
+                    <a href="{% url 'frontend_contact' %}?cta=solutions-compare&source_page=solutions#project-discussion" class="am-btn am-btn--outline">{{ btn_discuss }} &rarr;</a>
+                </div>
             </div>
         </div>
         <p class="am-lead am-mt-3" style="max-width:900px;">{% txt "solutions.compare_note" %}</p>

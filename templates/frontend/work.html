@@ -76,17 +76,36 @@
                 <div class="am-work-tile__placeholder">{% txt "work.placeholder" %}</div>
                 {% endif %}
                 <div class="am-work-tile__body">
-                    <span class="am-work-tile__label">{% tget item "category_label" %}</span>
+                    <span class="am-work-tile__label">{% tget item "division_label" %}{% if item.category_label_en %} · {% tget item "category_label" %}{% endif %}</span>
                     <h3 class="am-work-tile__title">{% tget item "title" %}</h3>
                     <p class="am-work-tile__text">{% tget item "description" %}</p>
+                    <dl class="am-work-tile__meta">
+                        <div>
+                            <dt>{% tr "Project type" "نوع پروژه" "نوع المشروع" %}</dt>
+                            <dd>{% tget item "project_type_label" %}</dd>
+                        </div>
+                        {% if item.year %}
+                        <div>
+                            <dt>{% tr "Year" "سال" "السنة" %}</dt>
+                            <dd>{{ item.year }}</dd>
+                        </div>
+                        {% endif %}
+                        {% tget item "deliverables" as work_deliverables %}
+                        {% if work_deliverables %}
+                        <div>
+                            <dt>{% tr "Deliverables" "خروجی‌ها" "المخرجات" %}</dt>
+                            <dd>{{ work_deliverables }}</dd>
+                        </div>
+                        {% endif %}
+                    </dl>
                     <div class="am-work-tile__actions">
                         {% if item.video_url %}
-                        <a class="am-textlink js-play-video" href="{{ item.video_url }}" target="_blank" rel="noopener">{% tr "Play" "پخش" "تشغيل" %} &rarr;</a>
-                        {% elif item.external_link %}
-                        <a class="am-textlink" href="{{ item.external_link }}" target="_blank" rel="noopener">{% txt "common.view" %} &rarr;</a>
-                        {% else %}
-                        <a class="am-textlink" href="/contact/?cta=work-discuss#project-discussion">{% txt "common.btn_discuss" %} &rarr;</a>
+                        <a class="am-btn am-btn--gold am-btn--sm js-play-video" href="{{ item.video_url }}" target="_blank" rel="noopener">{% tr "Play Project" "پخش پروژه" "تشغيل المشروع" %} &rarr;</a>
                         {% endif %}
+                        {% if item.external_link %}
+                        <a class="am-btn {% if not item.video_url %}am-btn--gold {% endif %}am-btn--sm" href="{{ item.external_link }}" target="_blank" rel="noopener">{% tr "View Project" "مشاهده پروژه" "عرض المشروع" %} &rarr;</a>
+                        {% endif %}
+                        <a class="am-textlink" href="/contact/?cta=work-project&amp;source_page=work{% if item.division %}&amp;division={{ item.division }}{% endif %}#project-discussion">{% txt "common.btn_discuss" %} &rarr;</a>
                     </div>
                 </div>
             </article>
