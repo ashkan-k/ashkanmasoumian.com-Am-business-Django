@@ -6,8 +6,11 @@ Run with::
 """
 
 import re
+import tempfile
+from pathlib import Path
 from unittest.mock import patch
 
+from django.conf import settings
 from django.contrib.auth.models import User
 from django.core import mail
 from django.core.cache import cache
@@ -36,18 +39,43 @@ class Rev15SeedTests(SiteTestBase):
     def setUpTestData(cls):
         call_command("seed_rev14", verbosity=0)
 
-    def test_seed_sets_official_channels_and_hides_gallery(self):
+    def test_seed_sets_official_channels_and_retires_gallery(self):
         site = SiteSettings.objects.first()
-        self.assertTrue(site.notify_email)
+        self.assertEqual(site.notify_email, "info@ambusinessintl.com")
         self.assertEqual(site.official_website, "https://ambusinessintl.com")
-        self.assertEqual(WorkItem.objects.filter(is_active=True).count(), 44)
+        self.assertEqual(WorkItem.objects.count(), 0)
         self.assertEqual(WorkItem.objects.filter(is_public_approved=True).count(), 0)
 
+    def test_seed_removes_legacy_concept_covers_but_keeps_real_work(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp) / "work"
+            work.mkdir()
+            (work / "concept-strategy-01.svg").write_text("<svg/>", encoding="utf-8")
+            (work / "real-project.jpg").write_bytes(b"jpg")
+            WorkItem.objects.create(
+                title_en="GCC Market Entry Framework", project_type="concept",
+                division="strategy", image="work/concept-strategy-01.svg",
+            )
+            real = WorkItem.objects.create(
+                title_en="Real Approved Project", project_type="real",
+                division="creative", image="work/real-project.jpg",
+                is_public_approved=True, year=2026,
+            )
+            with override_settings(MEDIA_ROOT=tmp):
+                call_command("seed_rev14", verbosity=0)
+            self.assertFalse((work / "concept-strategy-01.svg").exists())
+            self.assertTrue((work / "real-project.jpg").exists())
+            self.assertFalse(WorkItem.objects.filter(title_en="GCC Market Entry Framework").exists())
+            real.refresh_from_db()
+            self.assertTrue(real.is_public_approved)
+            self.assertEqual(real.year, 2026)
+
     def test_seed_does_not_overwrite_management_verdicts(self):
-        row = WorkItem.objects.first()
-        row.is_public_approved = True
-        row.year = 2026
-        row.save()
+        row = WorkItem.objects.create(
+            title_en="Real Approved Project", project_type="real",
+            division="creative", image="work/real-approved.jpg",
+            is_public_approved=True, year=2026,
+        )
         call_command("seed_rev14", verbosity=0)
         row.refresh_from_db()
         self.assertTrue(row.is_public_approved)
@@ -225,15 +253,22 @@ class Rev15VisibilityTests(SiteTestBase):
         call_command("seed_rev14", verbosity=0)
 
     def _approved(self, **extra):
-        row = WorkItem.objects.filter(is_active=True).first()
-        row.is_public_approved = True
-        row.project_type = "real"
-        row.year = 2026
-        row.image = "frontend/images/work/gallery-01-cover.jpg"
-        for key, val in extra.items():
-            setattr(row, key, val)
-        row.save()
-        return row
+        data = dict(
+            title_en="Real Approved Project",
+            description_en="Approved real engagement",
+            division="creative",
+            category="brand",
+            project_type="real",
+            access_level="public",
+            output_type="image",
+            image="frontend/images/work/gallery-01-cover.jpg",
+            is_active=True,
+            is_public_approved=True,
+            year=2026,
+            order=10,
+        )
+        data.update(extra)
+        return WorkItem.objects.create(**data)
 
     def test_approved_public_item_appears_on_home_work_connect(self):
         row = self._approved()
@@ -265,6 +300,7 @@ class Rev15VisibilityTests(SiteTestBase):
         self.assertNotIn(row.title_en, self.text(self.client.get("/connect/")))
 
     def test_admin_can_toggle_approval(self):
+        row = self._approved()
         user = User.objects.create_superuser("rev15adm", "a@example.com", "pass12345")
         self.client.force_login(user)
         r = self.client.get(reverse("admin_content_hub", kwargs={"key": "work"}))
@@ -293,6 +329,18 @@ class Rev15ContentTests(SiteTestBase):
                         self.assertIn('dir="rtl"', html)
                     for key in ("connect.docs_title", "contact.lead_success"):
                         self.assertNotIn(key, html)
+
+    def test_home_visual_family_and_readable_hero_meta(self):
+        html = self.text(self.get("frontend_home", "en"))
+        for image in ("as01.webp", "as02.webp", "as03.webp", "as04.webp",
+                      "as05.webp", "as06.webp", "as07.webp", "as08.webp",
+                      "as09.webp", "as10.webp"):
+            self.assertIn(f"frontend/images/rev14/{image}", html)
+        self.assertNotIn("am-split__media--placeholder", html)
+        css = (Path(settings.BASE_DIR) / "static" / "frontend" / "css" / "rev15.css").read_text(encoding="utf-8")
+        self.assertIn(".am-hero .am-hero__meta-item", css)
+        self.assertIn("color: #F3EEE5", css)
+        self.assertIn("Montserrat", (Path(settings.BASE_DIR) / "static" / "frontend" / "css" / "theme.css").read_text(encoding="utf-8"))
 
     def test_about_has_no_monogram_letters_and_has_placeholder(self):
         html = self.text(self.get("frontend_about", "en"))

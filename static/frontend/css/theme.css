@@ -2819,10 +2819,13 @@ a:hover {
     box-shadow: var(--am-shadow-lg);
 }
 
-.site-mobile-menu .site-mobile-menu-close > span,
+.site-mobile-menu .site-mobile-menu-close > span {
+    color: var(--am-text-light);
+    background: transparent;
+}
+
 .site-mobile-menu .site-mobile-menu-close > span::before,
 .site-mobile-menu .site-mobile-menu-close > span::after {
-    color: var(--am-text-light);
     background: var(--am-text-light);
 }
 

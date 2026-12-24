@@ -63,10 +63,10 @@ class ConnectTests(SiteTestBase):
             self.assertIn(f'href="/services/#{key}"', html)
             self.assertIn(f'href="/work/?division={key}"', html)
 
-    def test_connect_gallery_hides_unapproved_concept_and_demo_items(self):
-        # REV 1.5: the 44 built-in concept/demo covers stay seeded but are not
-        # management-approved, so nothing is published on Connect.
-        self.assertEqual(WorkItem.objects.filter(is_active=True).count(), 44)
+    def test_connect_gallery_has_no_legacy_concept_or_demo_items(self):
+        # The 44 built-in concept/demo covers are retired; real approved work
+        # is added manually and nothing fake is published.
+        self.assertEqual(WorkItem.objects.count(), 0)
         self.assertEqual(WorkItem.objects.filter(is_public_approved=True).count(), 0)
         self.assertEqual(WorkItem.objects.filter(project_type="real").count(), 0)
         html = self.text(self.get("frontend_connect", "en"))

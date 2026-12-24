@@ -45,11 +45,11 @@
                     <a href="{% url 'frontend_about' %}" class="am-textlink">{% tr "Learn More" "بیشتر بدانید" "اعرف المزيد" %}</a>
                 </div>
             </div>
-            <div class="am-split__media{% if not home_about or not home_about.image %} am-split__media--empty{% endif %}">
+            <div class="am-split__media">
                 {% if home_about and home_about.image %}
-                <img src="{{ home_about.image.url }}" alt="{% tr 'AM Business at work' 'ای ام بیزینس در حال کار' 'إي إم بيزنس أثناء العمل' %}" loading="lazy">
+                <img src="{{ home_about.image.url }}" alt="{% tr 'AM Business at work' 'ای ام بیزینس در حال کار' 'إي إم بيزنس أثناء العمل' %}" loading="lazy" width="960" height="1200">
                 {% else %}
-                <div class="am-split__media--placeholder">{% tr "Muscat, Sultanate of Oman" "مسقط، سلطنت عمان" "مسقط، سلطنة عُمان" %}</div>
+                <img src="{% static 'frontend/images/rev14/as06.webp' %}" alt="{% tr 'Modern business architecture in the Sultanate of Oman' 'معماری مدرن کسب‌وکار در سلطنت عمان' 'هندسة أعمال حديثة في سلطنة عُمان' %}" loading="lazy" width="960" height="1200">
                 {% endif %}
             </div>
         </div>

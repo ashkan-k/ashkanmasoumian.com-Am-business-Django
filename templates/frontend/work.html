@@ -37,8 +37,8 @@
                     <h3 class="am-connect-division__title">{{ d.name }}</h3>
                     <p class="am-connect-division__text">{{ d.desc }}</p>
                     <div class="am-connect-division__actions">
-                        <a class="am-textlink" href="{{ d.url_div }}">{% txt "work.view_projects" %} &rarr;</a>
-                        <a class="am-textlink" href="{{ d.url_services }}">{% tr "Explore Services" "مشاهده خدمات" "استكشف الخدمات" %} &rarr;</a>
+                        <a class="am-textlink" href="{{ d.url_div }}">{% txt "work.view_projects" %}</a>
+                        <a class="am-textlink" href="{{ d.url_services }}">{% tr "Explore Services" "مشاهده خدمات" "استكشف الخدمات" %}</a>
                     </div>
                 </div>
             </article>
@@ -105,7 +105,7 @@
                         {% if item.external_link %}
                         <a class="am-btn {% if not item.video_url %}am-btn--gold {% endif %}am-btn--sm" href="{{ item.external_link }}" target="_blank" rel="noopener">{% tr "View Project" "مشاهده پروژه" "عرض المشروع" %} &rarr;</a>
                         {% endif %}
-                        <a class="am-textlink" href="/contact/?cta=work-project&amp;source_page=work{% if item.division %}&amp;division={{ item.division }}{% endif %}#project-discussion">{% txt "common.btn_discuss" %} &rarr;</a>
+                        <a class="am-textlink" href="/contact/?cta=work-project&amp;source_page=work{% if item.division %}&amp;division={{ item.division }}{% endif %}#project-discussion">{% txt "common.btn_discuss" %}</a>
                     </div>
                 </div>
             </article>

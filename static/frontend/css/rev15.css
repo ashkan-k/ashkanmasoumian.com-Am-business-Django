@@ -51,6 +51,9 @@ img { height: auto; }
 .am-work-tile__title, .am-gallery-card__title, .am-doc-card__title { font-size: 1.15rem; }
 .am-hero__tagline { font-size: clamp(1.0625rem, 1.5vw, 1.3rem); line-height: 1.5; max-width: 64ch; }
 .am-hero .am-lead { color: #EFE9F2; }
+.am-hero .am-hero__meta { border-top-color: rgba(235,205,106,.35); }
+.am-hero .am-hero__meta-item { color: #F3EEE5; font-size: 15px; font-weight: 600; line-height: 1.45; }
+.am-hero .am-hero__meta-dot { width: 7px; height: 7px; }
 .am-eyebrow, .am-section-subheading { color: var(--am-bronze-text); font-size: .8rem; }
 .am-hero .am-eyebrow, .am-cta .am-eyebrow, .am-connect-hero .am-eyebrow,
 .am-connect-cta__box .am-eyebrow { color: var(--am-gold); }
